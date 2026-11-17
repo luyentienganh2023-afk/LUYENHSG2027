@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luyện thi HSG Tiếng Anh</title>
 <meta name="theme-color" content="#7c3aed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -254,7 +253,7 @@ select.inl{min-width:5.5em;cursor:pointer}
 @keyframes up{from{transform:translateY(10px);opacity:0}}
 .modal h2{margin-bottom:8px}
 .modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:max-content;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}
 .toast{background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);animation:up .2s}
 .toast.err{background:#b91c1c}.toast.ok{background:#15803d}
 
@@ -358,6 +357,49 @@ img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
 .kpis .kpi:nth-child(5){background:color-mix(in srgb,#ec4899 12%,var(--surface))}.kpis .kpi:nth-child(5) b{color:#db2777}
 .kpis .kpi:nth-child(6){background:color-mix(in srgb,#f97316 13%,var(--surface))}.kpis .kpi:nth-child(6) b{color:#ea580c}
 .ebar{border-bottom:none;box-shadow:0 4px 18px rgba(91,33,182,.10)}
+
+/* ---- giao bài · mini test · tài liệu ---- */
+.asgwrap{margin:0 0 18px}
+.sech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sech h2{display:flex;align-items:center;gap:8px;font-size:19px}
+.asglist{display:grid;gap:10px}@media(min-width:900px){.asglist{grid-template-columns:1fr 1fr}}
+.asg{display:flex;gap:12px;padding:14px 16px;align-items:flex-start;border-left:4px solid var(--brand)}
+.asg.urgent{border-left-color:var(--bad)}
+.asg .main{flex:1;min-width:0}.asg .t{font-weight:700}.asg .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.asg-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.asg-ic.mt{background:color-mix(in srgb,#ec4899 15%,var(--surface));color:#db2777}
+.asg-ic.pe-LISTENING{background:var(--L-soft);color:var(--L)}.asg-ic.pe-LANGUAGE{background:var(--U-soft);color:var(--U)}.asg-ic.pe-READING{background:var(--R-soft);color:var(--R)}.asg-ic.pe-WRITING{background:var(--W-soft);color:var(--W)}
+.asg-ic.doc-video{background:color-mix(in srgb,#ef4444 14%,var(--surface));color:#dc2626}.asg-ic.doc-link{background:color-mix(in srgb,#0ea5e9 14%,var(--surface));color:#0284c7}.asg-ic.doc-headphones{background:var(--L-soft);color:var(--L)}
+.asgdone{margin-top:12px}.asgdone summary{cursor:pointer;font-weight:600;color:var(--ink-2);padding:6px 0}
+.asgrow .top{align-items:flex-start}
+.badc{color:var(--bad);font-weight:600}.warnc{color:var(--warn);font-weight:600}
+.badge.b-asg{background:var(--brand-soft);color:var(--brand)}
+.mbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;flex:1;min-width:60px}.mbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.mbar.lg{margin:8px 0 4px;max-width:420px}
+.secrow{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:14px}.secrow>span{flex:0 1 55%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;padding:10px 14px;border-radius:12px;background:var(--brand-soft);color:var(--brand)}
+.sectabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px;scrollbar-width:thin}
+.sectabs button{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;text-align:left;display:grid;gap:1px;min-width:132px;color:var(--ink-2)}
+.sectabs button span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.sectabs button .sn{font-weight:700;color:var(--ink-2)}
+.sectabs button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.chkgrid{display:grid;gap:6px}@media(min-width:560px){.chkgrid{grid-template-columns:1fr 1fr}}
+.chkgrid.users{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px}
+.chkh{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--muted);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
+.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+.tlist{display:grid;gap:8px}.edside .tlist{max-height:calc(100vh - 300px);overflow:auto}
+.titem{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.titem .btn.ghost{padding:4px 6px;min-height:30px}
+.seclist{margin:8px 0 6px 18px;padding:0;font-size:13.5px}
+.tblwrap{overflow-x:auto;padding:0;margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border-bottom:none}
+.tbl .num{font-variant-numeric:tabular-nums;font-size:15px}.nowrap{white-space:nowrap}
+.doclist{display:grid;gap:10px}@media(min-width:720px){.doclist{grid-template-columns:1fr 1fr}}
+.viewer{padding:0;overflow:hidden;height:calc(100vh - 190px);min-height:420px}.viewer iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.viewer.yt{height:auto;min-height:0;aspect-ratio:16/9}
+.ucsel{width:auto;padding:6px 10px;font-size:13px;min-height:34px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -399,13 +441,24 @@ var ICONS = {
   sheet: '<path d="M4 3h16v18H4zM4 9h16M4 15h16M10 3v18"/>',
   check: '<path d="M5 12l5 5L20 7"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
-  moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'
+  moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  task: '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 13l2 2 4-4"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  dl: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
 };
 function icon(n, s) { s = s || 20; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
 
 /* ================================================================= STATE */
 var S = { token: null, user: null, role: null, mustChange: false, view: 'boot', part: null, level: 'ALL',
   exercises: null, cur: null, result: null, history: null, admin: { tab: 'overview' }, appName: 'Luyện thi HSG Tiếng Anh' };
+function staff() { return S.role === 'admin' || S.role === 'teacher'; }
+function isAdm() { return S.role === 'admin'; }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
 /* =============================================================== HELPERS */
@@ -415,7 +468,7 @@ function $$(sel, root) { return Array.prototype.slice.call((root || document).qu
 function mmss(sec) { sec = Math.max(0, Math.round(sec)); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
 function dur(sec) { sec = Math.round(sec || 0); var m = Math.floor(sec / 60), s = sec % 60; return m ? m + ' phút ' + (s ? s + ' giây' : '') : s + ' giây'; }
 function pctClass(p) { return p == null ? '' : p >= 80 ? 'good' : p >= 50 ? 'mid' : 'low'; }
-function toast(msg, type) { var t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.textContent = msg; $('#toast').appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+function toast(msg, type) { var box = $('#toast'); while (box.children.length >= 3) box.firstChild.remove(); var t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.textContent = msg; $('#toast').appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
 /* Địa chỉ web app Apps Script (URL kết thúc bằng /exec). Nếu tạo bản triển khai MỚI thì dán URL mới vào đây. */
 var API_URL = 'https://script.google.com/macros/s/AKfycbxWLEEpLAKEOQvmeiZUVcrt_12PvAygh5M0V76cQfXJns38HVdIjC_pm12yS5tKpBKNrg/exec';
 function call(action, data) {
@@ -464,7 +517,7 @@ function go(view, opts) {
   Object.assign(S, opts || {});
   render();
   window.scrollTo(0, 0);
-  if (hist && ['home', 'part', 'history', 'admin'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
+  if (hist && ['home', 'part', 'history', 'admin', 'docs'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
 }
 if (hist) {
   try {
@@ -472,7 +525,7 @@ if (hist) {
       var st = (e && e.state) || {};
       if (S.view === 'exam') { leaveExam(); return; }
       if (!S.token) return;
-      if (st.v === 'part' && st.p) { S.part = st.p; S.view = 'part'; } else if (st.v === 'history' || st.v === 'admin') { S.view = st.v; } else { S.view = S.role === 'admin' ? 'admin' : 'home'; }
+      if (st.v === 'part' && st.p) { S.part = st.p; S.view = 'part'; } else if (st.v === 'history' || st.v === 'admin' || st.v === 'docs') { S.view = st.v; } else { S.view = staff() ? 'admin' : 'home'; }
       render();
     });
   } catch (e) {}
@@ -490,19 +543,23 @@ function render() {
   else if (S.view === 'result') body = viewResult();
   else if (S.view === 'history') body = viewHistory();
   else if (S.view === 'admin') body = viewAdmin();
+  else if (S.view === 'docs') body = viewDocs();
+  else if (S.view === 'doc') body = viewDoc();
   app.innerHTML = topbar() + '<main class="wrap">' + body + '</main>';
   if (S.view === 'home' && !S.exercises) loadExercises();
   if (S.view === 'part' && !S.exercises) loadExercises();
   if (S.view === 'history' && !S.history) loadHistory();
   if (S.view === 'admin') adminLoad();
+  if (S.view === 'home' && !staff() && !S.asg && !S._lasg) loadMyAsg();
+  if (S.view === 'docs' && !S.docs) loadDocs();
 }
 
 function topbar() {
   var nav = '';
-  if (S.role === 'admin') {
+  if (staff()) {
     nav = navBtn('admin', 'shield', 'Quản trị') + navBtn('home', 'home', 'Luyện tập');
   } else {
-    nav = navBtn('home', 'home', 'Trang chủ') + navBtn('history', 'history', 'Lịch sử');
+    nav = navBtn('home', 'home', 'Trang chủ') + navBtn('docs', 'folder', 'Tài liệu') + navBtn('history', 'history', 'Lịch sử');
   }
   var ini = (S.user && S.user.fullName ? S.user.fullName.trim().split(/\s+/).pop()[0] : '?').toUpperCase();
   return '<header class="topbar"><div class="wrap"><div class="brand" data-act="home"><img class="logo" src="' + LOGO + '" alt=""><span>' + esc(S.appName) + '</span></div>' +
@@ -515,7 +572,7 @@ function navBtn(v, ic, label) {
 function openMenu() {
   var old = $('.menu'); if (old) { old.remove(); return; }
   var m = document.createElement('div'); m.className = 'menu';
-  m.innerHTML = '<div class="who"><b>' + esc(S.user.fullName) + '</b><div class="small muted">' + esc(S.role === 'admin' ? 'Giáo viên quản trị' : ('@' + S.user.username + (S.user.className ? ' · Lớp ' + S.user.className : ''))) + '</div></div>' +
+  m.innerHTML = '<div class="who"><b>' + esc(S.user.fullName) + '</b><div class="small muted">' + esc(S.role === 'admin' ? 'Quản trị viên' : S.role === 'teacher' ? 'Giáo viên · @' + S.user.username : ('@' + S.user.username + (S.user.className ? ' · Lớp ' + S.user.className : ''))) + '</div></div>' +
     '<button data-act="chpass">' + icon('key', 18) + 'Đổi mật khẩu</button>' +
     '<button data-act="theme">' + icon('moon', 18) + 'Đổi giao diện sáng / tối</button>' +
     '<button data-act="logout">' + icon('out', 18) + 'Đăng xuất</button>';
@@ -531,7 +588,7 @@ function viewAuth() {
       '<div class="field"><label>Mật khẩu</label><input class="input" type="password" name="password" autocomplete="current-password" required></div>' +
       '<button class="btn primary" style="width:100%" type="submit">Đăng nhập</button></form>'
     : '<form id="fReg"><div class="field"><label>Họ và tên *</label><input class="input" name="fullName" required></div>' +
-      '<div class="grid2"><div class="field"><label>Lớp *</label><input class="input" name="className" required></div><div class="field"><label>Trường</label><input class="input" name="school"></div></div>' +
+      '<div class="grid2"><div class="field"><label>Lớp *</label><div id="clsf">' + classField() + '</div></div><div class="field"><label>Trường</label><input class="input" name="school"></div></div>' +
       '<div class="field"><label>Điện thoại hoặc email (không bắt buộc)</label><input class="input" name="phone"></div>' +
       '<div class="field"><label>Tên đăng nhập * <span class="muted">(chữ không dấu, số, dấu . hoặc _)</span></label><input class="input" name="username" autocapitalize="none" required pattern="[A-Za-z0-9._]{3,20}"></div>' +
       '<div class="grid2"><div class="field"><label>Mật khẩu * (≥ 6 ký tự)</label><input class="input" type="password" name="password" minlength="6" required autocomplete="new-password"></div>' +
@@ -549,22 +606,32 @@ function bindAuth() {
     e.preventDefault(); var b = $('button[type=submit]', fl); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
     call('login', { username: fl.username.value, password: fl.password.value }).then(function (d) {
       S.token = d.token; S.user = d.user; S.role = d.user.role; S.mustChange = !!d.mustChange; store('hsg_token', d.token); authMsg = null;
-      go(S.role === 'admin' ? 'admin' : 'home');
+      go(staff() ? 'admin' : 'home');
       if (S.mustChange) setTimeout(function () { changePass(true); }, 300);
     }).catch(function (err) { authMsg = { type: 'err', text: err.message }; render(); });
   };
+  if (fr && S.classes === undefined) {
+    S.classes = null;
+    var put = function () { var f = $('#clsf'); if (f && !$('input[name=className]', f) || f && S.classes.length) f.innerHTML = classField(); };
+    call('listClasses').then(function (d) { S.classes = d; put(); }).catch(function () { S.classes = []; put(); });
+  }
   if (fr) fr.onsubmit = function (e) {
     e.preventDefault();
     if (fr.password.value !== fr.password2.value) { authMsg = { type: 'err', text: 'Hai mật khẩu chưa trùng nhau.' }; render(); return; }
     var b = $('button[type=submit]', fr); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
-    call('register', { fullName: fr.fullName.value, className: fr.className.value, school: fr.school.value, phone: fr.phone.value, username: fr.username.value, password: fr.password.value })
+    call('register', { fullName: fr.fullName.value, className: fr.className ? fr.className.value : '', classId: fr.classId ? fr.classId.value : '', school: fr.school.value, phone: fr.phone.value, username: fr.username.value, password: fr.password.value })
       .then(function (d) { authTab = 'login'; authMsg = { type: 'ok', text: d.message }; render(); })
       .catch(function (err) { authMsg = { type: 'err', text: err.message }; b.disabled = false; b.textContent = 'Gửi đăng ký'; var n = $('.notice'); if (n) n.remove(); $('.seg').insertAdjacentHTML('afterend', '<div class="notice err">' + esc(err.message) + '</div>'); });
   };
 }
+function classField() {
+  if (S.classes == null) return '<div class="input muted" style="display:flex;align-items:center;gap:8px"><span class="spin" style="width:14px;height:14px;border-width:2px"></span>Đang tải…</div>';
+  if (S.classes && S.classes.length) return '<select class="input" name="classId" required><option value="">— Chọn lớp —</option>' + S.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select>';
+  return '<input class="input" name="className" required>';
+}
 function changePass(forced) {
-  modal({ title: forced ? 'Đổi mật khẩu quản trị' : 'Đổi mật khẩu', dismiss: !forced,
-    html: (forced ? '<div class="notice info">Đây là lần đăng nhập đầu tiên với mật khẩu mặc định. Hãy đặt mật khẩu mới.</div>' : '') +
+  modal({ title: forced ? 'Đổi mật khẩu' : 'Đổi mật khẩu', dismiss: !forced,
+    html: (forced ? '<div class="notice info">Đây là lần đăng nhập đầu tiên với mật khẩu được cấp. Hãy đặt mật khẩu mới.</div>' : '') +
       '<div class="field"><label>Mật khẩu hiện tại</label><input class="input" type="password" id="op"></div>' +
       '<div class="field"><label>Mật khẩu mới (≥ 6 ký tự)</label><input class="input" type="password" id="np"></div>' +
       '<div class="field"><label>Nhập lại mật khẩu mới</label><input class="input" type="password" id="np2"></div><div id="cpm"></div>',
@@ -588,8 +655,9 @@ function viewHome() {
   var avg = done.length ? Math.round(done.reduce(function (a, e) { return a + e.best; }, 0) / done.length) : null;
   var first = S.user.fullName.trim().split(/\s+/).pop();
   var h = '<div class="hello"><h1>Chào ' + esc(first) + ' 👋</h1><p class="muted" style="margin:4px 0 0">' +
-    (S.role === 'admin' ? 'Chế độ xem thử: giáo viên làm bài sẽ không lưu kết quả.' : 'Chọn một phần để bắt đầu luyện tập.') + '</p></div>';
-  if (S.role !== 'admin') h += '<div class="stats"><div class="card stat"><b>' + done.length + '/' + ex.length + '</b><span>bài đã luyện</span></div>' +
+    (staff() ? 'Chế độ xem thử: giáo viên làm bài sẽ không lưu kết quả.' : 'Chọn một phần để bắt đầu luyện tập.') + '</p></div>';
+  if (!staff()) h += viewMyAsg();
+  if (!staff()) h += '<div class="stats"><div class="card stat"><b>' + done.length + '/' + ex.length + '</b><span>bài đã luyện</span></div>' +
     '<div class="card stat"><b>' + (avg == null ? '—' : avg + '%') + '</b><span>điểm cao nhất TB</span></div>' +
     '<div class="card stat"><b>' + ex.reduce(function (a, e) { return a + e.attempts; }, 0) + '</b><span>lượt làm bài</span></div></div>';
   h += '<div class="parts">' + PART_ORDER.map(function (p) {
@@ -623,14 +691,14 @@ function exCard(e) {
 }
 
 /* ================================================================== EXAM */
-function openExercise(id) {
-  S.view = 'boot'; render();
-  call('getExercise', { id: id }).then(function (ex) {
+function openExercise(id, asgId) {
+  S.view = 'boot'; S.test = null; render();
+  call('getExercise', { id: id, assignmentId: asgId || '' }).then(function (ex) {
     S.cur = { ex: ex, answers: {}, start: Date.now(), endAt: ex.timeLimit ? Date.now() + ex.timeLimit * 60000 : 0, pane: 'mat', submitting: false, warned: false,
-      aud: { plays: 0, url: null, loading: false } };
+      aud: { plays: 0, url: null, loading: false }, asg: asgId || '', assignment: ex.assignment || null };
     S.view = 'exam'; render(); window.scrollTo(0, 0);
     if (hist) { try { hist.push({ v: 'exam' }, {}); } catch (e) {} }
-  }).catch(function (e) { toast(e.message, 'err'); go(S.part ? 'part' : 'home'); });
+  }).catch(function (e) { toast(e.message, 'err'); go(asgId ? 'home' : S.part ? 'part' : 'home'); });
 }
 function splitPassage(p) { var i = p.indexOf('[TASK]'); return i < 0 ? { mat: p, task: '' } : { mat: p.slice(0, i).trim(), task: p.slice(i + 6).trim() }; }
 function inlineNos(txt) { var o = {}; String(txt).replace(/\{\{(\d+)\}\}/g, function (m, n) { o[+n] = true; return m; }); return o; }
@@ -649,7 +717,7 @@ function rich(text) {
 }
 function slot(no) {
   var it = itemByNo(no); if (!it) return '{{' + no + '}}';
-  if (S.cur.blankMode) return '<button type="button" class="blank' + (hasVal(S.cur.answers[no]) ? ' filled' : '') + '" data-act="goq" data-no="' + no + '" id="b' + no + '"><span class="bn">' + no + '</span><span class="bv">' + esc(blankText(it)) + '</span></button>';
+  if (S.cur.blankMode && S.cur.matInl[no]) return '<button type="button" class="blank' + (hasVal(S.cur.answers[no]) ? ' filled' : '') + '" data-act="goq" data-no="' + no + '" id="b' + no + '"><span class="bn">' + no + '</span><span class="bv">' + esc(blankText(it)) + '</span></button>';
   var v = S.cur.answers[no] || '';
   if (it.kind === 'choice') {
     var ch = parseChoices(S.cur.ex.choices).items;
@@ -672,28 +740,36 @@ function refreshBlanks() {
 function viewExam() {
   var ex = S.cur.ex, sp = splitPassage(ex.passage), inl = inlineNos(ex.passage), ch = parseChoices(ex.choices);
   // LANGUAGE IN USE / READING: bài đọc một bên (chỗ trống chỉ hiển thị), câu hỏi một bên.
-  S.cur.blankMode = ex.part !== 'LISTENING' && !!sp.mat && Object.keys(inl).length > 0;
-  if (S.cur.blankMode) inl = {};
+  // Chỗ trống trong bài đọc → ô hiển thị + thẻ câu hỏi; chỗ trống trong phần [TASK] (tóm tắt) → điền ngay trong khung.
+  var matInl = inlineNos(sp.mat || ''), taskInl = inlineNos(sp.task || '');
+  S.cur.blankMode = ex.part !== 'LISTENING' && !!sp.mat && Object.keys(matInl).length > 0;
+  S.cur.matInl = matInl;
+  if (S.cur.blankMode) inl = taskInl;
   var mat = '', qs = '';
   if (ex.part === 'LISTENING') mat += audioBox();
   if (ch.items.length && !ch.labelled) mat += '<div class="card chips">' + ch.items.map(function (c) { return '<span>' + esc(c.text) + '</span>'; }).join('') + '</div>';
   if (sp.mat) mat += '<div class="card passage">' + rich(sp.mat) + '</div>';
   if (ch.items.length && ch.labelled) qs += '<div class="card choices">' + ch.items.map(function (c) { return '<div class="c"><b>' + esc(c.label) + '</b><span>' + esc(c.text) + '</span></div>'; }).join('') + '</div>';
-  ex.items.forEach(function (it) { if (!inl[it.no]) qs += itemCard(it); });
+  // khung tóm tắt / ghi chú đặt ngay trước câu đầu tiên của nó (theo thứ tự câu hỏi)
+  var taskCard = sp.task ? '<div class="card passage">' + rich(sp.task) + '</div>' : '', taskDone = !taskCard;
+  ex.items.forEach(function (it) {
+    if (!taskDone && taskInl[it.no]) { qs += taskCard; taskDone = true; }
+    if (!inl[it.no]) qs += itemCard(it);
+  });
   if (ex.type === 'R_ORDER') qs += '<div class="card preview" id="preview"></div>';
-  if (sp.task) qs += '<div class="card passage">' + rich(sp.task) + '</div>';
+  if (!taskDone) qs += taskCard;
   var two = !!(mat && qs) && ex.part !== 'LISTENING';
   var answered = countAnswered(), total = ex.items.length;
   return '<div class="ebar"><div class="wrap"><button class="back" data-act="leave" aria-label="Thoát">' + icon('back') + '</button>' +
-    '<div class="tt"><b>' + esc(ex.title) + '</b><span><span class="ty">' + esc(TYPES[ex.type] || ex.type) + ' · </span>' + esc(ex.level) + ' · <span id="cnt">' + answered + '/' + total + '</span> câu</span></div>' +
+    '<div class="tt"><b>' + esc(S.test ? S.test.title : ex.title) + '</b><span><span class="ty">' + (S.test ? 'Mini test · Phần ' + (S.test.idx + 1) + '/' + S.test.sections.length + ' · ' : '') + esc(TYPES[ex.type] || ex.type) + ' · </span>' + esc(ex.level) + ' · <span id="cnt">' + answered + '/' + total + '</span> câu</span></div>' +
     '<div class="timer" id="timer">' + icon('clock', 16) + '<span id="tm">' + (ex.timeLimit ? mmss(ex.timeLimit * 60) : '0:00') + '</span></div>' +
     '<button class="btn primary sm" data-act="submit">Nộp bài</button></div><div class="prog"><i id="pg" style="width:' + (total ? answered * 100 / total : 0) + '%"></i></div></div>' +
-    '<main class="wrap">' + (S.role === 'admin' ? '<div class="notice info">Chế độ xem thử của giáo viên – kết quả không được lưu.</div>' : '') +
+    '<main class="wrap">' + (staff() ? '<div class="notice info">Chế độ xem thử của giáo viên – kết quả không được lưu.</div>' : '') + (S.cur.assignment ? '<div class="notice info">' + icon('task', 16) + ' Bài được giao · hạn nộp <b>' + esc(S.cur.assignment.dueAt) + '</b>' + (S.cur.assignment.dueMs < Date.now() ? ' · <b>đã quá hạn – bài sẽ ghi “Nộp muộn”</b>' : '') + (S.cur.assignment.note ? '<div class="small" style="margin-top:4px">' + esc(S.cur.assignment.note) + '</div>' : '') + '</div>' : '') + secTabs() +
     (ex.instructions ? '<div class="card instr">' + fmtInline(ex.instructions) + '</div>' : '') +
     (two ? '<div class="seg ptabs show" style="width:100%"><button style="flex:1" data-act="pane" data-p="mat" class="' + (S.cur.pane === 'mat' ? 'on' : '') + '">' + (ex.part === 'LISTENING' ? 'Audio' : 'Ngữ liệu') + '</button><button style="flex:1" data-act="pane" data-p="qs" class="' + (S.cur.pane === 'qs' ? 'on' : '') + '">Câu hỏi</button></div>' : '') +
     '<div class="exam-body ' + (two ? 'two' : '') + '">' + (mat ? '<div class="pane ' + (two && S.cur.pane !== 'mat' ? 'off' : '') + '" id="pmat">' + mat + '</div>' : '') +
     (qs ? '<div class="pane' + (ex.type === 'U_GCLOZE' ? ' compact' : '') + ' ' + (two && S.cur.pane !== 'qs' ? 'off' : '') + '" id="pqs">' + qs + '</div>' : '') + '</div>' +
-    '<div class="foot"><button class="btn" data-act="leave">Thoát</button><button class="btn primary" data-act="submit">Nộp bài</button></div></main>';
+    '<div class="foot"><button class="btn" data-act="leave">Thoát</button>' + (S.test && S.test.idx < S.test.sections.length - 1 ? '<button class="btn" data-act="sec" data-i="' + (S.test.idx + 1) + '">Phần tiếp theo →</button>' : '') + '<button class="btn primary" data-act="submit">Nộp bài</button></div></main>';
 }
 function itemCard(it) {
   var v = S.cur.answers[it.no], h = '<div class="card q" id="q' + it.no + '"><div class="qh"><span class="qn">' + it.no + '</span><div class="pr">';
@@ -736,6 +812,7 @@ function updateProgress() {
   var p = $('#pg'); if (p) p.style.width = (t ? n * 100 / t : 0) + '%';
   if (S.cur.ex.type === 'R_ORDER') renderPreview();
   refreshBlanks();
+  if (S.test) S.test.sections.forEach(function (sec, i) { var b = document.getElementById('st' + i); if (b) $('.sn', b).textContent = secAnswered(sec) + '/' + sec.items.length; });
 }
 function renderPreview() {
   var el = $('#preview'); if (!el) return;
@@ -763,7 +840,8 @@ function startTimer() {
       var left = (S.cur.endAt - Date.now()) / 1000;
       if (el) el.textContent = mmss(left);
       if (box) box.classList.toggle('warn', left <= 60);
-      if (left <= 60 && !S.cur.warned) { S.cur.warned = true; toast('Còn 1 phút! Bài sẽ tự nộp khi hết giờ.', 'err'); }
+      var W = S.test || S.cur;
+      if (left <= 60 && !W.warned) { W.warned = true; toast('Còn 1 phút! Bài sẽ tự nộp khi hết giờ.', 'err'); }
       if (left <= 0) { stopTimer(); doSubmit(true); }
     } else if (el) el.textContent = mmss((Date.now() - S.cur.start) / 1000);
   };
@@ -772,15 +850,16 @@ function startTimer() {
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 function leaveExam() {
   confirmBox('Thoát bài làm?', '<p>Câu trả lời của em sẽ không được lưu.</p>', 'Thoát', 'danger').then(function (ok) {
-    if (ok) { stopTimer(); var a = $('#aud'); if (a) a.pause(); go('part', { part: S.cur.ex.part }); }
+    if (ok) { stopTimer(); var a = $('#aud'); if (a) a.pause(); var back = S.test || S.cur.asg ? (staff() ? 'admin' : 'home') : 'part'; S.test = null; go(back, back === 'part' ? { part: S.cur.ex.part } : {}); }
     else if (hist) { try { hist.push({ v: 'exam' }, {}); } catch (e) {} }
   });
 }
 function submitAsk() {
-  var left = S.cur.ex.items.length - countAnswered();
+  var left = S.test ? S.test.sections.reduce(function (n, sec) { return n + sec.items.length - secAnswered(sec); }, 0) : S.cur.ex.items.length - countAnswered();
   confirmBox('Nộp bài?', left ? '<p>Em còn <b>' + left + '</b> câu chưa trả lời. Vẫn nộp bài?</p>' : '<p>Em đã trả lời tất cả các câu.</p>', 'Nộp bài').then(function (ok) { if (ok) doSubmit(false); });
 }
 function doSubmit(auto) {
+  if (S.test) return doSubmitTest(auto);
   if (!S.cur || S.cur.submitting) return;
   S.cur.submitting = true; stopTimer();
   var a = $('#aud'); if (a) a.pause();
@@ -788,8 +867,8 @@ function doSubmit(auto) {
   if (auto) toast('Hết giờ – bài đã được tự động nộp.', 'err');
   call('submit', { id: S.cur.ex.id, attemptToken: S.cur.ex.attemptToken, answers: S.cur.answers, clientDuration: (Date.now() - S.cur.start) / 1000, auto: !!auto })
     .then(function (r) {
-      r.title = S.cur.ex.title; r.exercise = S.cur.ex; r.answers = S.cur.answers;
-      S.result = r; S.exercises = null; S.history = null; go('result');
+      r.title = S.cur.ex.title; r.exercise = S.cur.ex; r.answers = S.cur.answers; r.asg = S.cur.asg;
+      S.result = r; S.exercises = null; S.history = null; S.asg = null; go('result');
     }).catch(function (e) {
       S.cur.submitting = false; toast(e.message, 'err');
       $$('[data-act=submit]').forEach(function (b) { b.disabled = false; b.textContent = 'Nộp bài'; });
@@ -859,6 +938,7 @@ function answerText(it, val, ex) {
 }
 function viewResult() {
   var r = S.result; if (!r) return '<div class="empty">Không có dữ liệu.</div>';
+  if (r.isTest || r.locked) return viewResult2(r);
   var ex = r.exercise, p = Math.round(r.percent);
   var col = p >= 80 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
   var msg = p >= 90 ? 'Xuất sắc!' : p >= 75 ? 'Rất tốt!' : p >= 50 ? 'Khá ổn – cố lên!' : 'Cần luyện thêm nhé!';
@@ -867,14 +947,14 @@ function viewResult() {
     '<div class="rs"><div class="card rsum" style="justify-content:center"><div class="ring" style="background:conic-gradient(' + col + ' ' + (p * 3.6) + 'deg,var(--surface-2) 0)"><div><div><b>' + p + '%</b><span>' + r.score + '/' + r.total + ' câu</span></div></div></div></div>' +
     '<div class="card rsum"><div class="kv"><span class="muted small">Đánh giá</span><b>' + msg + '</b></div><div class="kv"><span class="muted small">Thời gian làm bài</span><b>' + dur(r.durationSec) + '</b></div>' +
     (r.submittedAt ? '<div class="kv"><span class="muted small">Nộp lúc</span><b style="font-size:16px">' + esc(r.submittedAt) + '</b></div>' : '') +
-    (r.auto ? '<span class="badge b-warn">Tự nộp khi hết giờ</span>' : '') +
+    (r.auto ? '<span class="badge b-warn">Tự nộp khi hết giờ</span>' : '') + (r.late ? '<span class="badge b-bad">Nộp muộn</span>' : '') +
     (r.review ? '<div class="notice info" style="margin:0;flex-basis:100%">Một số câu viết chưa khớp đáp án mẫu – giáo viên sẽ xem lại và có thể cộng điểm.</div>' : '') + '</div></div>' +
     '<div class="row" style="margin-bottom:12px"><div class="seg"><button data-act="rf" data-f="all" class="' + (filt === 'all' ? 'on' : '') + '">Tất cả</button><button data-act="rf" data-f="bad" class="' + (filt === 'bad' ? 'on' : '') + '">Câu sai (' + r.detail.filter(function (d) { return !d.correct; }).length + ')</button></div><div class="spacer"></div>' +
-    (ex ? '<button class="btn primary" data-act="open" data-id="' + esc(ex.id) + '">Làm lại</button>' : '') + '</div>';
+    (ex && !r.asg && !r.assignmentId ? '<button class="btn primary" data-act="open" data-id="' + esc(ex.id) + '">Làm lại</button>' : '') + '</div>';
   h += r.detail.filter(function (d) { return filt === 'all' || !d.correct; }).map(function (d) { return resItem(d, ex, false); }).join('');
   return h + '<div style="height:30px"></div>';
 }
-function resItem(d, ex, adminMode, attemptId) {
+function resItem(d, ex, adminMode, attemptId, sec) {
   var it = ex ? ex.items.filter(function (i) { return i.no === d.no; })[0] : null;
   var cls = d.correct ? 'ok' : d.review ? 'rv' : 'bad';
   var pr = it ? (it.prompt || '') : '';
@@ -886,7 +966,8 @@ function resItem(d, ex, adminMode, attemptId) {
     '<div class="ans"><div><span class="muted">Em trả lời: </span><span class="y">' + (d.given ? esc(answerText(it, d.given, ex)) : '<i class="muted">(bỏ trống)</i>') + '</span></div>' +
     (!d.correct || adminMode ? expectedHtml(it, d.expected, ex) : '') + '</div>' +
     (d.explanation ? '<div class="ex">💡 ' + esc(d.explanation) + '</div>' : '');
-  if (adminMode) h += '<div class="ovr"><button class="btn sm ok" data-act="ovr" data-a="' + esc(attemptId) + '" data-no="' + d.no + '" data-c="1">' + icon('check', 14) + ' Chấm đúng</button><button class="btn sm danger" data-act="ovr" data-a="' + esc(attemptId) + '" data-no="' + d.no + '" data-c="0">' + icon('x', 14) + ' Chấm sai</button></div>';
+  var sa = sec == null ? '' : ' data-sec="' + sec + '"';
+  if (adminMode) h += '<div class="ovr"><button class="btn sm ok" data-act="ovr" data-a="' + esc(attemptId) + '" data-no="' + d.no + '"' + sa + ' data-c="1">' + icon('check', 14) + ' Chấm đúng</button><button class="btn sm danger" data-act="ovr" data-a="' + esc(attemptId) + '" data-no="' + d.no + '"' + sa + ' data-c="0">' + icon('x', 14) + ' Chấm sai</button></div>';
   return h + '</div>';
 }
 function expectedHtml(it, expected, ex) {
@@ -906,34 +987,34 @@ function viewHistory() {
   return h + '<div class="ulist">' + S.history.map(attemptCard).join('') + '</div>';
 }
 function attemptCard(x) {
-  return '<button class="card ex pe-' + x.part + '" data-act="attempt" data-id="' + esc(x.attemptId) + '"><div class="score-pill ' + pctClass(x.percent) + '">' + Math.round(x.percent) + '%</div><div class="main"><div class="t">' + esc(x.title) + '</div><div class="row">' +
-    lvBadge(x.level) + '<span class="badge">' + esc(PARTS[x.part] ? PARTS[x.part].name : x.part) + '</span><span class="badge">' + x.score + '/' + x.total + '</span><span class="badge">' + icon('clock', 12) + ' ' + mmss(x.durationSec) + '</span>' +
-    (x.review ? '<span class="badge b-warn">Chờ GV xem lại</span>' : '') + (S.role === 'admin' ? '<span class="badge">' + esc(x.fullName) + '</span>' : '') +
+  return '<button class="card ex pe-' + x.part + '" data-act="attempt" data-id="' + esc(x.attemptId) + '"><div class="score-pill ' + pctClass(x.percent) + '">' + (x.isTest || x.assignmentId ? fmt10(x.score10) : Math.round(x.percent) + '%') + '</div><div class="main"><div class="t">' + esc(x.title) + '</div><div class="row">' +
+    lvBadge(x.level) + '<span class="badge">' + esc(x.isTest ? 'Mini test' : PARTS[x.part] ? PARTS[x.part].name : x.part) + '</span>' + (x.assignmentId ? '<span class="badge b-asg">Bài được giao</span>' : '') + (x.late ? '<span class="badge b-bad">Nộp muộn</span>' : '') + (x.locked ? '<span class="badge">Đáp án mở sau ' + esc(x.revealAt) + '</span>' : '') + '<span class="badge">' + x.score + '/' + x.total + '</span><span class="badge">' + icon('clock', 12) + ' ' + mmss(x.durationSec) + '</span>' +
+    (x.review ? '<span class="badge b-warn">Chờ GV xem lại</span>' : '') + (staff() ? '<span class="badge">' + esc(x.fullName) + (userClass(x.userId) ? ' · ' + esc(userClass(x.userId)) : '') + '</span>' : '') +
     '</div><div class="small muted" style="margin-top:6px">' + esc(x.submittedAt) + '</div></div></button>';
 }
 function openAttempt(id) {
   call('getAttempt', { attemptId: id }).then(function (d) {
-    if (S.role === 'admin') { S.admin.attempt = d; S.admin.tab = 'attempt'; go('admin'); return; }
-    S.result = { title: d.title, exercise: d.exercise, score: d.score, total: d.total, percent: d.percent, durationSec: d.durationSec, review: d.review, detail: d.detail, submittedAt: d.submittedAt, fromHistory: true };
+    if (staff()) { A.backTab = A.tab === 'attempt' ? (A.backTab || 'results') : A.tab; A.attempt = d; A.tab = 'attempt'; go('admin'); return; }
+    S.result = Object.assign({}, d, { fromHistory: true });
     go('result');
   }).catch(function (e) { toast(e.message, 'err'); });
 }
 
 /* ================================================================= ADMIN */
 var A = S.admin;
+var ADMIN_NEED = { overview: ['ov', 'cls'], pending: ['users', 'cls'], students: ['users', 'cls'], results: ['results', 'users', 'exs', 'cls', 'asgs', 'tests'],
+  exercises: ['exs'], assign: ['asgs', 'cls'], asgedit: ['cls', 'users', 'exs', 'tests'], asgd: [], tests: ['tests', 'exs'], testedit: ['exs'],
+  docs: ['docs', 'cls'], classes: ['cls', 'teachers'], teachers: ['teachers'], attempt: [], exedit: [] };
+var ADMIN_KEYS = ['ov', 'users', 'results', 'exs', 'cls', 'asgs', 'tests', 'docs', 'teachers'];
 function adminLoad() {
-  var t = A.tab;
-  var need = { overview: 'ov', pending: 'users', students: 'users', results: 'results', exercises: 'exs' }[t];
-  if (!need || A[need]) { if (t === 'results' && !A.users) fetchAdmin('users'); return; }
-  fetchAdmin(need);
-  if (t === 'results' && !A.users) fetchAdmin('users');
-  if (t === 'results' && !A.exs) fetchAdmin('exs');
-  if (t === 'overview' && !A.users) fetchAdmin('users');
+  (ADMIN_NEED[A.tab] || []).forEach(function (k) { if (!A[k]) fetchAdmin(k); });
 }
 function fetchAdmin(k) {
   if (A['_l' + k]) return;
   var p = k === 'ov' ? call('adminOverview') : k === 'users' ? call('adminUsers') : k === 'exs' ? call('adminExercises') :
-    call('adminResults', { userId: A.fUser || '', exerciseId: A.fEx || '', reviewOnly: !!A.fReview });
+    k === 'cls' ? call('staffClasses') : k === 'asgs' ? call('staffAssignments') : k === 'tests' ? call('staffTests') :
+    k === 'docs' ? call('staffDocs') : k === 'teachers' ? call('adminTeachers') :
+    call('adminResults', { userId: A.fUser || '', exerciseId: A.fEx || '', reviewOnly: !!A.fReview, classId: A.fCls || '', assignmentId: A.fAsg || '' });
   A['_l' + k] = true;
   var seq = A['_s' + k] = (A['_s' + k] || 0) + 1;
   p.then(function (d) { if (A['_s' + k] !== seq) return; A[k] = d; A['_l' + k] = false; if (S.view === 'admin') render(); })
@@ -941,55 +1022,65 @@ function fetchAdmin(k) {
 }
 // Xoá dữ liệu đã tải để lần hiển thị sau lấy bản mới; bỏ qua mọi kết quả cũ còn đang về.
 function invalidate() { for (var i = 0; i < arguments.length; i++) { var k = arguments[i]; A[k] = null; A['_l' + k] = false; A['_s' + k] = (A['_s' + k] || 0) + 1; } }
-function refreshAdmin() { invalidate('ov', 'users', 'results', 'exs'); render(); }
+function refreshAdmin() { invalidate.apply(null, ADMIN_KEYS); if (A.tab === 'asgd' && A.asgd) openAsgDetail(A.asgd.id); render(); }
 function viewAdmin() {
   var pend = A.users ? A.users.filter(function (u) { return u.status === 'CHO_DUYET'; }).length : (A.ov ? A.ov.pending : 0);
-  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập']];
-  var h = '<div class="ph"><h1>Quản trị</h1><div class="spacer"></div><button class="btn sm" data-act="arefresh">Làm mới</button></div><div class="tabs">' +
-    tabs.map(function (t) { return '<button data-act="atabs" data-t="' + t[0] + '" class="' + (A.tab === t[0] || (A.tab === 'exedit' && t[0] === 'exercises') ? 'on' : '') + '">' + t[1] + (t[0] === 'pending' && pend ? '<span class="n">' + pend + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập'], ['docs', 'Tài liệu']];
+  if (isAdm()) tabs.push(['classes', 'Lớp học'], ['teachers', 'Giáo viên']);
+  var parent = { exedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
+  var h = '<div class="ph"><h1>' + (isAdm() ? 'Quản trị' : 'Giáo viên') + '</h1><div class="spacer"></div><button class="btn sm" data-act="arefresh">Làm mới</button></div><div class="tabs">' +
+    tabs.map(function (t) { return '<button data-act="atabs" data-t="' + t[0] + '" class="' + (parent === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'pending' && pend ? '<span class="n">' + pend + '</span>' : '') + '</button>'; }).join('') + '</div>';
   var L = '<div class="loading"><span class="spin"></span>Đang tải…</div>';
   if (A.tab === 'overview') {
     var o = A.ov; if (!o) return h + L;
-    return h + '<div class="kpis">' + kpi(o.pending, 'tài khoản chờ duyệt', o.pending ? 'var(--bad)' : '') + kpi(o.approved, 'học sinh đã duyệt') + kpi(o.attemptsWeek, 'lượt làm bài 7 ngày qua') +
-      kpi(o.attempts, 'tổng lượt làm bài') + kpi(o.avgPercent + '%', 'tỉ lệ đúng trung bình') + kpi(o.review, 'lượt cần GV xem lại', o.review ? 'var(--warn)' : '') + '</div>' +
-      '<div class="card pad"><div class="row"><div style="flex:1;min-width:220px"><h3>Kho bài luyện</h3><p class="muted" style="margin:4px 0 0">' + o.exercises + ' bài đang mở / ' + o.exercisesAll + ' bài. Thêm, sửa, xoá bài ngay trong “Kho bài tập”, hoặc sửa trực tiếp trên Google Sheets.</p></div>' +
-      '<button class="btn primary" data-act="exnew">+ Thêm bài tập</button><a class="btn" href="' + esc(o.sheetUrl) + '" target="_blank" rel="noopener">' + icon('sheet', 18) + 'Mở Google Sheet</a></div></div>';
+    return h + viewOverview(o);
   }
   if (A.tab === 'pending' || A.tab === 'students') {
     if (!A.users) return h + L;
     var list = A.users.filter(function (u) { return A.tab === 'pending' ? u.status === 'CHO_DUYET' : u.status !== 'CHO_DUYET'; });
     if (A.tab === 'students' && A.q) { var q = A.q.toLowerCase(); list = list.filter(function (u) { return (u.fullName + ' ' + u.username + ' ' + u.className + ' ' + u.school).toLowerCase().indexOf(q) >= 0; }); }
-    var top = A.tab === 'students' ? '<div class="field"><input class="input" id="uq" placeholder="Tìm theo tên, lớp, trường…" value="' + esc(A.q || '') + '"></div>' : '';
+    if (A.tab === 'students' && A.uCls) list = list.filter(function (u) { return A.uCls === '_none' ? !u.classId : u.classId === A.uCls; });
+    var top = A.tab === 'students' ? '<div class="filters" style="grid-template-columns:1fr auto"><input class="input" id="uq" placeholder="Tìm theo tên, lớp, trường…" value="' + esc(A.q || '') + '">' + classSelect('ucf', A.uCls, 'Tất cả các lớp', isAdm()) + '</div>' : '';
     if (!list.length) return h + top + '<div class="card empty">' + (A.tab === 'pending' ? 'Không có tài khoản nào đang chờ duyệt.' : 'Chưa có học sinh.') + '</div>';
     return h + top + '<div class="ulist">' + list.map(userCard).join('') + '</div>';
   }
   if (A.tab === 'results') {
-    var f = '<div class="filters"><select class="input" id="fu"><option value="">Tất cả học sinh</option>' + (A.users || []).filter(function (u) { return u.status !== 'CHO_DUYET'; }).map(function (u) { return '<option value="' + esc(u.id) + '"' + (A.fUser === u.id ? ' selected' : '') + '>' + esc(u.fullName + ' – ' + u.className) + '</option>'; }).join('') + '</select>' +
-      '<select class="input" id="fe"><option value="">Tất cả bài</option>' + (A.exs || []).map(function (e) { return '<option value="' + esc(e.id) + '"' + (A.fEx === e.id ? ' selected' : '') + '>' + esc(e.level + ' · ' + e.title) + '</option>'; }).join('') + '</select>' +
-      '<label class="row" style="gap:8px"><button class="sw ' + (A.fReview ? 'on' : '') + '" data-act="frv" aria-label="Chỉ bài cần xem lại"></button><span class="small">Chỉ bài cần xem lại</span></label></div>';
+    var f = '<div class="filters">' + classSelect('fc', A.fCls, 'Tất cả các lớp') + '<select class="input" id="fa"><option value="">Mọi bài (kể cả tự luyện)</option>' + (A.asgs || []).map(function (a) { return '<option value="' + esc(a.id) + '"' + (A.fAsg === a.id ? ' selected' : '') + '>Giao: ' + esc(a.title + ' – hạn ' + a.dueStr) + '</option>'; }).join('') + '</select><select class="input" id="fu"><option value="">Tất cả học sinh</option>' + (A.users || []).filter(function (u) { return u.status !== 'CHO_DUYET' && (!A.fCls || u.classId === A.fCls); }).map(function (u) { return '<option value="' + esc(u.id) + '"' + (A.fUser === u.id ? ' selected' : '') + '>' + esc(u.fullName + ' – ' + u.className) + '</option>'; }).join('') + '</select>' +
+      '<select class="input" id="fe"><option value="">Tất cả bài</option>' + (A.tests || []).map(function (e) { return '<option value="' + esc(e.id) + '"' + (A.fEx === e.id ? ' selected' : '') + '>Mini test · ' + esc(e.title) + '</option>'; }).join('') + (A.exs || []).map(function (e) { return '<option value="' + esc(e.id) + '"' + (A.fEx === e.id ? ' selected' : '') + '>' + esc(e.level + ' · ' + e.title) + '</option>'; }).join('') + '</select>' +
+      '<label class="row" style="gap:8px"><button class="sw ' + (A.fReview ? 'on' : '') + '" data-act="frv" aria-label="Chỉ bài cần xem lại"></button><span class="small">Chỉ bài cần xem lại</span></label><button class="btn sm" data-act="xres"' + (A.results && A.results.length ? '' : ' disabled') + '>' + icon('dl', 16) + 'Xuất Excel</button></div>';
     if (!A.results) return h + f + L;
     if (!A.results.length) return h + f + '<div class="card empty">Chưa có kết quả phù hợp.</div>';
-    return h + f + '<div class="ulist">' + A.results.map(attemptCard).join('') + '</div>';
+    return h + f + '<div class="small muted" style="margin:-4px 0 10px">' + A.results.length + ' lượt làm bài</div><div class="ulist">' + A.results.map(attemptCard).join('') + '</div>';
   }
   if (A.tab === 'attempt') {
     var d = A.attempt;
-    return h + '<div class="ph"><button class="back" data-act="atabs" data-t="results">' + icon('back') + '</button><div><h2>' + esc(d.fullName) + ' – ' + esc(d.title) + '</h2><div class="muted small">' + esc(d.submittedAt) + ' · ' + mmss(d.durationSec) + ' · <b>' + d.score + '/' + d.total + ' (' + d.percent + '%)</b></div></div></div>' +
-      '<div class="notice info">Bấm “Chấm đúng / Chấm sai” để điều chỉnh từng câu; điểm sẽ tự tính lại.</div>' +
-      d.detail.map(function (x) { return resItem(x, d.exercise, true, d.attemptId); }).join('');
+    var body = d.isTest ? d.sections.map(function (sec, i) { return '<div class="sechead"><b>Phần ' + (i + 1) + ': ' + esc(sec.title) + '</b><span class="badge">' + sec.score + '/' + sec.total + '</span></div>' + sec.detail.map(function (x) { return resItem(x, sec.exercise, true, d.attemptId, i); }).join(''); }).join('')
+      : d.detail.map(function (x) { return resItem(x, d.exercise, true, d.attemptId); }).join('');
+    return h + '<div class="ph"><button class="back" data-act="atback">' + icon('back') + '</button><div><h2>' + esc(d.fullName) + ' – ' + esc(d.title) + '</h2><div class="muted small">' + esc(d.submittedAt) + ' · ' + mmss(d.durationSec) + ' · <b>' + d.score + '/' + d.total + ' (' + d.percent + '%) · ' + fmt10(d.score10) + ' điểm</b>' + (d.late ? ' · <span style="color:var(--bad)">Nộp muộn</span>' : '') + '</div></div></div>' +
+      '<div class="notice info">Bấm “Chấm đúng / Chấm sai” để điều chỉnh từng câu; điểm sẽ tự tính lại.</div>' + body;
   }
   if (A.tab === 'exercises') return viewExBank(h);
   if (A.tab === 'exedit') return viewExEdit(h);
+  if (A.tab === 'assign') return viewAssign(h);
+  if (A.tab === 'asgedit') return viewAsgEdit(h);
+  if (A.tab === 'asgd') return viewAsgDetail(h);
+  if (A.tab === 'tests') return viewTests(h);
+  if (A.tab === 'testedit') return viewTestEdit(h);
+  if (A.tab === 'docs') return viewStaffDocs(h);
+  if (A.tab === 'classes') return viewClasses(h);
+  if (A.tab === 'teachers') return viewTeachers(h);
   return h;
 }
 function kpi(v, label, color) { return '<div class="card kpi"><b' + (color ? ' style="color:' + color + '"' : '') + '>' + esc(v) + '</b><span>' + esc(label) + '</span></div>'; }
 function userCard(u) {
   var st = { CHO_DUYET: '<span class="badge b-warn">Chờ duyệt</span>', DA_DUYET: '<span class="badge b-ok">Đã duyệt</span>', KHOA: '<span class="badge b-bad">Đã khoá</span>' }[u.status] || '';
   var acts = u.status === 'CHO_DUYET'
-    ? '<button class="btn sm primary" data-act="ust" data-id="' + u.id + '" data-s="DA_DUYET">' + icon('check', 14) + 'Duyệt</button><button class="btn sm danger" data-act="udel" data-id="' + u.id + '">Từ chối</button>'
+    ? '<button class="btn sm primary" data-act="ust" data-id="' + u.id + '" data-s="DA_DUYET">' + icon('check', 14) + 'Duyệt</button>' + (isAdm() ? '<button class="btn sm danger" data-act="udel" data-id="' + u.id + '">Từ chối</button>' : '<button class="btn sm danger" data-act="ust" data-id="' + u.id + '" data-s="KHOA">Từ chối</button>')
     : '<button class="btn sm" data-act="ures" data-id="' + u.id + '">Xem kết quả</button>' +
       (u.status === 'KHOA' ? '<button class="btn sm ok" data-act="ust" data-id="' + u.id + '" data-s="DA_DUYET">Mở khoá</button>' : '<button class="btn sm" data-act="ust" data-id="' + u.id + '" data-s="KHOA">Khoá</button>') +
-      '<button class="btn sm" data-act="upw" data-id="' + u.id + '">Đặt lại mật khẩu</button><button class="btn sm danger" data-act="udel" data-id="' + u.id + '">Xoá</button>';
-  return '<div class="card u"><div class="top"><div style="flex:1;min-width:0"><div class="nm">' + esc(u.fullName) + ' ' + st + '</div><div class="meta">@' + esc(u.username) + ' · Lớp ' + esc(u.className) + (u.school ? ' · ' + esc(u.school) : '') + (u.phone ? ' · ' + esc(u.phone) : '') + '</div>' +
+      '<button class="btn sm" data-act="upw" data-id="' + u.id + '">Đặt lại mật khẩu</button>' + (isAdm() ? '<button class="btn sm danger" data-act="udel" data-id="' + u.id + '">Xoá</button>' : '');
+  if (isAdm() && A.cls && A.cls.length) acts += '<select class="input ucsel" data-id="' + esc(u.id) + '" aria-label="Xếp lớp"><option value="">— Chưa xếp lớp —</option>' + A.cls.map(function (c) { return '<option value="' + esc(c.id) + '"' + (u.classId === c.id ? ' selected' : '') + '>Lớp ' + esc(c.name) + '</option>'; }).join('') + '</select>';
+  return '<div class="card u"><div class="top"><div style="flex:1;min-width:0"><div class="nm">' + esc(u.fullName) + ' ' + st + (!u.classId && A.cls && A.cls.length ? ' <span class="badge b-warn">Chưa xếp lớp</span>' : '') + '</div><div class="meta">@' + esc(u.username) + ' · Lớp ' + esc(u.className) + (u.school ? ' · ' + esc(u.school) : '') + (u.phone ? ' · ' + esc(u.phone) : '') + '</div>' +
     '<div class="meta">' + (u.status === 'CHO_DUYET' ? 'Đăng ký: ' + esc(u.createdAt) : u.attempts + ' lượt làm bài' + (u.avgPercent != null ? ' · TB ' + u.avgPercent + '%' : '') + ' · ' + u.totalMinutes + ' phút luyện' + (u.lastAttempt ? ' · Gần nhất: ' + esc(u.lastAttempt) : '')) + '</div></div></div>' +
     '<div class="acts">' + acts + '</div></div>';
 }
@@ -1208,9 +1299,9 @@ function uploadAudio(file) {
 function viewExBank(h) {
   if (!A.exs) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
   var fp = A.exPart || 'ALL', fl = A.exLv || 'ALL', q = (A.exQ || '').toLowerCase();
-  var list = A.exs.filter(function (e) { return (fp === 'ALL' || e.part === fp) && (fl === 'ALL' || e.level === fl) && (!q || (e.title + ' ' + e.id + ' ' + (TYPES[e.type] || '')).toLowerCase().indexOf(q) >= 0); });
+  var list = A.exs.filter(function (e) { return (fp === 'ALL' || e.part === fp) && (fl === 'ALL' || e.level === fl) && (!A.exMine || e.canEdit) && (!q || (e.title + ' ' + e.id + ' ' + (TYPES[e.type] || '')).toLowerCase().indexOf(q) >= 0); });
   var top = '<div class="card pad bankhead"><div><h3>Kho bài tập</h3><div class="muted small">' + A.exs.length + ' bài · ' + A.exs.filter(function (e) { return e.active; }).length + ' bài đang mở cho học sinh</div></div>' +
-    '<button class="btn primary" data-act="exnew">+ Thêm bài tập</button></div>' +
+    '<div class="row">' + (isAdm() ? '' : '<label class="row small" style="gap:8px"><button class="sw ' + (A.exMine ? 'on' : '') + '" data-act="exmine" aria-label="Chỉ bài của tôi"></button>Bài của tôi</label>') + '<button class="btn primary" data-act="exnew">+ Thêm bài tập</button></div></div>' +
     '<div class="filters" style="grid-template-columns:1fr auto auto"><input class="input" id="exq" placeholder="Tìm theo tên hoặc mã bài…" value="' + esc(A.exQ || '') + '">' +
     '<select class="input" id="exp"><option value="ALL">Tất cả các phần</option>' + PART_ORDER.map(function (p) { return '<option value="' + p + '"' + (fp === p ? ' selected' : '') + '>' + PARTS[p].name + '</option>'; }).join('') + '</select>' +
     '<select class="input" id="exl"><option value="ALL">Mọi cấp độ</option>' + ['B1', 'B2', 'C1'].map(function (l) { return '<option' + (fl === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></div>';
@@ -1221,12 +1312,576 @@ function viewExBank(h) {
     return '<div class="group"><h3>' + PARTS[p].name + ' · ' + g.length + '</h3><div class="ulist">' + g.map(function (e) {
       return '<div class="card u ex pe-' + p + '" style="display:block;cursor:default"><div class="top"><div style="flex:1;min-width:0"><div class="nm">' + esc(e.title) + '</div><div class="row" style="gap:6px;margin-top:6px">' + lvBadge(e.level) +
         '<span class="badge">' + esc(TYPES[e.type] || e.type) + '</span><span class="badge">' + e.itemCount + ' câu</span><span class="badge">' + e.attempts + ' lượt' + (e.avgPercent != null ? ' · TB ' + e.avgPercent + '%' : '') + '</span>' +
-        (p === 'LISTENING' ? (e.hasAudio ? '<span class="badge b-ok">Đã gắn audio</span>' : '<span class="badge b-warn">Chưa gắn audio</span>') : '') + '</div><div class="small muted" style="margin-top:4px">Mã: ' + esc(e.id) + '</div></div>' +
-        '<button class="sw ' + (e.active ? 'on' : '') + '" data-act="exsw" data-id="' + esc(e.id) + '" aria-label="Hiển thị"></button></div>' +
-        '<div class="acts"><button class="btn sm" data-act="open" data-id="' + esc(e.id) + '">' + icon('play', 12) + 'Làm thử</button><button class="btn sm" data-act="exedit" data-id="' + esc(e.id) + '">' + icon('pen', 14) + 'Sửa</button>' +
-        '<button class="btn sm" data-act="excopy" data-id="' + esc(e.id) + '">Nhân bản</button><button class="btn sm danger" data-act="exdel" data-id="' + esc(e.id) + '">Xoá</button></div></div>';
+        (p === 'LISTENING' ? (e.hasAudio ? '<span class="badge b-ok">Đã gắn audio</span>' : '<span class="badge b-warn">Chưa gắn audio</span>') : '') + '</div><div class="small muted" style="margin-top:4px">Mã: ' + esc(e.id) + ' · Người tạo: ' + esc(e.createdByName || 'Quản trị viên') + '</div></div>' +
+        (e.canEdit ? '<button class="sw ' + (e.active ? 'on' : '') + '" data-act="exsw" data-id="' + esc(e.id) + '" aria-label="Hiển thị"></button>' : (e.active ? '' : '<span class="badge">Đang ẩn</span>')) + '</div>' +
+        '<div class="acts"><button class="btn sm" data-act="open" data-id="' + esc(e.id) + '">' + icon('play', 12) + 'Làm thử</button><button class="btn sm primary" data-act="asgnew" data-tt="EX" data-id="' + esc(e.id) + '">' + icon('task', 14) + 'Giao bài</button>' +
+        (e.canEdit ? '<button class="btn sm" data-act="exedit" data-id="' + esc(e.id) + '">' + icon('pen', 14) + 'Sửa</button>' : '') +
+        '<button class="btn sm" data-act="excopy" data-id="' + esc(e.id) + '">Nhân bản</button>' + (e.canEdit ? '<button class="btn sm danger" data-act="exdel" data-id="' + esc(e.id) + '">Xoá</button>' : '') + '</div></div>';
     }).join('') + '</div></div>';
   }).join('');
+}
+
+/* ====================================================== GIAO BÀI · HỌC SINH */
+function fmt10(v) { return v == null ? '—' : (Math.round(v * 100) / 100).toString().replace('.', ','); }
+function userClass(id) { var u = (A.users || []).filter(function (x) { return x.id === id; })[0]; return u ? u.className : ''; }
+function dueIn(ms) {
+  var d = ms - Date.now(), past = d < 0; d = Math.abs(d);
+  var day = Math.floor(d / 864e5), hr = Math.floor(d % 864e5 / 36e5), mn = Math.max(1, Math.floor(d % 36e5 / 6e4));
+  var t = day ? day + ' ngày' + (hr ? ' ' + hr + ' giờ' : '') : hr ? hr + ' giờ' + (day ? '' : ' ' + mn + ' phút') : mn + ' phút';
+  return past ? 'quá hạn ' + t : 'còn ' + t;
+}
+function loadMyAsg() {
+  S._lasg = true;
+  call('myAssignments').then(function (d) { S.asg = d; S._lasg = false; if (S.view === 'home') render(); })
+    .catch(function (e) { S._lasg = false; S.asg = []; toast(e.message, 'err'); });
+}
+var ASG_ST = { todo: ['Chưa làm', 'b-warn'], overdue: ['Quá hạn', 'b-bad'], notyet: ['Chưa mở', ''], done: ['Đã nộp', 'b-ok'] };
+function viewMyAsg() {
+  if (!S.asg) return '<div class="asgwrap"><div class="loading" style="padding:18px"><span class="spin"></span>Đang tải bài được giao…</div></div>';
+  if (!S.asg.length) return '';
+  var open = S.asg.filter(function (a) { return a.status !== 'done'; }), done = S.asg.filter(function (a) { return a.status === 'done'; });
+  var card = function (a) {
+    var st = ASG_ST[a.status] || ['', ''];
+    var urgent = a.status === 'todo' && a.dueMs - Date.now() < 864e5;
+    return '<div class="card asg' + (urgent ? ' urgent' : '') + '"><div class="asg-ic ' + (a.targetType === 'TEST' ? 'mt' : 'pe-' + a.part) + '">' + icon(a.targetType === 'TEST' ? 'layers' : (PARTS[a.part] ? PARTS[a.part].ic : 'task'), 22) + '</div>' +
+      '<div class="main"><div class="t">' + esc(a.title) + '</div><div class="row">' + '<span class="badge ' + st[1] + '">' + st[0] + (a.late ? ' muộn' : '') + '</span>' + (a.level ? lvBadge(a.level) : '') +
+      '<span class="badge">' + (a.targetType === 'TEST' ? 'Mini test' : esc(TYPES[a.type] || a.part)) + '</span><span class="badge">' + a.items + ' câu</span>' + (a.timeLimit ? '<span class="badge">' + icon('clock', 12) + ' ' + a.timeLimit + ' phút</span>' : '') + '</div>' +
+      '<div class="small" style="margin-top:6px"><b>Hạn nộp:</b> ' + esc(a.dueStr) + ' <span class="' + (a.dueMs < Date.now() ? 'badc' : urgent ? 'warnc' : 'muted') + '">(' + dueIn(a.dueMs) + ')</span>' +
+      (a.status === 'notyet' ? ' · <b>Mở lúc:</b> ' + esc(a.openStr) : '') + '</div>' +
+      (a.note ? '<div class="small muted" style="margin-top:4px">📝 ' + esc(a.note) + '</div>' : '') +
+      '<div class="acts">' + (a.canStart ? '<button class="btn sm primary" data-act="asgo" data-id="' + esc(a.id) + '">' + icon('play', 12) + (a.used ? 'Làm lại' : 'Làm bài') + '</button>' : '') +
+      (a.best ? '<button class="btn sm" data-act="attempt" data-id="' + esc(a.best.attemptId) + '">Xem bài làm · ' + fmt10(a.best.score10) + ' điểm</button>' : '') +
+      '<span class="small muted">Lượt: ' + a.used + '/' + (a.allowed || '∞') + (a.best && a.locked ? ' · đáp án mở sau hạn nộp' : '') + '</span></div></div></div>';
+  };
+  return '<div class="asgwrap"><div class="sech"><h2>' + icon('task', 20) + ' Bài được giao</h2>' + (open.length ? '<span class="badge b-warn">' + open.length + ' bài cần làm</span>' : '<span class="badge b-ok">Đã hoàn thành</span>') + '</div>' +
+    '<div class="asglist">' + open.map(card).join('') + '</div>' +
+    (done.length ? '<details class="asgdone"' + (open.length ? '' : ' open') + '><summary>Đã nộp (' + done.length + ')</summary><div class="asglist">' + done.map(card).join('') + '</div></details>' : '') + '</div>';
+}
+function startAsg(id) {
+  var a = (S.asg || []).filter(function (x) { return x.id === id; })[0]; if (!a) return;
+  var info = '<p><b>' + esc(a.title) + '</b></p><p>' + a.items + ' câu' + (a.timeLimit ? ' · ' + a.timeLimit + ' phút (hết giờ tự nộp)' : '') + '</p><p>Lượt làm: ' + (a.used + 1) + '/' + (a.allowed || '∞') + '. Thoát giữa chừng sẽ không lưu bài.</p>' +
+    (a.dueMs < Date.now() ? '<div class="notice err" style="margin:0">Đã quá hạn – bài sẽ được ghi là “Nộp muộn”.</div>' : '<p class="small muted">Đáp án và lời giải sẽ hiện sau hạn nộp (' + esc(a.dueStr) + ').</p>');
+  confirmBox('Bắt đầu làm bài?', info, 'Bắt đầu').then(function (ok) { if (!ok) return; if (a.targetType === 'TEST') openTest(a.targetId, a.id); else openExercise(a.targetId, a.id); });
+}
+
+/* ============================================================ MINI TEST */
+function secAnswered(sec) { var a = (S.test.answers[sec.id] || {}); return sec.items.filter(function (i) { return hasVal(a[i.no]); }).length; }
+function secCur(i) {
+  var T = S.test, ex = T.sections[i];
+  T.answers[ex.id] = T.answers[ex.id] || {}; T.aud[ex.id] = T.aud[ex.id] || { plays: 0, url: null, loading: false };
+  return { ex: ex, answers: T.answers[ex.id], start: T.start, endAt: T.endAt, pane: 'mat', submitting: false, aud: T.aud[ex.id], asg: T.asg, assignment: i === 0 ? T.assignment : null };
+}
+function secTabs() {
+  if (!S.test) return '';
+  return '<div class="sectabs">' + S.test.sections.map(function (sec, i) {
+    return '<button id="st' + i + '" data-act="sec" data-i="' + i + '" class="' + (i === S.test.idx ? 'on' : '') + '"><b>Phần ' + (i + 1) + '</b><span>' + esc(TYPES[sec.type] || sec.type) + '</span><span class="sn">' + secAnswered(sec) + '/' + sec.items.length + '</span></button>';
+  }).join('') + '</div>';
+}
+function goSec(i) {
+  var a = $('#aud'); if (a) a.pause();
+  S.test.idx = i; S.cur = secCur(i); render(); window.scrollTo(0, 0);
+}
+function openTest(id, asgId) {
+  S.view = 'boot'; render();
+  call('getTest', { id: id, assignmentId: asgId || '' }).then(function (t) {
+    var now = Date.now();
+    S.test = { id: t.id, title: t.title, sections: t.sections, attemptToken: t.attemptToken, asg: asgId || '', assignment: t.assignment, start: now, endAt: t.timeLimit ? now + t.timeLimit * 60000 : 0, idx: 0, answers: {}, aud: {} };
+    S.cur = secCur(0); S.view = 'exam'; render(); window.scrollTo(0, 0);
+    if (hist) { try { hist.push({ v: 'exam' }, {}); } catch (e) {} }
+  }).catch(function (e) { toast(e.message, 'err'); go(staff() ? 'admin' : 'home'); });
+}
+function doSubmitTest(auto) {
+  var T = S.test; if (!T || T.submitting) return;
+  T.submitting = true; stopTimer();
+  var a = $('#aud'); if (a) a.pause();
+  $$('[data-act=submit]').forEach(function (b) { b.disabled = true; b.innerHTML = '<span class="spin"></span>'; });
+  if (auto) toast('Hết giờ – bài đã được tự động nộp.', 'err');
+  call('submitTest', { id: T.id, attemptToken: T.attemptToken, answers: T.answers, clientDuration: (Date.now() - T.start) / 1000, auto: !!auto }).then(function (r) {
+    r.title = T.title; r.asg = T.asg;
+    if (r.sections) r.sections.forEach(function (s, i) { s.exercise = T.sections[i]; });
+    S.result = r; S.test = null; S.history = null; S.asg = null; go('result');
+  }).catch(function (e) {
+    T.submitting = false; toast(e.message, 'err');
+    $$('[data-act=submit]').forEach(function (b) { b.disabled = false; b.textContent = 'Nộp bài'; });
+  });
+}
+/** Kết quả mini test hoặc bài được giao chưa đến hạn (chỉ hiện điểm). */
+function viewResult2(r) {
+  var p = Math.round(r.percent), col = p >= 80 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
+  var sc10 = r.score10 != null ? r.score10 : (r.total ? Math.round(r.score * 1000 / r.total) / 100 : 0);
+  var h = '<div class="ph"><button class="back" data-act="resback" aria-label="Quay lại">' + icon('back') + '</button><div style="min-width:0"><h1>Kết quả</h1><div class="muted small">' + esc(r.title) + (r.isTest ? ' · Mini test' : '') + '</div></div></div>' +
+    '<div class="rs"><div class="card rsum" style="justify-content:center"><div class="ring" style="background:conic-gradient(' + col + ' ' + (p * 3.6) + 'deg,var(--surface-2) 0)"><div><div><b>' + fmt10(sc10) + '</b><span>điểm / 10</span></div></div></div></div>' +
+    '<div class="card rsum"><div class="kv"><span class="muted small">Số câu đúng</span><b>' + r.score + '/' + r.total + ' (' + p + '%)</b></div><div class="kv"><span class="muted small">Thời gian làm bài</span><b>' + dur(r.durationSec) + '</b></div>' +
+    (r.submittedAt ? '<div class="kv"><span class="muted small">Nộp lúc</span><b style="font-size:16px">' + esc(r.submittedAt) + '</b></div>' : '') +
+    (r.auto ? '<span class="badge b-warn">Tự nộp khi hết giờ</span>' : '') + (r.late ? '<span class="badge b-bad">Nộp muộn</span>' : '') + '</div></div>';
+  if (r.isTest && r.sections) h += '<div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:8px">Điểm từng phần</h3>' + r.sections.map(function (s, i) {
+    var sp = s.total ? Math.round(s.score * 100 / s.total) : 0;
+    return '<div class="secrow"><span>Phần ' + (i + 1) + ' · ' + esc(s.title) + '</span><div class="mbar"><i style="width:' + sp + '%"></i></div><b>' + s.score + '/' + s.total + '</b></div>'; }).join('') + '</div>';
+  if (r.locked) return h + '<div class="notice info">' + icon('clock', 16) + ' Đáp án và lời giải chi tiết sẽ hiện sau hạn nộp: <b>' + esc(r.revealAt) + '</b>. Em có thể xem lại trong mục <b>Lịch sử</b>.</div><div style="height:30px"></div>';
+  var filt = S.resFilter || 'all', secs = r.isTest ? r.sections : [{ detail: r.detail, exercise: r.exercise }];
+  var bad = secs.reduce(function (n, s) { return n + (s.detail || []).filter(function (d) { return !d.correct; }).length; }, 0);
+  h += '<div class="row" style="margin-bottom:12px"><div class="seg"><button data-act="rf" data-f="all" class="' + (filt === 'all' ? 'on' : '') + '">Tất cả</button><button data-act="rf" data-f="bad" class="' + (filt === 'bad' ? 'on' : '') + '">Câu sai (' + bad + ')</button></div></div>';
+  secs.forEach(function (s, i) {
+    if (r.isTest) h += '<div class="sechead"><b>Phần ' + (i + 1) + ': ' + esc(s.title) + '</b><span class="badge">' + s.score + '/' + s.total + '</span></div>';
+    h += (s.detail || []).filter(function (d) { return filt === 'all' || !d.correct; }).map(function (d) { return resItem(d, s.exercise, false); }).join('');
+  });
+  return h + '<div style="height:30px"></div>';
+}
+
+/* ======================================================= QUẢN TRỊ · CHUNG */
+function classSelect(id, cur, allLabel, withNone) {
+  return '<select class="input" id="' + id + '"><option value="">' + esc(allLabel) + '</option>' + (withNone ? '<option value="_none"' + (cur === '_none' ? ' selected' : '') + '>Chưa xếp lớp</option>' : '') +
+    (A.cls || []).map(function (c) { return '<option value="' + esc(c.id) + '"' + (cur === c.id ? ' selected' : '') + '>Lớp ' + esc(c.name) + '</option>'; }).join('') + '</select>';
+}
+function viewOverview(o) {
+  var h = '<div class="kpis">' + kpi(o.pending, 'tài khoản chờ duyệt', o.pending ? 'var(--bad)' : '') + kpi(o.approved, 'học sinh đã duyệt') + kpi(o.attemptsWeek, 'lượt làm bài 7 ngày qua') +
+    kpi(o.attempts, 'tổng lượt làm bài') + kpi(o.avgPercent + '%', 'tỉ lệ đúng trung bình') + kpi(o.review, 'lượt cần GV xem lại', o.review ? 'var(--warn)' : '') + '</div>';
+  if (isAdm() && o.unassigned) h += '<div class="notice info">Có <b>' + o.unassigned + '</b> học sinh chưa được xếp lớp. Vào <b>Học sinh</b> → lọc “Chưa xếp lớp” để chọn lớp cho các em.</div>';
+  if (!isAdm()) h += '<div class="notice info">Lớp phụ trách: <b>' + (A.cls ? (A.cls.length ? A.cls.map(function (c) { return esc(c.name); }).join(', ') : 'chưa có – hãy liên hệ quản trị viên') : '…') + '</b></div>';
+  h += '<div class="card pad" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Bài giao sắp đến hạn</h3><button class="btn sm primary" data-act="asgnew">+ Giao bài</button></div>' +
+    (o.upcoming && o.upcoming.length ? '<div class="ulist">' + o.upcoming.map(asgRow).join('') + '</div>' : '<div class="muted small">Chưa có bài giao nào đang mở.</div>') + '</div>';
+  h += '<div class="card pad"><div class="row"><div style="flex:1;min-width:220px"><h3>Kho bài luyện</h3><p class="muted" style="margin:4px 0 0">' + o.exercises + ' bài đang mở / ' + o.exercisesAll + ' bài.' + (isAdm() ? ' Thêm, sửa, xoá bài ngay trong “Kho bài tập”, hoặc sửa trực tiếp trên Google Sheets.' : ' Thầy/cô có thể thêm bài mới và sửa bài do mình tạo.') + '</p></div>' +
+    '<button class="btn primary" data-act="exnew">+ Thêm bài tập</button>' + (o.sheetUrl ? '<a class="btn" href="' + esc(o.sheetUrl) + '" target="_blank" rel="noopener">' + icon('sheet', 18) + 'Mở Google Sheet</a>' : '') + '</div></div>';
+  return h;
+}
+
+/* =========================================================== GIAO BÀI · GV */
+function asgRow(a) {
+  var pct = a.total ? Math.round(a.submitted * 100 / a.total) : 0, now = Date.now();
+  var st = a.openMs && now < a.openMs ? '<span class="badge">Chưa mở</span>' : now > a.dueMs ? '<span class="badge b-bad">Đã hết hạn</span>' : '<span class="badge b-ok">Đang mở</span>';
+  return '<div class="card u asgrow"><div class="top"><div class="asg-ic ' + (a.targetType === 'TEST' ? 'mt' : '') + '">' + icon(a.targetType === 'TEST' ? 'layers' : 'task', 20) + '</div><div style="flex:1;min-width:0"><div class="nm">' + esc(a.title) + ' ' + st + '</div>' +
+    '<div class="meta">' + (a.targetType === 'TEST' ? 'Mini test' : 'Bài tập') + ' · ' + (a.classNames.length ? 'Lớp ' + a.classNames.map(esc).join(', ') : '') + (a.userIds.length ? (a.classNames.length ? ' + ' : '') + a.userIds.length + ' học sinh' : '') +
+    ' · Hạn: <b>' + esc(a.dueStr) + '</b> (' + dueIn(a.dueMs) + ')' + (a.openStr ? ' · Mở: ' + esc(a.openStr) : '') + ' · ' + (a.maxAttempts ? a.maxAttempts + ' lượt' : 'không giới hạn lượt') + '</div>' +
+    '<div class="meta">Giao bởi ' + esc(a.createdByName) + '</div>' +
+    '<div class="mbar lg"><i style="width:' + pct + '%"></i></div><div class="meta"><b>' + a.submitted + '/' + a.total + '</b> học sinh đã nộp</div></div></div>' +
+    '<div class="acts"><button class="btn sm primary" data-act="asgd" data-id="' + esc(a.id) + '">Chi tiết & bảng điểm</button>' +
+    (a.canEdit ? '<button class="btn sm" data-act="asgedit" data-id="' + esc(a.id) + '">' + icon('pen', 14) + 'Sửa</button><button class="btn sm danger" data-act="asgdel" data-id="' + esc(a.id) + '">Xoá</button>' : '') + '</div></div>';
+}
+function viewAssign(h) {
+  var top = '<div class="card pad bankhead"><div><h3>Giao bài</h3><div class="muted small">Giao bài tập hoặc mini test cho lớp / học sinh, đặt giờ mở, hạn nộp và số lượt làm.</div></div><button class="btn primary" data-act="asgnew">+ Giao bài mới</button></div>';
+  if (!A.asgs) return h + top + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  if (!A.asgs.length) return h + top + '<div class="card empty">Chưa giao bài nào.</div>';
+  var now = Date.now(), act = A.asgs.filter(function (a) { return a.dueMs >= now; }), old = A.asgs.filter(function (a) { return a.dueMs < now; });
+  act.sort(function (a, b) { return a.dueMs - b.dueMs; });
+  return h + top + (act.length ? '<div class="group"><h3>Đang mở · ' + act.length + '</h3><div class="ulist">' + act.map(asgRow).join('') + '</div></div>' : '') +
+    (old.length ? '<div class="group"><h3>Đã hết hạn · ' + old.length + '</h3><div class="ulist">' + old.map(asgRow).join('') + '</div></div>' : '');
+}
+function toLocalInput(ms) { var d = new Date(ms), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function openAsgEdit(id, type, target) {
+  if (id) {
+    var a = (A.asgs || []).filter(function (x) { return x.id === id; })[0]; if (!a) return;
+    A.ae = { id: a.id, targetType: a.targetType, targetId: a.targetId, classIds: a.classIds.slice(), userIds: a.userIds.slice(), openAt: a.openAt, dueAt: a.dueAt, maxAttempts: a.maxAttempts, note: a.note, showUsers: a.userIds.length > 0 };
+  } else {
+    var tm = new Date(); tm.setDate(tm.getDate() + 1); tm.setHours(21, 0, 0, 0);
+    A.ae = { id: '', targetType: type || 'EX', targetId: target || '', classIds: [], userIds: [], openAt: '', dueAt: toLocalInput(tm.getTime()), maxAttempts: 1, note: '', showUsers: false };
+    if (A.cls && A.cls.length === 1) A.ae.classIds = [A.cls[0].id];
+  }
+  A.tab = 'asgedit'; render(); window.scrollTo(0, 0);
+}
+function viewAsgEdit(h) {
+  var d = A.ae; if (!d) return h;
+  if (!A.cls || !A.users || !A.exs || !A.tests) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var opt = function (v, l, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; };
+  var target = d.targetType === 'TEST'
+    ? '<select class="input" data-ae="targetId"><option value="">— Chọn mini test —</option>' + A.tests.map(function (t) { return opt(t.id, t.title + ' · ' + t.itemCount + ' câu · ' + t.timeLimit + ' phút', d.targetId); }).join('') + '</select>' + (A.tests.length ? '' : '<div class="small muted" style="margin-top:6px">Chưa có mini test – tạo ở tab “Mini test”.</div>')
+    : '<select class="input" data-ae="targetId"><option value="">— Chọn bài trong kho —</option>' + PART_ORDER.map(function (p) {
+        var g = A.exs.filter(function (e) { return e.part === p; }); if (!g.length) return '';
+        return '<optgroup label="' + PARTS[p].name + '">' + g.map(function (e) { return opt(e.id, e.level + ' · ' + e.title + ' (' + e.itemCount + ' câu)' + (e.active ? '' : ' [đang ẩn]'), d.targetId); }).join('') + '</optgroup>';
+      }).join('') + '</select>';
+  var cls = A.cls.length ? '<div class="chkgrid">' + A.cls.map(function (c) { return '<label class="chk"><input type="checkbox" data-aecls="' + esc(c.id) + '"' + (d.classIds.indexOf(c.id) >= 0 ? ' checked' : '') + '><span>Lớp ' + esc(c.name) + ' <span class="muted small">(' + c.students + ' HS)</span></span></label>'; }).join('') + '</div>'
+    : '<div class="notice err" style="margin:0">Chưa có lớp nào. ' + (isAdm() ? 'Hãy tạo lớp ở tab “Lớp học”.' : 'Hãy nhờ quản trị viên phân lớp.') + '</div>';
+  var users = A.users.filter(function (u) { return u.status === 'DA_DUYET'; });
+  var ulist = d.showUsers ? '<div class="chkgrid users">' + A.cls.map(function (c) {
+      var g = users.filter(function (u) { return u.classId === c.id; }); if (!g.length) return '';
+      return '<div class="chkh">Lớp ' + esc(c.name) + '</div>' + g.map(function (u) { return '<label class="chk"><input type="checkbox" data-aeusr="' + esc(u.id) + '"' + (d.userIds.indexOf(u.id) >= 0 ? ' checked' : '') + '><span>' + esc(u.fullName) + '</span></label>'; }).join('');
+    }).join('') + '</div>' : '<button class="btn sm" data-act="aeusers">+ Chọn thêm học sinh cụ thể</button>';
+  return h + '<div class="ph"><button class="back" data-act="atabs" data-t="assign">' + icon('back') + '</button><div><h2>' + (d.id ? 'Sửa lần giao bài' : 'Giao bài mới') + '</h2></div></div>' +
+    '<div class="card pad">' + edField('Giao', '<div class="seg"><button data-act="aetype" data-v="EX" class="' + (d.targetType === 'EX' ? 'on' : '') + '">Bài tập trong kho</button><button data-act="aetype" data-v="TEST" class="' + (d.targetType === 'TEST' ? 'on' : '') + '">Mini test</button></div>') +
+    edField(d.targetType === 'TEST' ? 'Mini test *' : 'Bài tập *', target) +
+    edField('Giao cho lớp', cls) + edField('Học sinh cụ thể', ulist, 'giao riêng cho vài em, ngoài các lớp đã chọn') +
+    '<div class="grid2">' + edField('Mở bài lúc', '<input class="input" type="datetime-local" data-ae="openAt" value="' + esc(d.openAt) + '">', 'để trống = mở ngay') + edField('Hạn nộp *', '<input class="input" type="datetime-local" data-ae="dueAt" value="' + esc(d.dueAt) + '">') + '</div>' +
+    '<div class="grid2">' + edField('Số lượt làm tối đa', '<input class="input" type="number" min="0" max="20" data-ae="maxAttempts" value="' + esc(d.maxAttempts) + '">', '0 = không giới hạn') + '<div></div></div>' +
+    edField('Lời nhắn cho học sinh', '<textarea class="input" rows="2" data-ae="note" placeholder="VD: Làm trong 1 lần, không tra từ điển.">' + esc(d.note) + '</textarea>') +
+    '<div class="notice info small" style="margin:0">Học sinh thấy điểm ngay sau khi nộp; đáp án và lời giải chỉ hiện sau hạn nộp. Quá hạn vẫn nộp được nhưng bị ghi “Nộp muộn”.</div></div>' +
+    '<div class="foot"><button class="btn" data-act="atabs" data-t="assign">Huỷ</button><button class="btn primary" data-act="aesave">' + icon('check', 18) + (d.id ? 'Lưu thay đổi' : 'Giao bài') + '</button></div>';
+}
+function saveAsg(btn) {
+  var d = A.ae;
+  if (!d.targetId) return toast('Hãy chọn bài cần giao.', 'err');
+  if (!d.classIds.length && !d.userIds.length) return toast('Hãy chọn lớp hoặc học sinh.', 'err');
+  if (!d.dueAt) return toast('Hãy chọn hạn nộp.', 'err');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  call('staffSaveAssignment', { id: d.id, targetType: d.targetType, targetId: d.targetId, classIds: d.classIds, userIds: d.userIds, openAt: d.openAt, dueAt: d.dueAt, maxAttempts: +d.maxAttempts || 0, note: d.note })
+    .then(function () { toast(d.id ? 'Đã lưu.' : 'Đã giao bài.', 'ok'); A.ae = null; invalidate('asgs', 'ov', 'tests'); A.tab = 'assign'; render(); })
+    .catch(function (e) { btn.disabled = false; btn.innerHTML = icon('check', 18) + 'Lưu'; toast(e.message, 'err'); });
+}
+function openAsgDetail(id) {
+  A.tab = 'asgd'; A.asgd = A.asgd && A.asgd.id === id ? A.asgd : { id: id, loading: true }; render();
+  call('staffAssignmentDetail', { id: id }).then(function (d) { A.asgd = d; if (S.view === 'admin' && A.tab === 'asgd') render(); }).catch(function (e) { toast(e.message, 'err'); A.tab = 'assign'; render(); });
+}
+var ROW_ST = { done: ['Đã nộp', 'b-ok'], late: ['Nộp muộn', 'b-bad'], todo: ['Chưa nộp', 'b-warn'], overdue: ['Không nộp', 'b-bad'] };
+function viewAsgDetail(h) {
+  var d = A.asgd;
+  var back = '<div class="ph"><button class="back" data-act="atabs" data-t="assign">' + icon('back') + '</button><div style="min-width:0;flex:1"><h2>' + esc(d && d.title || 'Chi tiết') + '</h2>' +
+    (d && d.rows ? '<div class="muted small">' + (d.targetType === 'TEST' ? 'Mini test' : 'Bài tập') + ' · ' + (d.classNames.length ? 'Lớp ' + d.classNames.map(esc).join(', ') : '') + ' · Hạn ' + esc(d.dueStr) + '</div>' : '') + '</div>' +
+    (d && d.rows ? '<button class="btn sm" data-act="xasg">' + icon('dl', 16) + 'Xuất bảng điểm Excel</button>' : '') + '</div>';
+  if (!d || !d.rows) return h + back + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var sub = d.rows.filter(function (r) { return r.used > 0; }), late = d.rows.filter(function (r) { return r.status === 'late'; }).length;
+  var avg = sub.length ? sub.reduce(function (a, r) { return a + r.score10; }, 0) / sub.length : null;
+  var x = '<div class="kpis">' + kpi(sub.length + '/' + d.rows.length, 'học sinh đã nộp') + kpi(avg == null ? '—' : fmt10(Math.round(avg * 100) / 100), 'điểm trung bình (/10)') + kpi(late, 'bài nộp muộn', late ? 'var(--bad)' : '') + '</div>';
+  if (!d.rows.length) return h + back + x + '<div class="card empty">Chưa có học sinh (đã duyệt) nào trong danh sách được giao.</div>';
+  x += '<div class="card tblwrap"><table class="tbl"><thead><tr><th>#</th><th>Học sinh</th><th>Lớp</th><th>Trạng thái</th><th>Lượt</th><th>Điểm /10</th><th>Đúng</th><th>Nộp lúc</th><th></th></tr></thead><tbody>' +
+    d.rows.map(function (r, i) { var st = ROW_ST[r.status] || ['', ''];
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(r.fullName) + '</b><div class="small muted">@' + esc(r.username) + '</div></td><td>' + esc(r.className) + '</td><td><span class="badge ' + st[1] + '">' + st[0] + '</span>' + (r.review ? ' <span class="badge b-warn">Cần xem lại</span>' : '') + '</td>' +
+        '<td>' + r.used + '/' + (r.allowed || '∞') + '</td><td class="num"><b>' + (r.score10 == null ? '—' : fmt10(r.score10)) + '</b></td><td>' + (r.score == null ? '' : r.score + '/' + r.total) + '</td><td class="small">' + esc(r.submittedAt) + '</td>' +
+        '<td class="nowrap">' + (r.bestAttemptId ? '<button class="btn sm" data-act="attempt" data-id="' + esc(r.bestAttemptId) + '">Xem</button> ' : '') + '<button class="btn sm" data-act="retry" data-u="' + esc(r.userId) + '" title="Cho làm thêm 1 lượt">+1 lượt</button></td></tr>'; }).join('') +
+    '</tbody></table></div><p class="small muted">“Xem” mở lượt làm có điểm cao nhất để chấm lại. “+1 lượt” cho học sinh làm thêm một lần.</p>';
+  return h + back + x;
+}
+
+/* ============================================================== MINI TEST · GV */
+function viewTests(h) {
+  var top = '<div class="card pad bankhead"><div><h3>Mini test</h3><div class="muted small">Ghép nhiều dạng bài trong kho thành một đề, một đồng hồ chung, chấm thang điểm 10. Học sinh chỉ làm được khi được giao.</div></div><button class="btn primary" data-act="tenew">+ Tạo mini test</button></div>';
+  if (!A.tests) return h + top + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  if (!A.tests.length) return h + top + '<div class="card empty">Chưa có mini test nào.</div>';
+  return h + top + '<div class="ulist">' + A.tests.map(function (t) {
+    return '<div class="card u"><div class="top"><div class="asg-ic mt">' + icon('layers', 20) + '</div><div style="flex:1;min-width:0"><div class="nm">' + esc(t.title) + '</div><div class="row" style="gap:6px;margin-top:6px">' + lvBadge(t.level) +
+      '<span class="badge">' + t.sections.length + ' phần · ' + t.itemCount + ' câu</span><span class="badge">' + icon('clock', 12) + ' ' + t.timeLimit + ' phút</span>' + (t.assigned ? '<span class="badge b-ok">Đã giao ' + t.assigned + ' lần</span>' : '') + '</div>' +
+      '<ol class="seclist">' + t.sections.map(function (s) { return '<li>' + (s.missing ? '<span style="color:var(--bad)">Bài ' + esc(s.id) + ' đã bị xoá</span>' : esc(TYPES[s.type] || s.type) + ' – <span class="muted">' + esc(s.title) + ' (' + s.items + ' câu)</span>') + '</li>'; }).join('') + '</ol>' +
+      '<div class="small muted">Người tạo: ' + esc(t.createdByName) + ' · ' + esc(t.createdAt) + '</div></div></div>' +
+      '<div class="acts"><button class="btn sm" data-act="tetry" data-id="' + esc(t.id) + '">' + icon('play', 12) + 'Làm thử</button><button class="btn sm primary" data-act="asgnew" data-tt="TEST" data-id="' + esc(t.id) + '">' + icon('task', 14) + 'Giao bài</button>' +
+      (t.canEdit ? '<button class="btn sm" data-act="teedit" data-id="' + esc(t.id) + '">' + icon('pen', 14) + 'Sửa</button><button class="btn sm danger" data-act="tedel" data-id="' + esc(t.id) + '">Xoá</button>' : '') + '</div></div>';
+  }).join('') + '</div>';
+}
+function openTestEdit(id) {
+  var t = id ? (A.tests || []).filter(function (x) { return x.id === id; })[0] : null;
+  A.te = t ? { id: t.id, title: t.title, level: t.level, timeLimit: t.timeLimit, ids: t.sections.filter(function (s) { return !s.missing; }).map(function (s) { return s.id; }) } : { id: '', title: '', level: 'B2', timeLimit: 30, ids: [] };
+  A.teP = 'ALL'; A.teL = 'ALL'; A.teQ = '';
+  A.tab = 'testedit'; render(); window.scrollTo(0, 0);
+}
+function viewTestEdit(h) {
+  var d = A.te; if (!d) return h;
+  if (!A.exs) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var map = {}; A.exs.forEach(function (e) { map[e.id] = e; });
+  var chosen = d.ids.map(function (id) { return map[id]; }).filter(Boolean);
+  var items = chosen.reduce(function (n, e) { return n + e.itemCount; }, 0), mins = chosen.reduce(function (n, e) { return n + (+e.timeLimit || 0); }, 0);
+  var q = (A.teQ || '').toLowerCase();
+  var pool = A.exs.filter(function (e) { return d.ids.indexOf(e.id) < 0 && (A.teP === 'ALL' || e.part === A.teP) && (A.teL === 'ALL' || e.level === A.teL) && (!q || (e.title + ' ' + (TYPES[e.type] || '')).toLowerCase().indexOf(q) >= 0); });
+  return h + '<div class="ph"><button class="back" data-act="atabs" data-t="tests">' + icon('back') + '</button><div><h2>' + (d.id ? 'Sửa mini test' : 'Tạo mini test') + '</h2></div></div>' +
+    '<div class="edgrid"><div><div class="card pad">' + edField('Tên mini test *', '<input class="input" data-te="title" value="' + esc(d.title) + '" placeholder="VD: Mini test tuần 3 – Lớp 9A1">') +
+    '<div class="grid2">' + edField('Cấp độ', '<select class="input" data-te="level">' + ['B1', 'B2', 'C1', 'C2'].map(function (l) { return '<option' + (l === d.level ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>') +
+    edField('Thời gian làm bài (phút) *', '<input class="input" type="number" min="1" max="240" data-te="timeLimit" value="' + esc(d.timeLimit) + '">', mins ? 'tổng thời gian các bài: ' + mins + ' phút' : '') + '</div></div>' +
+    '<div class="card pad" style="margin-top:12px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Các phần của đề</h3><span class="badge">' + chosen.length + ' phần · ' + items + ' câu</span></div>' +
+    (chosen.length ? '<div class="tlist">' + chosen.map(function (e, i) {
+      return '<div class="titem"><span class="qn">' + (i + 1) + '</span><div style="flex:1;min-width:0"><b>' + esc(TYPES[e.type] || e.type) + '</b><div class="small muted">' + esc(e.level + ' · ' + e.title + ' · ' + e.itemCount + ' câu') + '</div></div>' +
+        '<button class="btn sm ghost" data-act="temv" data-i="' + i + '" data-d="-1"' + (i ? '' : ' disabled') + ' aria-label="Lên">' + icon('up', 16) + '</button><button class="btn sm ghost" data-act="temv" data-i="' + i + '" data-d="1"' + (i < chosen.length - 1 ? '' : ' disabled') + ' aria-label="Xuống">' + icon('down', 16) + '</button>' +
+        '<button class="btn sm ghost danger" data-act="term" data-i="' + i + '" aria-label="Bỏ">' + icon('x', 16) + '</button></div>'; }).join('') + '</div>' : '<div class="muted small">Chọn bài ở khung bên cạnh để thêm vào đề (tối đa 12 phần).</div>') +
+    '<p class="small muted" style="margin:10px 0 0">Mỗi câu đúng có giá trị như nhau; điểm = số câu đúng / tổng số câu × 10.</p></div></div>' +
+    '<div><div class="card pad edside"><h3 style="margin-bottom:10px">Chọn từ kho bài tập</h3>' +
+    '<div class="filters" style="grid-template-columns:1fr 1fr"><select class="input" id="tep"><option value="ALL">Tất cả các phần</option>' + PART_ORDER.map(function (p) { return '<option value="' + p + '"' + (A.teP === p ? ' selected' : '') + '>' + PARTS[p].name + '</option>'; }).join('') + '</select>' +
+    '<select class="input" id="tel"><option value="ALL">Mọi cấp độ</option>' + ['B1', 'B2', 'C1'].map(function (l) { return '<option' + (A.teL === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></div>' +
+    '<input class="input" id="teq" placeholder="Tìm bài…" value="' + esc(A.teQ || '') + '" style="margin-bottom:10px">' +
+    '<div class="tlist">' + (pool.length ? pool.map(function (e) { return '<div class="titem pe-' + e.part + '"><div style="flex:1;min-width:0"><b class="small">' + esc(e.title) + '</b><div class="small muted">' + esc(PARTS[e.part].name + ' · ' + (TYPES[e.type] || e.type) + ' · ' + e.level + ' · ' + e.itemCount + ' câu') + '</div></div><button class="btn sm" data-act="teadd" data-id="' + esc(e.id) + '">+ Thêm</button></div>'; }).join('') : '<div class="muted small">Không có bài phù hợp.</div>') + '</div></div></div></div>' +
+    '<div class="foot"><button class="btn" data-act="atabs" data-t="tests">Huỷ</button><button class="btn primary" data-act="tesave">' + icon('check', 18) + 'Lưu mini test</button></div>';
+}
+function saveTest(btn) {
+  var d = A.te;
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  call('staffSaveTest', { id: d.id, title: d.title, level: d.level, timeLimit: +d.timeLimit, exerciseIds: d.ids }).then(function () { toast('Đã lưu mini test.', 'ok'); A.te = null; invalidate('tests'); A.tab = 'tests'; render(); })
+    .catch(function (e) { btn.disabled = false; btn.innerHTML = icon('check', 18) + 'Lưu mini test'; toast(e.message, 'err'); });
+}
+
+/* ================================================================ TÀI LIỆU */
+var DOC_PARTS = { LISTENING: 'Listening', LANGUAGE: 'Language in Use', READING: 'Reading', WRITING: 'Writing', GENERAL: 'Tài liệu chung' };
+var DOC_ORDER = ['GENERAL', 'LISTENING', 'LANGUAGE', 'READING', 'WRITING'];
+function docIcon(d) {
+  if (d.kind === 'link') return /youtube|youtu\.be/.test(d.view) ? 'video' : 'link';
+  return /video/.test(d.mime) ? 'video' : /audio/.test(d.mime) ? 'headphones' : 'file';
+}
+function docKind(d) {
+  if (d.kind === 'link') return /youtube/.test(d.view) ? 'YouTube' : /drive\.google/.test(d.view) ? 'Google Drive' : 'Link';
+  var m = d.mime || ''; return /pdf/.test(m) ? 'PDF' : /presentation|powerpoint/.test(m) ? 'PowerPoint' : /word|document/.test(m) ? 'Word' : /audio/.test(m) ? 'Audio' : /video/.test(m) ? 'Video' : 'File';
+}
+function docCard(d, staffMode) {
+  return '<div class="card u doc"><div class="top"><div class="asg-ic doc-' + docIcon(d) + '">' + icon(docIcon(d), 20) + '</div><div style="flex:1;min-width:0"><div class="nm">' + esc(d.title) + '</div>' +
+    '<div class="row" style="gap:6px;margin-top:6px"><span class="badge">' + esc(DOC_PARTS[d.part] || d.part) + '</span>' + (d.level !== 'ALL' ? lvBadge(d.level) : '') + '<span class="badge">' + docKind(d) + '</span>' +
+    (staffMode ? '<span class="badge">' + d.classNames.map(esc).join(', ') + '</span>' : '') + '</div>' + (d.note ? '<div class="small muted" style="margin-top:6px">' + esc(d.note) + '</div>' : '') +
+    (staffMode ? '<div class="small muted" style="margin-top:4px">Thêm bởi ' + esc(d.createdByName) + ' · ' + esc(d.createdAt) + '</div>' : '') + '</div></div>' +
+    '<div class="acts"><button class="btn sm primary" data-act="docview" data-id="' + esc(d.id) + '">Xem</button>' + (staffMode && d.canEdit ? '<button class="btn sm" data-act="docedit" data-id="' + esc(d.id) + '">' + icon('pen', 14) + 'Sửa</button><button class="btn sm danger" data-act="docdel" data-id="' + esc(d.id) + '">Xoá</button>' : '') + '</div></div>';
+}
+function docGroups(list, staffMode) {
+  var h = '';
+  DOC_ORDER.forEach(function (p) {
+    var g = list.filter(function (d) { return d.part === p; }); if (!g.length) return;
+    h += '<div class="group"><h3>' + esc(DOC_PARTS[p]) + ' · ' + g.length + '</h3><div class="doclist">' + g.map(function (d) { return docCard(d, staffMode); }).join('') + '</div></div>';
+  });
+  return h;
+}
+function docFilter(list) {
+  var q = (A.dQ || '').toLowerCase();
+  return list.filter(function (d) { return (!A.dP || d.part === A.dP) && (!A.dL || d.level === A.dL || d.level === 'ALL') && (!q || (d.title + ' ' + d.note).toLowerCase().indexOf(q) >= 0); });
+}
+function docFilters() {
+  return '<div class="filters" style="grid-template-columns:1fr auto auto"><input class="input" id="dq" placeholder="Tìm tài liệu…" value="' + esc(A.dQ || '') + '">' +
+    '<select class="input" id="dp"><option value="">Tất cả các phần</option>' + DOC_ORDER.map(function (p) { return '<option value="' + p + '"' + (A.dP === p ? ' selected' : '') + '>' + DOC_PARTS[p] + '</option>'; }).join('') + '</select>' +
+    '<select class="input" id="dl"><option value="">Mọi cấp độ</option>' + ['B1', 'B2', 'C1'].map(function (l) { return '<option' + (A.dL === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></div>';
+}
+function viewStaffDocs(h) {
+  var top = '<div class="card pad bankhead"><div><h3>Kho tài liệu</h3><div class="muted small">' + (isAdm() ? 'Tải file (PDF, Word, PowerPoint, audio… tối đa 35 MB) hoặc thêm link YouTube / Google Drive / GitHub. Học sinh chỉ xem trực tuyến.' : 'Thêm link YouTube / Google Drive / GitHub cho lớp mình. Chỉ quản trị viên được tải file lên.') + '</div></div>' +
+    '<div class="row"><button class="btn" data-act="docnew" data-k="link">' + icon('link', 16) + 'Thêm link</button>' + (isAdm() ? '<button class="btn primary" data-act="docnew" data-k="file">' + icon('dl', 16) + 'Tải file lên</button>' : '') + '</div></div>';
+  if (!A.docs) return h + top + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var list = docFilter(A.docs);
+  return h + top + docFilters() + (list.length ? docGroups(list, true) : '<div class="card empty">Chưa có tài liệu.</div>');
+}
+function docForm(d, kind) {
+  d = d || { title: '', part: 'GENERAL', level: 'ALL', classIds: [], url: '', note: '' };
+  kind = d.kind || kind;
+  var cls = (isAdm() ? '<label class="chk"><input type="checkbox" data-dcls="ALL"' + (d.classIds.indexOf('ALL') >= 0 ? ' checked' : '') + '><span><b>Tất cả các lớp</b></span></label>' : '') +
+    (A.cls || []).map(function (c) { return '<label class="chk"><input type="checkbox" data-dcls="' + esc(c.id) + '"' + (d.classIds.indexOf(c.id) >= 0 ? ' checked' : '') + '><span>Lớp ' + esc(c.name) + '</span></label>'; }).join('');
+  var html = edField('Tên tài liệu *', '<input class="input" id="dtitle" value="' + esc(d.title) + '">') +
+    '<div class="grid2">' + edField('Phần', '<select class="input" id="dpart">' + DOC_ORDER.map(function (p) { return '<option value="' + p + '"' + (d.part === p ? ' selected' : '') + '>' + DOC_PARTS[p] + '</option>'; }).join('') + '</select>') +
+    edField('Cấp độ', '<select class="input" id="dlevel">' + [['ALL', 'Mọi cấp độ'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1']].map(function (l) { return '<option value="' + l[0] + '"' + (d.level === l[0] ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>') + '</div>' +
+    (kind === 'file' ? (d.id ? '' : edField('File *', '<input class="input" type="file" id="dfile" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,audio/*,video/*,image/*">', 'tối đa 35 MB; video dài nên dùng link YouTube')) :
+      edField('Đường link *', '<input class="input" id="durl" value="' + esc(d.url) + '" placeholder="https://www.youtube.com/watch?v=… hoặc https://drive.google.com/file/d/…">', 'YouTube và Google Drive được nhúng xem ngay trong app')) +
+    edField('Lớp được xem *', '<div class="chkgrid">' + (cls || '<span class="muted small">Chưa có lớp.</span>') + '</div>') +
+    edField('Ghi chú', '<input class="input" id="dnote" value="' + esc(d.note) + '">') + '<div id="dmsg"></div>' +
+    (kind === 'link' ? '<p class="small muted" style="margin:0">Link GitHub / web công khai: ai có link đều mở được – không đưa tài liệu có bản quyền lên đó.</p>' : '');
+  modal({ title: d.id ? 'Sửa tài liệu' : kind === 'file' ? 'Tải tài liệu lên' : 'Thêm link tài liệu', html: html, actions: [{ label: 'Huỷ' }, { label: d.id ? 'Lưu' : kind === 'file' ? 'Tải lên' : 'Thêm', cls: 'primary', onClick: function (bg) {
+    var o = { id: d.id || '', title: $('#dtitle', bg).value, part: $('#dpart', bg).value, level: $('#dlevel', bg).value, note: $('#dnote', bg).value,
+      classIds: $$('[data-dcls]', bg).filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-dcls'); }) };
+    var msg = function (t) { $('#dmsg', bg).innerHTML = '<div class="notice err">' + esc(t) + '</div>'; };
+    if (!o.title.trim() && !(kind === 'file' && $('#dfile', bg) && $('#dfile', bg).files[0])) { msg('Hãy nhập tên tài liệu.'); return true; }
+    if (!o.classIds.length) { msg('Hãy chọn lớp được xem.'); return true; }
+    var btn = $('.acts .primary', bg); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+    var fail = function (e) { btn.disabled = false; btn.textContent = 'Thử lại'; msg(e.message); };
+    var done = function () { bg.remove(); toast('Đã lưu tài liệu.', 'ok'); invalidate('docs'); S.docs = null; render(); };
+    if (kind === 'file' && !d.id) {
+      var f = $('#dfile', bg).files[0]; if (!f) { fail({ message: 'Hãy chọn file.' }); return true; }
+      if (f.size > 35 * 1024 * 1024) { fail({ message: 'File quá lớn (tối đa 35 MB). Video nên đưa lên YouTube hoặc Google Drive rồi dán link.' }); return true; }
+      var rd = new FileReader();
+      rd.onload = function () { o.b64 = String(rd.result).split(',')[1] || ''; o.name = f.name; o.mime = f.type || 'application/octet-stream'; if (!o.title.trim()) o.title = f.name.replace(/\.[^.]+$/, ''); call('adminUploadDoc', o).then(done).catch(fail); };
+      rd.onerror = function () { fail({ message: 'Không đọc được file.' }); };
+      rd.readAsDataURL(f);
+    } else { o.url = $('#durl', bg) ? $('#durl', bg).value : ''; call('staffSaveDoc', o).then(done).catch(fail); }
+    return true;
+  } }] });
+}
+function loadDocs() { S._ldocs = true; call('myDocs').then(function (d) { S.docs = d; S._ldocs = false; if (S.view === 'docs') render(); }).catch(function (e) { S._ldocs = false; S.docs = []; toast(e.message, 'err'); }); }
+function viewDocs() {
+  var h = '<div class="ph"><h1>Kho tài liệu</h1></div>';
+  if (!S.docs) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  if (!S.docs.length) return h + '<div class="card empty">Chưa có tài liệu nào cho lớp em.</div>';
+  var list = docFilter(S.docs);
+  return h + docFilters() + (list.length ? docGroups(list, false) : '<div class="card empty">Không có tài liệu phù hợp.</div>');
+}
+function openDoc(id) {
+  var d = (staff() ? A.docs : S.docs || []).filter(function (x) { return x.id === id; })[0]; if (!d) return;
+  S.doc = d; S.docBack = S.view; go('doc');
+}
+function viewDoc() {
+  var d = S.doc; if (!d) return '';
+  var h = '<div class="ph"><button class="back" data-act="docback">' + icon('back') + '</button><div style="min-width:0;flex:1"><h2>' + esc(d.title) + '</h2><div class="muted small">' + esc(DOC_PARTS[d.part] || d.part) + (d.level !== 'ALL' ? ' · ' + esc(d.level) : '') + ' · ' + docKind(d) + '</div></div>' +
+    (d.kind === 'link' || !d.embed ? '<a class="btn sm" href="' + esc(d.kind === 'link' ? d.url : d.view) + '" target="_blank" rel="noopener">' + icon('link', 16) + 'Mở trong tab mới</a>' : '') + '</div>';
+  if (d.note) h += '<div class="notice info">' + esc(d.note) + '</div>';
+  if (d.embed) {
+    var yt = /youtube\.com\/embed/.test(d.view);
+    h += '<div class="card viewer' + (yt ? ' yt' : '') + '"><iframe src="' + esc(d.view) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="' + esc(d.title) + '"></iframe></div>';
+  } else {
+    h += '<div class="card empty">Tài liệu này mở ở trang web gốc.<div style="margin-top:12px"><a class="btn primary" href="' + esc(d.view) + '" target="_blank" rel="noopener">' + icon('link', 16) + 'Mở tài liệu</a></div></div>';
+  }
+  return h;
+}
+
+/* ============================================================ LỚP · GIÁO VIÊN */
+function viewClasses(h) {
+  var top = '<div class="card pad bankhead"><div><h3>Lớp học</h3><div class="muted small">Tạo lớp và phân giáo viên phụ trách. Học sinh chọn lớp khi đăng ký; mỗi giáo viên chỉ quản lý các lớp được phân.</div></div><button class="btn primary" data-act="clsnew">+ Thêm lớp</button></div>';
+  if (!A.cls || !A.teachers) return h + top + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  if (!A.cls.length) return h + top + '<div class="card empty">Chưa có lớp nào. Khi chưa có lớp, học sinh tự gõ tên lớp lúc đăng ký.</div>';
+  return h + top + '<div class="ulist">' + A.cls.map(function (c) {
+    return '<div class="card u"><div class="top"><div class="asg-ic">' + icon('users', 20) + '</div><div style="flex:1;min-width:0"><div class="nm">Lớp ' + esc(c.name) + '</div><div class="meta">' + c.students + ' học sinh' + (c.pending ? ' · ' + c.pending + ' chờ duyệt' : '') + '</div>' +
+      '<div class="meta">Giáo viên: ' + (c.teacherNames.length ? c.teacherNames.map(esc).join(', ') : '<i>chưa phân (chỉ quản trị viên quản lý)</i>') + '</div></div></div>' +
+      '<div class="acts"><button class="btn sm" data-act="clsedit" data-id="' + esc(c.id) + '">' + icon('pen', 14) + 'Sửa</button><button class="btn sm" data-act="clsview" data-id="' + esc(c.id) + '">Xem học sinh</button><button class="btn sm danger" data-act="clsdel" data-id="' + esc(c.id) + '">Xoá</button></div></div>';
+  }).join('') + '</div>';
+}
+function classForm(c) {
+  c = c || { id: '', name: '', teacherIds: [] };
+  var tl = (A.teachers || []).map(function (t) { return '<label class="chk"><input type="checkbox" data-ctid="' + esc(t.id) + '"' + (c.teacherIds.indexOf(t.id) >= 0 ? ' checked' : '') + '><span>' + esc(t.fullName) + ' <span class="muted small">@' + esc(t.username) + '</span></span></label>'; }).join('');
+  modal({ title: c.id ? 'Sửa lớp' : 'Thêm lớp', html: edField('Tên lớp *', '<input class="input" id="cname" value="' + esc(c.name) + '" placeholder="VD: 9A1">') +
+      edField('Giáo viên phụ trách', '<div class="chkgrid">' + (tl || '<span class="muted small">Chưa có giáo viên – tạo ở tab “Giáo viên”.</span>') + '</div>') + '<div id="cmsg"></div>',
+    actions: [{ label: 'Huỷ' }, { label: 'Lưu', cls: 'primary', onClick: function (bg) {
+      call('adminSaveClass', { id: c.id, name: $('#cname', bg).value, teacherIds: $$('[data-ctid]', bg).filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-ctid'); }) })
+        .then(function (r) { bg.remove(); toast('Đã lưu lớp.' + (r.moved ? ' Đã tự xếp ' + r.moved + ' học sinh có tên lớp trùng.' : ''), 'ok'); invalidate('cls', 'users', 'teachers', 'ov'); S.classes = undefined; render(); })
+        .catch(function (e) { $('#cmsg', bg).innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
+      return true; } }] });
+}
+function viewTeachers(h) {
+  var top = '<div class="card pad bankhead"><div><h3>Giáo viên</h3><div class="muted small">Tạo tài khoản giáo viên với mật khẩu ban đầu; giáo viên đổi mật khẩu ở lần đăng nhập đầu. Phân lớp cho giáo viên ở tab “Lớp học”.</div></div><button class="btn primary" data-act="gvnew">+ Thêm giáo viên</button></div>';
+  if (!A.teachers) return h + top + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  if (!A.teachers.length) return h + top + '<div class="card empty">Chưa có tài khoản giáo viên.</div>';
+  return h + top + '<div class="ulist">' + A.teachers.map(function (t) {
+    return '<div class="card u"><div class="top"><div style="flex:1;min-width:0"><div class="nm">' + esc(t.fullName) + ' ' + (t.status === 'KHOA' ? '<span class="badge b-bad">Đã khoá</span>' : '<span class="badge b-ok">Đang hoạt động</span>') + (t.mustChange ? ' <span class="badge b-warn">Chưa đổi mật khẩu</span>' : '') + '</div>' +
+      '<div class="meta">@' + esc(t.username) + ' · Lớp: ' + (t.classes.length ? t.classes.map(esc).join(', ') : '<i>chưa phân lớp</i>') + (t.lastLogin ? ' · Đăng nhập gần nhất: ' + esc(t.lastLogin) : '') + '</div></div></div>' +
+      '<div class="acts"><button class="btn sm" data-act="gvedit" data-id="' + esc(t.id) + '">' + icon('pen', 14) + 'Sửa tên</button><button class="btn sm" data-act="gvpw" data-id="' + esc(t.id) + '">Đặt lại mật khẩu</button>' +
+      (t.status === 'KHOA' ? '<button class="btn sm ok" data-act="gvst" data-id="' + esc(t.id) + '" data-s="DA_DUYET">Mở khoá</button>' : '<button class="btn sm" data-act="gvst" data-id="' + esc(t.id) + '" data-s="KHOA">Khoá</button>') +
+      '<button class="btn sm danger" data-act="gvdel" data-id="' + esc(t.id) + '">Xoá</button></div></div>';
+  }).join('') + '</div>';
+}
+function teacherForm(t) {
+  var pw = String(100000 + Math.floor(Math.random() * 900000));
+  modal({ title: t ? 'Sửa tên giáo viên' : 'Thêm giáo viên', html: edField('Họ và tên *', '<input class="input" id="gname" value="' + esc(t ? t.fullName : '') + '">') +
+      (t ? '' : edField('Tên đăng nhập *', '<input class="input" id="guser" autocapitalize="none" placeholder="VD: co.lan">', 'chữ không dấu, số, dấu . hoặc _') + edField('Mật khẩu ban đầu *', '<input class="input" id="gpass" value="' + pw + '">', 'gửi cho giáo viên; giáo viên sẽ được yêu cầu đổi')) + '<div id="gmsg"></div>',
+    actions: [{ label: 'Huỷ' }, { label: 'Lưu', cls: 'primary', onClick: function (bg) {
+      var o = { id: t ? t.id : '', fullName: $('#gname', bg).value };
+      if (!t) { o.username = $('#guser', bg).value; o.password = $('#gpass', bg).value; }
+      call('adminSaveTeacher', o).then(function () { bg.remove(); invalidate('teachers', 'cls');
+        if (!t) modal({ title: 'Đã tạo tài khoản', html: '<p>Gửi thông tin này cho giáo viên:</p><div class="card pad" style="font-size:18px"><div>Tên đăng nhập: <b>' + esc(String(o.username).trim().toLowerCase()) + '</b></div><div>Mật khẩu: <b>' + esc(o.password) + '</b></div></div><p class="small muted">Tiếp theo: vào tab “Lớp học” để phân lớp cho giáo viên.</p>' });
+        else toast('Đã lưu.', 'ok'); render(); })
+        .catch(function (e) { $('#gmsg', bg).innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
+      return true; } }] });
+}
+
+/* ============================================================ XUẤT EXCEL */
+/* Tạo file .xlsx tối giản (không cần thư viện): zip kiểu "store" + CRC32. */
+var XMLH = '<' + '?xml version="1.0" encoding="UTF-8" standalone="yes"?' + '>';
+var CRC_T = null;
+function crc32(b) { if (!CRC_T) { CRC_T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+  var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) x = CRC_T[(x ^ b[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  var enc = new TextEncoder(), parts = [], cen = [], off = 0;
+  var u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }, u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+  files.forEach(function (f) {
+    var name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+    var lh = [].concat([0x50, 0x4b, 3, 4], u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+    parts.push(new Uint8Array(lh), name, data);
+    cen.push(new Uint8Array([].concat([0x50, 0x4b, 1, 2], u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+    off += lh.length + name.length + data.length;
+  });
+  var csz = cen.reduce(function (n, a) { return n + a.length; }, 0);
+  return new Blob(parts.concat(cen, [new Uint8Array([].concat([0x50, 0x4b, 5, 6], u16(0), u16(0), u16(files.length), u16(files.length), u32(csz), u32(off), u16(0)))]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xmlEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ''); }
+function colName(i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+/** rows[0] = tiêu đề; header = chỉ số dòng tiêu đề cột (in đậm). */
+function makeXlsx(sheetName, rows, header, widths) {
+  var sd = rows.map(function (r, ri) {
+    return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) {
+      var ref = colName(ci) + (ri + 1), st = ri === 0 ? ' s="2"' : ri === header ? ' s="1"' : '';
+      if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>';
+      if (v === '' || v == null) return '';
+      return '<c r="' + ref + '" t="inlineStr"' + st + '><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>';
+    }).join('') + '</row>';
+  }).join('');
+  var cols = widths ? '<cols>' + widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>' : '';
+  return zipStore([
+    { name: '[Content_Types].xml', data: XMLH + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { name: '_rels/.rels', data: XMLH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: 'xl/workbook.xml', data: XMLH + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xmlEsc(sheetName.replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31)) + '" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+    { name: 'xl/_rels/workbook.xml.rels', data: XMLH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: 'xl/styles.xml', data: XMLH + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE0E7FF"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+    { name: 'xl/worksheets/sheet1.xml', data: XMLH + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="' + (header + 1) + '" topLeftCell="A' + (header + 2) + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + cols + '<sheetData>' + sd + '</sheetData></worksheet>' }
+  ]);
+}
+function downloadBlob(blob, name) {
+  var a = document.createElement('a'), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500);
+  window.__lastDownload = { name: name, blob: blob };
+  toast('Đã tạo file ' + name, 'ok');
+}
+function safeName(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w-]+/g, '_').replace(/_+/g, '_').slice(0, 60); }
+function exportAsg() {
+  var d = A.asgd; if (!d || !d.rows) return;
+  var rows = [['BẢNG ĐIỂM – ' + d.title], ['Lớp: ' + (d.classNames.join(', ') || '—') + ' · Hạn nộp: ' + d.dueStr + ' · Giao bởi: ' + d.createdByName], [],
+    ['STT', 'Họ và tên', 'Tên đăng nhập', 'Lớp', 'Trạng thái', 'Số lượt', 'Điểm (/10)', 'Số câu đúng', 'Tổng số câu', 'Thời gian (phút)', 'Nộp lúc']];
+  d.rows.forEach(function (r, i) {
+    rows.push([i + 1, r.fullName, r.username, r.className, (ROW_ST[r.status] || [''])[0], r.used, r.score10 == null ? '' : r.score10, r.score == null ? '' : r.score, r.total == null ? '' : r.total, r.durationSec ? Math.round(r.durationSec / 6) / 10 : '', r.submittedAt]);
+  });
+  downloadBlob(makeXlsx('Bang diem', rows, 3, [6, 28, 18, 10, 14, 9, 11, 12, 12, 15, 18]), 'Bang-diem_' + safeName(d.title) + '.xlsx');
+}
+function exportResults() {
+  var L = A.results || []; if (!L.length) return;
+  var cl = A.fCls ? (A.cls || []).filter(function (c) { return c.id === A.fCls; })[0] : null;
+  var rows = [['KẾT QUẢ LUYỆN TẬP' + (cl ? ' – LỚP ' + cl.name : '')], ['Xuất lúc ' + new Date().toLocaleString('vi-VN')], [],
+    ['STT', 'Họ và tên', 'Lớp', 'Bài', 'Phần', 'Cấp độ', 'Bài được giao', 'Điểm (/10)', 'Số câu đúng', 'Tổng số câu', 'Tỉ lệ (%)', 'Thời gian (phút)', 'Nộp lúc', 'Nộp muộn', 'Cần GV xem lại']];
+  L.forEach(function (x, i) {
+    rows.push([i + 1, x.fullName, userClass(x.userId), x.title, x.isTest ? 'Mini test' : (PARTS[x.part] ? PARTS[x.part].name : x.part), x.level, x.assignmentId ? 'Có' : '', x.score10, x.score, x.total, x.percent, Math.round(x.durationSec / 6) / 10, x.submittedAt, x.late ? 'Có' : '', x.review ? 'Có' : '']);
+  });
+  downloadBlob(makeXlsx('Ket qua', rows, 3, [6, 26, 10, 36, 16, 8, 12, 11, 12, 12, 10, 15, 18, 10, 14]), 'Ket-qua' + (cl ? '_' + safeName(cl.name) : '') + '.xlsx');
+}
+
+/* ======================================================== SỰ KIỆN BỔ SUNG */
+function findBy(list, id) { return (list || []).filter(function (x) { return x.id === id; })[0]; }
+var EXTRA_ACTS = {
+  asgo: function (t, d) { startAsg(d.id); },
+  sec: function (t, d) { goSec(+d.i); },
+  atback: function () { A.tab = A.backTab || 'results'; render(); },
+  asgnew: function (t, d) { openAsgEdit(null, d.tt, d.id); },
+  asgedit: function (t, d) { openAsgEdit(d.id); },
+  asgdel: function (t, d) { var a = findBy(A.asgs, d.id);
+    confirmBox('Xoá lần giao bài?', '<p>Lần giao <b>' + esc(a ? a.title : '') + '</b> sẽ bị xoá; học sinh không còn thấy bài này. Kết quả đã nộp vẫn được giữ trong mục Kết quả.</p>', 'Xoá', 'danger').then(function (ok) {
+      if (ok) call('staffDeleteAssignment', { id: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('asgs', 'ov', 'tests'); render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  asgd: function (t, d) { openAsgDetail(d.id); },
+  aetype: function (t, d) { A.ae.targetType = d.v; A.ae.targetId = ''; render(); },
+  aeusers: function () { A.ae.showUsers = true; render(); },
+  aesave: function (t) { saveAsg(t); },
+  retry: function (t, d) { t.disabled = true; call('staffGrantRetry', { id: A.asgd.id, userId: d.u }).then(function () { toast('Đã cho thêm 1 lượt.', 'ok'); invalidate('asgs'); openAsgDetail(A.asgd.id); }).catch(function (e) { t.disabled = false; toast(e.message, 'err'); }); },
+  xasg: function () { exportAsg(); },
+  xres: function () { exportResults(); },
+  tenew: function () { openTestEdit(null); },
+  teedit: function (t, d) { openTestEdit(d.id); },
+  tetry: function (t, d) { openTest(d.id); },
+  tedel: function (t, d) { var x = findBy(A.tests, d.id);
+    confirmBox('Xoá mini test?', '<p>Mini test <b>' + esc(x ? x.title : '') + '</b> sẽ bị xoá. Các bài trong kho không bị ảnh hưởng.</p>', 'Xoá', 'danger').then(function (ok) {
+      if (ok) call('staffDeleteTest', { id: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('tests'); render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  teadd: function (t, d) { if (A.te.ids.length >= 12) return toast('Tối đa 12 phần.', 'err'); A.te.ids.push(d.id); render(); },
+  term: function (t, d) { A.te.ids.splice(+d.i, 1); render(); },
+  temv: function (t, d) { var i = +d.i, j = i + (+d.d), L = A.te.ids; if (j < 0 || j >= L.length) return; var x = L[i]; L[i] = L[j]; L[j] = x; render(); },
+  tesave: function (t) { saveTest(t); },
+  docnew: function (t, d) { docForm(null, d.k); },
+  docedit: function (t, d) { docForm(findBy(A.docs, d.id)); },
+  docview: function (t, d) { openDoc(d.id); },
+  docback: function () { go(S.docBack === 'admin' ? 'admin' : 'docs'); },
+  docdel: function (t, d) { var x = findBy(A.docs, d.id);
+    confirmBox('Xoá tài liệu?', '<p><b>' + esc(x ? x.title : '') + '</b> sẽ bị gỡ khỏi kho' + (x && x.kind === 'file' ? ' và file được chuyển vào thùng rác Drive' : '') + '.</p>', 'Xoá', 'danger').then(function (ok) {
+      if (ok) call('staffDeleteDoc', { id: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('docs'); render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  clsnew: function () { classForm(null); },
+  clsedit: function (t, d) { classForm(findBy(A.cls, d.id)); },
+  clsview: function (t, d) { A.uCls = d.id; A.tab = 'students'; render(); },
+  clsdel: function (t, d) { var c = findBy(A.cls, d.id);
+    confirmBox('Xoá lớp?', '<p>Xoá lớp <b>' + esc(c ? c.name : '') + '</b>? Chỉ xoá được lớp không còn học sinh.</p>', 'Xoá', 'danger').then(function (ok) {
+      if (ok) call('adminDeleteClass', { id: d.id }).then(function () { toast('Đã xoá lớp.', 'ok'); invalidate('cls'); S.classes = undefined; render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  gvnew: function () { teacherForm(null); },
+  gvedit: function (t, d) { teacherForm(findBy(A.teachers, d.id)); },
+  gvst: function (t, d) { call('adminTeacherStatus', { id: d.id, status: d.s }).then(function () { toast(d.s === 'KHOA' ? 'Đã khoá tài khoản.' : 'Đã mở khoá.', 'ok'); invalidate('teachers'); render(); }).catch(function (e) { toast(e.message, 'err'); }); },
+  gvpw: function (t, d) { confirmBox('Đặt lại mật khẩu giáo viên?', '<p>Hệ thống tạo mật khẩu mới gồm 6 chữ số; giáo viên phải đổi lại khi đăng nhập.</p>', 'Đặt lại').then(function (ok) {
+      if (ok) call('adminTeacherResetPass', { id: d.id }).then(function (x) { invalidate('teachers'); render(); modal({ title: 'Mật khẩu mới', html: '<div class="card pad" style="text-align:center;font-size:28px;font-weight:700;letter-spacing:.15em">' + esc(x.password) + '</div>' }); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  gvdel: function (t, d) { var x = findBy(A.teachers, d.id);
+    confirmBox('Xoá giáo viên?', '<p>Tài khoản <b>' + esc(x ? x.fullName : '') + '</b> sẽ bị xoá và gỡ khỏi các lớp. Bài tập, mini test, bài đã giao vẫn được giữ.</p>', 'Xoá', 'danger').then(function (ok) {
+      if (ok) call('adminDeleteTeacher', { id: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('teachers', 'cls'); render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
+  exmine: function () { A.exMine = !A.exMine; render(); }
+};
+function rerenderKeep(t) { var id = t.id, pos = t.selectionStart; render(); var n = document.getElementById(id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }
+function EXTRA_INPUT(t) {
+  if (t.dataset && t.dataset.ae && A.ae) { A.ae[t.dataset.ae] = t.value; return true; }
+  if (t.dataset && t.dataset.te && A.te) { A.te[t.dataset.te] = t.value; return true; }
+  if (t.id === 'teq') { A.teQ = t.value; clearTimeout(window._teq); window._teq = setTimeout(function () { rerenderKeep(t); }, 250); return true; }
+  if (t.id === 'dq') { A.dQ = t.value; clearTimeout(window._dq); window._dq = setTimeout(function () { rerenderKeep(t); }, 250); return true; }
+  return false;
+}
+function EXTRA_CHANGE(t) {
+  if (t.dataset && t.dataset.ae && A.ae) { A.ae[t.dataset.ae] = t.value; return true; }
+  if (t.dataset && t.dataset.te && A.te) { A.te[t.dataset.te] = t.value; return true; }
+  if (t.dataset && t.dataset.aecls && A.ae) { var L = A.ae.classIds, c = t.dataset.aecls; if (t.checked) { if (L.indexOf(c) < 0) L.push(c); } else A.ae.classIds = L.filter(function (x) { return x !== c; }); return true; }
+  if (t.dataset && t.dataset.aeusr && A.ae) { var U = A.ae.userIds, u = t.dataset.aeusr; if (t.checked) { if (U.indexOf(u) < 0) U.push(u); } else A.ae.userIds = U.filter(function (x) { return x !== u; }); return true; }
+  if (t.id === 'tep') { A.teP = t.value; render(); return true; }
+  if (t.id === 'tel') { A.teL = t.value; render(); return true; }
+  if (t.id === 'dp') { A.dP = t.value; render(); return true; }
+  if (t.id === 'dl') { A.dL = t.value; render(); return true; }
+  if (t.id === 'ucf') { A.uCls = t.value; render(); return true; }
+  if (t.id === 'fc') { A.fCls = t.value; A.fUser = ''; invalidate('results'); render(); return true; }
+  if (t.id === 'fa') { A.fAsg = t.value; invalidate('results'); render(); return true; }
+  if (t.classList && t.classList.contains('ucsel')) { call('adminSetUserClass', { userId: t.dataset.id, classId: t.value }).then(function () { toast('Đã xếp lớp.', 'ok'); invalidate('users', 'cls', 'ov'); render(); }).catch(function (e) { toast(e.message, 'err'); }); return true; }
+  return false;
 }
 
 /* ================================================================ EVENTS */
@@ -1236,10 +1891,10 @@ document.addEventListener('click', function (e) {
   switch (act) {
     case 'atab': authTab = d.t; authMsg = null; render(); break;
     case 'menu': e.stopPropagation(); openMenu(); break;
-    case 'logout': var m = $('.menu'); if (m) m.remove(); call('logout').catch(function () {}); S.token = null; S.user = null; S.role = null; S.exercises = null; S.history = null; S.admin = A = { tab: 'overview' }; store('hsg_token', null); go('auth'); break;
+    case 'logout': var m = $('.menu'); if (m) m.remove(); call('logout').catch(function () {}); S.token = null; S.user = null; S.role = null; S.exercises = null; S.history = null; S.asg = null; S.docs = null; S.test = null; S.admin = A = { tab: 'overview' }; store('hsg_token', null); $('#toast').innerHTML = ''; go('auth'); break;
     case 'chpass': var m2 = $('.menu'); if (m2) m2.remove(); changePass(false); break;
     case 'theme': var r = document.documentElement, dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.setAttribute('data-theme', dark ? 'light' : 'dark'); store('hsg_theme', dark ? 'light' : 'dark'); break;
-    case 'home': go(S.role === 'admin' ? 'admin' : 'home'); break;
+    case 'home': go(staff() ? 'admin' : 'home'); break;
     case 'nav': go(d.v); break;
     case 'part': S.level = 'ALL'; go('part', { part: d.p }); break;
     case 'lv': S.level = d.l; render(); break;
@@ -1252,9 +1907,10 @@ document.addEventListener('click', function (e) {
     case 'pick': S.cur.answers[+d.no] = d.val; $$('[data-act=pick][data-no="' + d.no + '"]').forEach(function (b) { b.classList.toggle('on', b.dataset.val === d.val); }); updateProgress(); break;
     case 'aplay': audioToggle(); break;
     case 'rf': S.resFilter = d.f; render(); break;
-    case 'resback': S.resFilter = 'all'; if (S.result && S.result.fromHistory) go('history'); else go('part', { part: S.result && S.result.exercise ? S.result.exercise.part : S.part }); break;
+    case 'resback': S.resFilter = 'all'; if (S.result && S.result.fromHistory) go('history'); else if (S.result && (S.result.isTest || S.result.asg)) go(staff() ? 'admin' : 'home'); else go('part', { part: S.result && S.result.exercise ? S.result.exercise.part : S.part }); break;
     case 'attempt': openAttempt(d.id); break;
     case 'atabs': A.tab = d.t; render(); break;
+    default: if (EXTRA_ACTS[act]) EXTRA_ACTS[act](t, d, e); break;
     case 'exnew': openEditor(null); break;
     case 'exedit': openEditor(d.id); break;
     case 'excopy': openEditor(d.id, true); break;
@@ -1268,19 +1924,20 @@ document.addEventListener('click', function (e) {
     case 'edtpl': var tp = TPL[tplKey(A.ed.type)], go2 = function () { if (tp.p && !String(A.ed.passage).trim()) A.ed.passage = tp.p; if (tp.c && !String(A.ed.choices).trim()) A.ed.choices = tp.c; A.ed.qtext = tp.q; render(); };
       if (String(A.ed.qtext).trim()) confirmBox('Chèn mẫu?', '<p>Nội dung ô “Câu hỏi và đáp án” hiện tại sẽ được thay bằng mẫu.</p>', 'Chèn mẫu').then(function (ok) { if (ok) go2(); }); else go2(); break;
     case 'arefresh': refreshAdmin(); break;
-    case 'ust': call('adminSetStatus', { userId: d.id, status: d.s }).then(function () { toast(d.s === 'DA_DUYET' ? 'Đã duyệt tài khoản.' : 'Đã khoá tài khoản.', 'ok'); invalidate('users', 'ov'); render(); }).catch(function (er) { toast(er.message, 'err'); }); break;
+    case 'ust': call('adminSetStatus', { userId: d.id, status: d.s }).then(function () { toast(d.s === 'DA_DUYET' ? 'Đã duyệt tài khoản.' : 'Đã khoá tài khoản.', 'ok'); invalidate('users', 'ov', 'cls'); render(); }).catch(function (er) { toast(er.message, 'err'); }); break;
     case 'udel': confirmBox('Xoá tài khoản?', '<p>Tài khoản sẽ bị xoá khỏi danh sách. Kết quả đã làm vẫn được giữ trong trang KetQua.</p>', 'Xoá', 'danger').then(function (ok) { if (!ok) return; call('adminDeleteUser', { userId: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('users', 'ov'); render(); }).catch(function (er) { toast(er.message, 'err'); }); }); break;
     case 'upw': confirmBox('Đặt lại mật khẩu?', '<p>Hệ thống sẽ tạo một mật khẩu mới gồm 6 chữ số.</p>', 'Đặt lại').then(function (ok) { if (!ok) return; call('adminResetPass', { userId: d.id }).then(function (x) { modal({ title: 'Mật khẩu mới', html: '<p>Gửi mật khẩu này cho học sinh:</p><div class="card pad" style="text-align:center;font-size:28px;font-weight:700;letter-spacing:.15em">' + esc(x.password) + '</div><p class="small muted">Học sinh có thể đổi lại trong mục Đổi mật khẩu.</p>' }); }).catch(function (er) { toast(er.message, 'err'); }); }); break;
     case 'ures': A.fUser = d.id; A.fEx = ''; invalidate('results'); A.tab = 'results'; render(); break;
     case 'frv': A.fReview = !A.fReview; invalidate('results'); render(); break;
     case 'exsw': var on = !t.classList.contains('on'); t.classList.toggle('on', on); call('adminToggleExercise', { id: d.id, active: on }).then(function () { toast(on ? 'Đã mở bài cho học sinh.' : 'Đã ẩn bài.', 'ok'); var ex = (A.exs || []).filter(function (x) { return x.id === d.id; })[0]; if (ex) ex.active = on; S.exercises = null; }).catch(function (er) { t.classList.toggle('on', !on); toast(er.message, 'err'); }); break;
-    case 'ovr': t.disabled = true; call('adminOverride', { attemptId: d.a, no: +d.no, correct: d.c === '1' }).then(function (x) { A.attempt = x; invalidate('results', 'ov'); render(); toast('Đã cập nhật điểm: ' + x.score + '/' + x.total, 'ok'); }).catch(function (er) { t.disabled = false; toast(er.message, 'err'); }); break;
+    case 'ovr': t.disabled = true; call('adminOverride', { attemptId: d.a, no: +d.no, sec: d.sec == null ? '' : +d.sec, correct: d.c === '1' }).then(function (x) { A.attempt = x; invalidate('results', 'ov'); render(); toast('Đã cập nhật điểm: ' + x.score + '/' + x.total, 'ok'); }).catch(function (er) { t.disabled = false; toast(er.message, 'err'); }); break;
   }
 });
 document.addEventListener('input', function (e) {
   var t = e.target;
   if (t.dataset && t.dataset.ed && A.ed) { A.ed[t.dataset.ed] = t.value; if (t.dataset.ed === 'audioFileId') A.ed.audioName = ''; edRefreshPreview(); return; }
   if (t.id === 'exq') { A.exQ = t.value; clearTimeout(window._exq); window._exq = setTimeout(function () { var pos = t.selectionStart; render(); var n = $('#exq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); return; }
+  if (EXTRA_INPUT(t)) return;
   if (t.id === 'uq') { A.q = t.value; clearTimeout(window._uq); window._uq = setTimeout(function () { var pos = t.selectionStart; render(); var n = $('#uq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); return; }
   if (!t.dataset || !t.dataset.no || !S.cur || S.view !== 'exam') return;
   var no = +t.dataset.no;
@@ -1297,6 +1954,7 @@ document.addEventListener('change', function (e) {
   if (t.id === 'exl') { A.exLv = t.value; render(); return; }
   if (t.id === 'fu') { A.fUser = t.value; invalidate('results'); render(); return; }
   if (t.id === 'fe') { A.fEx = t.value; invalidate('results'); render(); return; }
+  if (EXTRA_CHANGE(t)) return;
   if (t.tagName === 'SELECT' && t.dataset.no && S.cur && S.view === 'exam') { S.cur.answers[+t.dataset.no] = t.value; updateProgress(); }
 });
 window.addEventListener('beforeunload', function (e) { if (S.view === 'exam') { e.preventDefault(); e.returnValue = ''; } });
@@ -1308,7 +1966,7 @@ window.addEventListener('beforeunload', function (e) { if (S.view === 'exam') { 
   if (!S.token) { S.view = 'auth'; render(); return; }
   call('me').then(function (d) {
     S.user = d.user; S.role = d.user.role; S.mustChange = !!d.mustChange; if (d.appName) S.appName = d.appName;
-    go(S.role === 'admin' ? 'admin' : 'home');
+    go(staff() ? 'admin' : 'home');
     if (S.mustChange) setTimeout(function () { changePass(true); }, 300);
   }).catch(function () { S.token = null; store('hsg_token', null); S.view = 'auth'; render(); });
 })();
