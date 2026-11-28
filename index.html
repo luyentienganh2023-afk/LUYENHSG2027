@@ -402,17 +402,31 @@ img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
 .ucsel{width:auto;padding:6px 10px;font-size:13px;min-height:34px;border-radius:10px}
 
 /* ---- IELTS ---- */
-.pc-IELTS{background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#7c3aed)}
-@media(min-width:560px){.pc-IELTS{grid-column:1/-1;min-height:150px}}
-.ex.pe-IELTS{border-left-color:#0891b2}
-.asg-ic.pe-IELTS{background:color-mix(in srgb,#0891b2 15%,var(--surface));color:#0891b2}
+.pc-IELTS_R{background:linear-gradient(135deg,#0e7490,#0891b2 55%,#22d3ee)}
+.pc-IELTS_L{background:linear-gradient(135deg,#3730a3,#4f46e5 55%,#818cf8)}
+.pc-IELTS_S{background:linear-gradient(135deg,#9d174d,#db2777 55%,#f472b6)}
+.ieltshead{margin:26px 0 12px}
+@media(min-width:760px){.parts.ielts{grid-template-columns:repeat(3,1fr)}}
+.ex.pe-IELTS_R{border-left-color:#0891b2}.ex.pe-IELTS_L{border-left-color:#4f46e5}.ex.pe-IELTS_S{border-left-color:#db2777}
+.asg-ic.pe-IELTS_R{background:color-mix(in srgb,#0891b2 15%,var(--surface));color:#0891b2}
+.asg-ic.pe-IELTS_L{background:color-mix(in srgb,#4f46e5 15%,var(--surface));color:#4f46e5}
+.asg-ic.pe-IELTS_S{background:color-mix(in srgb,#db2777 15%,var(--surface));color:#db2777}
 .skillhead{display:flex;align-items:center;gap:10px;margin:22px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--line);color:var(--brand)}
 .skillhead h2{font-size:20px;color:var(--ink)}
 .pimg{margin:10px 0;text-align:center}.pimg img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
 .ptbl{overflow-x:auto;margin:10px 0}.ptbl table{border-collapse:collapse;width:100%;font-size:15px}
 .ptbl th,.ptbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.ptbl th{background:var(--surface-2)}
 .mopt .l{border-radius:6px!important}
-.spk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.spk{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.spk>div{display:grid;gap:2px}
+.recbtn{width:64px;height:64px;border-radius:50%;border:none;display:grid;place-items:center;color:#fff;cursor:pointer;flex:none;
+  background:linear-gradient(135deg,#db2777,#e11d48);box-shadow:0 8px 20px rgba(225,29,72,.35);transition:transform .15s}
+.recbtn:hover{transform:scale(1.06)}.recbtn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.recbtn.rec{background:#dc2626;animation:ring 1.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 16px rgba(220,38,38,0)}}
+.rlab{display:flex;align-items:center;gap:8px;color:var(--bad)}
+.linkish{color:var(--brand);text-decoration:underline;cursor:pointer;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.recbtn.rec,.spk .dot{animation:none}}
 .spk.on{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
 .spk.prep{padding:10px 12px;border-radius:12px;background:var(--brand-soft)}
 .spk .dot{width:12px;height:12px;border-radius:50%;background:var(--bad);animation:pulse 1s infinite}
@@ -435,11 +449,13 @@ var PARTS = {
   LANGUAGE:  { name: 'Language in Use', vn: 'Kiến thức ngôn ngữ', ic: 'puzzle' },
   READING:   { name: 'Reading', vn: 'Đọc hiểu', ic: 'book' },
   WRITING:   { name: 'Writing', vn: 'Viết câu', ic: 'pen' },
-  IELTS:     { name: 'IELTS', vn: 'Reading · Listening · Speaking', ic: 'globe' }
+  IELTS_R:   { name: 'IELTS Reading', vn: '12 dạng câu hỏi đọc', ic: 'book' },
+  IELTS_L:   { name: 'IELTS Listening', vn: 'Nghe và trả lời', ic: 'headphones' },
+  IELTS_S:   { name: 'IELTS Speaking', vn: 'Thu âm câu trả lời', ic: 'mic' }
 };
-var PART_ORDER = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS'];
-var IELTS_SKILLS = [['IR_', 'Reading', 'book'], ['IL_', 'Listening', 'headphones'], ['IS_', 'Speaking', 'mic']];
-function isListen(ex) { return ex.part === 'LISTENING' || /^IL_/.test(ex.type || ''); }
+var PART_ORDER = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS_R', 'IELTS_L', 'IELTS_S'];
+var CORE_PARTS = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING'], IELTS_PARTS = ['IELTS_R', 'IELTS_L', 'IELTS_S'];
+function isListen(ex) { return ex.part === 'LISTENING' || ex.part === 'IELTS_L' || /^IL_/.test(ex.type || ''); }
 var TYPES = {
   L_TFNG: 'True / False / Not Given', L_MATCH: 'Matching', L_GAP: 'Gap fill', L_MCQ: 'Multiple choice',
   U_STRUCT: 'MCQ – Cấu trúc câu', U_VOCAB: 'MCQ – Từ vựng & collocation', U_WF: 'Word form – cho sẵn từ', U_WFBOX: 'Word form – hộp từ',
@@ -695,12 +711,14 @@ function viewHome() {
   if (!staff()) h += '<div class="stats"><div class="card stat"><b>' + done.length + '/' + ex.length + '</b><span>bài đã luyện</span></div>' +
     '<div class="card stat"><b>' + (avg == null ? '—' : avg + '%') + '</b><span>điểm cao nhất TB</span></div>' +
     '<div class="card stat"><b>' + ex.reduce(function (a, e) { return a + e.attempts; }, 0) + '</b><span>lượt làm bài</span></div></div>';
-  h += '<div class="parts">' + PART_ORDER.map(function (p) {
+  var card = function (p) {
     var list = ex.filter(function (e) { return e.part === p; });
     var lv = ['B1', 'B2', 'C1'].map(function (l) { var n = list.filter(function (e) { return e.level === l; }).length; return n ? lvBadge(l).replace('</span>', ' · ' + n + '</span>') : ''; }).join('');
     return '<button class="card part pc-' + p + '" data-act="part" data-p="' + p + '"><div class="bar"></div><div class="ic">' + icon(PARTS[p].ic, 24) + '</div>' +
       '<h3>' + PARTS[p].name + '</h3><p>' + PARTS[p].vn + ' · ' + list.length + ' bài</p><div class="row">' + (lv || '<span class="badge">Chưa có bài</span>') + '</div></button>';
-  }).join('') + '</div>';
+  };
+  h += '<div class="parts">' + CORE_PARTS.map(card).join('') + '</div>';
+  h += '<div class="sech ieltshead"><h2>' + icon('globe', 20) + ' Luyện thi IELTS</h2></div><div class="parts ielts">' + IELTS_PARTS.map(card).join('') + '</div>';
   return h;
 }
 function viewPart() {
@@ -709,7 +727,7 @@ function viewPart() {
   var h = '<div class="ph"><button class="back" data-act="nav" data-v="home" aria-label="Quay lại">' + icon('back') + '</button><div><h1>' + PARTS[p].name + '</h1><div class="muted small">' + PARTS[p].vn + '</div></div><div class="spacer"></div>' +
     '<div class="seg">' + ['ALL', 'B1', 'B2', 'C1'].map(function (l) { return '<button data-act="lv" data-l="' + l + '" class="' + (S.level === l ? 'on' : '') + '">' + (l === 'ALL' ? 'Tất cả' : l) + '</button>'; }).join('') + '</div></div>';
   if (!list.length) return h + '<div class="card empty">Chưa có bài ở cấp độ này.</div>';
-  if (p === 'IELTS') return viewIeltsPart(list, h);
+  if (p === 'IELTS_S') h += '<div class="notice info">' + icon('mic', 16) + ' Mỗi câu có nút <b>Thu âm</b>: bấm để bắt đầu nói, bấm <b>Dừng</b> khi nói xong, nghe lại và có thể thu âm lại trước khi nộp. Giáo viên sẽ nghe và chấm band.</div>';
   TYPE_ORDER.forEach(function (t) {
     var g = list.filter(function (e) { return e.type === t; });
     if (!g.length) return;
@@ -1150,8 +1168,9 @@ var PART_TYPES = {
   LANGUAGE: ['U_STRUCT', 'U_VOCAB', 'U_WF', 'U_WFBOX', 'U_ERR', 'U_CLOZE', 'U_GCLOZE'],
   READING: ['R_ORDER', 'R_TFNG', 'R_MCQ', 'R_GAPPED', 'R_HEAD', 'R_MULTI'],
   WRITING: ['W_TRANS', 'W_KWT'],
-  IELTS: ['IR_TFNG', 'IR_YNNG', 'IR_HEAD', 'IR_MINFO', 'IR_MFEAT', 'IR_MEND', 'IR_SENT', 'IR_SUMM', 'IR_DIAG', 'IR_MCQ', 'IR_SHORT', 'IR_TITLE',
-    'IL_MCQ', 'IL_MATCH', 'IL_MAP', 'IL_COMP', 'IL_SHORT', 'IS_P1', 'IS_P2', 'IS_P3']
+  IELTS_R: ['IR_TFNG', 'IR_YNNG', 'IR_HEAD', 'IR_MINFO', 'IR_MFEAT', 'IR_MEND', 'IR_SENT', 'IR_SUMM', 'IR_DIAG', 'IR_MCQ', 'IR_SHORT', 'IR_TITLE'],
+  IELTS_L: ['IL_MCQ', 'IL_MATCH', 'IL_MAP', 'IL_COMP', 'IL_SHORT'],
+  IELTS_S: ['IS_P1', 'IS_P2', 'IS_P3']
 };
 var CHOICE_TYPES = ['L_MATCH', 'R_ORDER', 'R_GAPPED', 'R_HEAD', 'R_MULTI', 'IR_HEAD', 'IR_MINFO', 'IR_MFEAT', 'IR_MEND', 'IL_MATCH', 'IL_MAP'];
 // Hướng dẫn ngắn + mẫu cho từng dạng: p = ngữ liệu, c = danh sách lựa chọn, q = câu hỏi
@@ -1698,8 +1717,8 @@ function saveTest(btn) {
 }
 
 /* ================================================================ TÀI LIỆU */
-var DOC_PARTS = { LISTENING: 'Listening', LANGUAGE: 'Language in Use', READING: 'Reading', WRITING: 'Writing', IELTS: 'IELTS', GENERAL: 'Tài liệu chung' };
-var DOC_ORDER = ['GENERAL', 'LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS'];
+var DOC_PARTS = { LISTENING: 'Listening', LANGUAGE: 'Language in Use', READING: 'Reading', WRITING: 'Writing', IELTS_R: 'IELTS Reading', IELTS_L: 'IELTS Listening', IELTS_S: 'IELTS Speaking', GENERAL: 'Tài liệu chung' };
+var DOC_ORDER = ['GENERAL', 'LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS_R', 'IELTS_L', 'IELTS_S'];
 function docIcon(d) {
   if (d.kind === 'link') return /youtube|youtu\.be/.test(d.view) ? 'video' : 'link';
   return /video/.test(d.mime) ? 'video' : /audio/.test(d.mime) ? 'headphones' : 'file';
@@ -1998,11 +2017,11 @@ var REC = { mr: null, chunks: [], no: null, t0: 0, tick: null, stream: null, pre
 function speakMax(ex) { return ex.type === 'IS_P1' ? 60 : 120; }
 function speakBox(it) {
   var no = it.no, r = S.cur.rec && S.cur.rec[no], max = speakMax(S.cur.ex), p2 = S.cur.ex.type === 'IS_P2';
-  if (REC.prepNo === no) return '<div class="spk prep"><span class="spk-ic">' + icon('clock', 18) + '</span><b id="rt' + no + '">Chuẩn bị: ' + mmss((REC.prepEnd - Date.now()) / 1000) + '</b><span class="small muted">Ghi chú ý chính ra giấy nháp</span><button class="btn sm primary" data-act="recstart" data-no="' + no + '">' + icon('mic', 16) + 'Nói ngay</button></div>';
-  if (REC.no === no) return '<div class="spk on"><span class="dot"></span><b id="rt' + no + '">0:00</b><span class="small muted">/ ' + mmss(max) + '</span><button class="btn sm danger" data-act="recstop">' + icon('stop', 14) + 'Dừng</button></div>';
-  if (r) return '<div class="spk done"><audio controls preload="metadata" src="' + r.url + '"></audio><button class="btn sm" data-act="recredo" data-no="' + no + '">Ghi lại</button></div>';
-  return '<div class="spk"><button class="btn primary" data-act="' + (p2 ? 'recprep' : 'recstart') + '" data-no="' + no + '">' + icon('mic', 18) + (p2 ? 'Bắt đầu (1 phút chuẩn bị)' : 'Ghi âm câu trả lời') + '</button>' +
-    '<label class="btn sm ghost">Tải file ghi âm<input type="file" accept="audio/*" data-recfile="' + no + '" hidden></label><span class="small muted">Tối đa ' + (max / 60) + ' phút</span></div>';
+  if (REC.prepNo === no) return '<div class="spk prep"><span class="spk-ic">' + icon('clock', 18) + '</span><b id="rt' + no + '">Chuẩn bị: ' + mmss((REC.prepEnd - Date.now()) / 1000) + '</b><span class="small muted">Ghi chú ý chính ra giấy nháp</span><button class="btn sm primary" data-act="recstart" data-no="' + no + '">' + icon('mic', 16) + 'Thu âm ngay</button></div>';
+  if (REC.no === no) return '<div class="spk on"><button class="recbtn rec" data-act="recstop" aria-label="Dừng thu âm">' + icon('stop', 26) + '</button><div><b class="rlab"><span class="dot"></span>Đang thu âm… <span id="rt' + no + '">0:00</span></b><span class="small muted">Tối đa ' + mmss(max) + ' · bấm nút đỏ để dừng</span></div></div>';
+  if (r) return '<div class="spk done"><span class="badge b-ok">' + icon('check', 12) + ' Đã thu âm</span><audio controls preload="metadata" src="' + r.url + '"></audio><button class="btn sm" data-act="recredo" data-no="' + no + '">' + icon('mic', 14) + 'Thu âm lại</button></div>';
+  return '<div class="spk"><button class="recbtn" data-act="' + (p2 ? 'recprep' : 'recstart') + '" data-no="' + no + '" aria-label="Thu âm">' + icon('mic', 28) + '</button><div><b>' + (p2 ? 'Thu âm (có 1 phút chuẩn bị)' : 'Thu âm câu trả lời') + '</b><span class="small muted">Bấm nút micro để bắt đầu · tối đa ' + (max / 60) + ' phút</span>' +
+    '<label class="small linkish">hoặc tải file ghi âm từ máy<input type="file" accept="audio/*" data-recfile="' + no + '" hidden></label></div></div>';
 }
 function spkRefresh(no) {
   var c = document.querySelector('#q' + no + ' .spk'), it = itemByNo(no);
@@ -2112,18 +2131,6 @@ function speakGradePanel(d) {
     edField('Nhận xét cho học sinh', '<textarea class="input" rows="3" id="spfb" placeholder="Điểm mạnh, lỗi cần sửa, gợi ý luyện tập…">' + esc(d.feedback || '') + '</textarea>') +
     '<button class="btn primary" data-act="spgrade" data-a="' + esc(d.attemptId) + '">' + icon('check', 16) + (d.band != null ? 'Cập nhật band' : 'Lưu band') + '</button></div>';
 }
-function viewIeltsPart(list, h) {
-  IELTS_SKILLS.forEach(function (sk) {
-    var g = list.filter(function (e) { return e.type.indexOf(sk[0]) === 0; });
-    if (!g.length) return;
-    h += '<div class="skillhead">' + icon(sk[2], 20) + '<h2>' + sk[1] + '</h2><span class="badge">' + g.length + ' bài</span></div>';
-    TYPE_ORDER.filter(function (t) { return t.indexOf(sk[0]) === 0; }).forEach(function (t) {
-      var gg = g.filter(function (e) { return e.type === t; });
-      if (gg.length) h += '<div class="group"><h3>' + esc(TYPES[t]) + '</h3><div class="exlist">' + gg.map(exCard).join('') + '</div></div>';
-    });
-  });
-  return h;
-}
 function uploadImage(file) {
   if (file.size > 10 * 1024 * 1024) return toast('Ảnh quá lớn (tối đa 10 MB).', 'err');
   toast('Đang tải ảnh lên…', '');
@@ -2149,7 +2156,7 @@ Object.assign(EXTRA_ACTS, {
   recprep: function (t, d) { recPrep(+d.no); },
   recstop: function () { recStop(); },
   recredo: function (t, d) {
-    confirmBox('Ghi lại câu ' + d.no + '?', '<p>Bản ghi hiện tại sẽ bị thay thế.</p>', 'Ghi lại').then(function (ok) {
+    confirmBox('Thu âm lại câu ' + d.no + '?', '<p>Bản thu âm hiện tại sẽ bị thay thế.</p>', 'Thu âm lại').then(function (ok) {
       if (!ok) return; var n = +d.no, r = S.cur.rec && S.cur.rec[n]; if (r) { try { URL.revokeObjectURL(r.url); } catch (e) {} delete S.cur.rec[n]; }
       delete S.cur.answers[n]; spkRefresh(n);
       if (S.cur.ex.type === 'IS_P2') recPrep(n); else recStart(n);
