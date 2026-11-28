@@ -465,6 +465,13 @@ img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
 .tips{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}.tips li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .tips .tg{flex:none;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,#db2777 14%,var(--surface));color:#db2777;margin-top:2px}
 .crit4{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}@media(min-width:760px){.crit4{grid-template-columns:repeat(4,1fr)}}
+
+.sptopic{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;gap:10px}
+.sptopic .grow{flex:1}
+.spq{display:flex;gap:10px;align-items:flex-start}
+.spq .input.small{font-size:13px;padding:8px 10px;min-height:36px}
+.cuebox{border:2px solid #ea580c}
+.spcardwrap{display:grid;gap:6px}.spcardwrap>.btn{justify-self:start}
 </style>
 </head>
 <body>
@@ -1115,7 +1122,7 @@ function openAttempt(id) {
 var A = S.admin;
 var ADMIN_NEED = { overview: ['ov', 'cls'], pending: ['users', 'cls'], students: ['users', 'cls'], results: ['results', 'users', 'exs', 'cls', 'asgs', 'tests'],
   exercises: ['exs'], assign: ['asgs', 'cls'], asgedit: ['cls', 'users', 'exs', 'tests'], asgd: [], tests: ['tests', 'exs'], testedit: ['exs'],
-  docs: ['docs', 'cls'], classes: ['cls', 'teachers'], teachers: ['teachers'], attempt: [], exedit: [] };
+  docs: ['docs', 'cls'], classes: ['cls', 'teachers'], teachers: ['teachers'], attempt: [], exedit: [], spedit: [] };
 var ADMIN_KEYS = ['ov', 'users', 'results', 'exs', 'cls', 'asgs', 'tests', 'docs', 'teachers'];
 function adminLoad() {
   (ADMIN_NEED[A.tab] || []).forEach(function (k) { if (!A[k]) fetchAdmin(k); });
@@ -1138,7 +1145,7 @@ function viewAdmin() {
   var pend = A.users ? A.users.filter(function (u) { return u.status === 'CHO_DUYET'; }).length : (A.ov ? A.ov.pending : 0);
   var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập'], ['docs', 'Tài liệu']];
   if (isAdm()) tabs.push(['classes', 'Lớp học'], ['teachers', 'Giáo viên']);
-  var parent = { exedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
+  var parent = { exedit: 'exercises', spedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
   var h = '<div class="ph"><h1>' + (isAdm() ? 'Quản trị' : 'Giáo viên') + '</h1><div class="spacer"></div><button class="btn sm" data-act="arefresh">Làm mới</button></div><div class="tabs">' +
     tabs.map(function (t) { return '<button data-act="atabs" data-t="' + t[0] + '" class="' + (parent === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'pending' && pend ? '<span class="n">' + pend + '</span>' : '') + '</button>'; }).join('') + '</div>';
   var L = '<div class="loading"><span class="spin"></span>Đang tải…</div>';
@@ -1172,6 +1179,7 @@ function viewAdmin() {
   }
   if (A.tab === 'exercises') return viewExBank(h);
   if (A.tab === 'exedit') return viewExEdit(h);
+  if (A.tab === 'spedit') return viewSpEdit(h);
   if (A.tab === 'assign') return viewAssign(h);
   if (A.tab === 'asgedit') return viewAsgEdit(h);
   if (A.tab === 'asgd') return viewAsgDetail(h);
@@ -1439,6 +1447,7 @@ function openEditor(id, copy) {
   A.ed = { loading: true }; render();
   call('adminGetExercise', { id: id }).then(function (r) {
     var e = r.ex;
+    if (e.type === 'IS_TEST') { A.ed = null; A.sp = spFromItems(e, r.items); A.sp.canEdit = e.canEdit !== false; if (copy) { A.sp.id = ''; A.sp.title += ' (bản sao)'; A.sp.active = false; A.sp.canEdit = true; } A.tab = 'spedit'; render(); window.scrollTo(0, 0); return; }
     A.ed = { id: copy ? '' : e.id, part: e.part, type: e.type, level: e.level, title: e.title + (copy ? ' (bản sao)' : ''), timeLimit: e.timeLimit, maxPlays: e.maxPlays || '2',
       instructions: e.instructions, passage: e.passage, choices: e.choices, audioFileId: e.audioFileId, active: copy ? false : e.active, qtext: itemsToText(r.items) };
     render(); window.scrollTo(0, 0);
@@ -1475,7 +1484,7 @@ function viewExBank(h) {
   var fp = A.exPart || 'ALL', fl = A.exLv || 'ALL', q = (A.exQ || '').toLowerCase();
   var list = A.exs.filter(function (e) { return (fp === 'ALL' || e.part === fp) && (fl === 'ALL' || e.level === fl) && (!A.exMine || e.canEdit) && (!q || (e.title + ' ' + e.id + ' ' + (TYPES[e.type] || '')).toLowerCase().indexOf(q) >= 0); });
   var top = '<div class="card pad bankhead"><div><h3>Kho bài tập</h3><div class="muted small">' + A.exs.length + ' bài · ' + A.exs.filter(function (e) { return e.active; }).length + ' bài đang mở cho học sinh</div></div>' +
-    '<div class="row">' + (isAdm() ? '' : '<label class="row small" style="gap:8px"><button class="sw ' + (A.exMine ? 'on' : '') + '" data-act="exmine" aria-label="Chỉ bài của tôi"></button>Bài của tôi</label>') + '<button class="btn primary" data-act="exnew">+ Thêm bài tập</button></div></div>' +
+    '<div class="row">' + (isAdm() ? '' : '<label class="row small" style="gap:8px"><button class="sw ' + (A.exMine ? 'on' : '') + '" data-act="exmine" aria-label="Chỉ bài của tôi"></button>Bài của tôi</label>') + '<button class="btn" data-act="spnew">' + icon('mic', 16) + 'Soạn đề Speaking</button><button class="btn primary" data-act="exnew">+ Thêm bài tập</button></div></div>' +
     '<div class="filters" style="grid-template-columns:1fr auto auto"><input class="input" id="exq" placeholder="Tìm theo tên hoặc mã bài…" value="' + esc(A.exQ || '') + '">' +
     '<select class="input" id="exp"><option value="ALL">Tất cả các phần</option>' + PART_ORDER.map(function (p) { return '<option value="' + p + '"' + (fp === p ? ' selected' : '') + '>' + PARTS[p].name + '</option>'; }).join('') + '</select>' +
     '<select class="input" id="exl"><option value="ALL">Mọi cấp độ</option>' + ['B1', 'B2', 'C1'].map(function (l) { return '<option' + (fl === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></div>';
@@ -2322,7 +2331,8 @@ function viewSpeaking() {
   var h = '<div class="spkhero"><div><h1>' + icon('mic', 26) + ' IELTS Speaking</h1><p>Thi thử đủ 3 phần như phòng thi thật: thu âm từng câu trả lời, máy nhận dạng giọng nói và <b>ước tính band theo 4 tiêu chí</b> của IELTS; giáo viên nghe lại và xác nhận.</p></div>' +
     '<div class="fmt"><div><b>Part 1</b><span>Interview · 4–5 phút</span><small>2 chủ đề quen thuộc, mỗi chủ đề ~4 câu</small></div><div><b>Part 2</b><span>Cue card · 3–4 phút</span><small>1 phút chuẩn bị, nói 1–2 phút</small></div><div><b>Part 3</b><span>Discussion · 4–5 phút</span><small>Câu hỏi mở rộng theo chủ đề Part 2</small></div></div></div>';
   if (!srOK()) h += '<div class="notice err">Trình duyệt này không hỗ trợ nhận dạng giọng nói nên bài nói chỉ được giáo viên chấm. Hãy dùng <b>Chrome</b>, <b>Edge</b> hoặc <b>Safari</b> mới nhất để được chấm band tự động.</div>';
-  h += '<div class="group"><h3>Đề thi thử (Full test)</h3>' + (tests.length ? '<div class="exlist">' + tests.map(exCard).join('') + '</div>' : '<div class="card empty">Chưa có đề thi thử.</div>') + '</div>';
+  if (staff()) h += '<div class="card pad bankhead"><div><h3>Soạn đề Speaking</h3><div class="muted small">Biểu mẫu đúng cấu trúc đề thi: Part 1 (2 chủ đề × 4 câu) · Part 2 (cue card + follow-up) · Part 3 (2 nhóm câu thảo luận).</div></div><button class="btn primary" data-act="spnew">' + icon('mic', 16) + '+ Tạo đề Speaking mới</button></div>';
+  h += '<div class="group"><h3>Đề thi thử (Full test)</h3>' + (tests.length ? '<div class="exlist">' + tests.map(function (e) { return staff() ? '<div class="spcardwrap">' + exCard(e) + '<button class="btn sm" data-act="spedit" data-id="' + esc(e.id) + '">' + icon('pen', 14) + 'Sửa đề</button></div>' : exCard(e); }).join('') + '</div>' : '<div class="card empty">Chưa có đề thi thử.</div>') + '</div>';
   if (parts.length) h += '<div class="group"><h3>Luyện riêng từng phần</h3><div class="exlist">' + parts.map(exCard).join('') + '</div></div>';
   h += '<div class="group"><h3>Tiêu chí chấm (Speaking Band Descriptors)</h3><div class="critinfo">' + CRIT.map(function (c) { return '<div class="card pad"><b>' + c[1] + '</b><div class="small muted">' + c[2] + '</div><div class="small" style="margin-top:6px"><b>Band 7:</b> ' + DESC[c[0]][7] + '</div><div class="small" style="margin-top:4px"><b>Band 5:</b> ' + DESC[c[0]][5] + '</div></div>'; }).join('') + '</div><p class="small muted">Overall band = trung bình 4 tiêu chí, làm tròn tới 0,5.</p></div>';
   if (!staff()) {
@@ -2390,6 +2400,125 @@ Object.assign(EXTRA_ACTS, {
       var vs = speechSynthesis.getVoices().filter(function (x) { return /^en-(GB|US)/.test(x.lang); }); if (vs.length) u.voice = vs[0]; speechSynthesis.speak(u); } catch (e) {}
   }
 });
+/* ============================================= SOẠN ĐỀ IELTS SPEAKING (biểu mẫu) */
+var SP_DEF_INS = 'The test has three parts (11–14 minutes). For each question, press the microphone button to record your answer and the red button to stop. You can listen and record again before submitting.';
+function spBlank() {
+  var q = function (n) { var a = []; for (var i = 0; i < n; i++) a.push({ q: '', h: '' }); return a; };
+  return { id: '', title: '', level: 'B2', instructions: SP_DEF_INS, active: true, canEdit: true,
+    p1: [{ topic: '', qs: q(4) }, { topic: '', qs: q(4) }],
+    p2: { task: '', bullets: ['', '', ''], explain: '', hint: '', follow: '', followHint: '' },
+    p3: [{ topic: '', qs: q(3) }, { topic: '', qs: q(3) }] };
+}
+/** Dựng lại biểu mẫu từ các câu đã lưu (keyword = P1/P2/P3, prefix = chủ đề). */
+function spFromItems(e, items) {
+  var d = spBlank(); d.id = e.id; d.title = e.title; d.level = e.level; d.instructions = e.instructions || SP_DEF_INS; d.active = e.active; d.p1 = []; d.p3 = [];
+  var group = function (arr, it) { var last = arr[arr.length - 1]; if (!last || last.topic !== (it.prefix || '')) { last = { topic: it.prefix || '', qs: [] }; arr.push(last); } last.qs.push({ q: it.prompt, h: it.explanation || '' }); };
+  var p2 = items.filter(function (it) { return /^P2$/i.test(it.keyword); });
+  items.forEach(function (it) { if (/^P1$/i.test(it.keyword)) group(d.p1, it); else if (/^P3$/i.test(it.keyword)) group(d.p3, it); });
+  if (p2[0]) {
+    var L = String(p2[0].prompt).split('\n'), i = 0, b = [];
+    d.p2.task = L[i++] || '';
+    if (L[i] && /^you should say/i.test(L[i])) i++;
+    while (i < L.length && /^\s*[–—\-•]/.test(L[i])) b.push(L[i++].replace(/^\s*[–—\-•]\s*/, ''));
+    d.p2.bullets = b.length ? b : ['', '', ''];
+    d.p2.explain = L.slice(i).join(' ').trim(); d.p2.hint = p2[0].explanation || '';
+  }
+  if (p2[1]) { d.p2.follow = String(p2[1].prompt).replace(/^Follow-up:\s*/i, ''); d.p2.followHint = p2[1].explanation || ''; }
+  if (!d.p1.length) d.p1 = spBlank().p1; if (!d.p3.length) d.p3 = spBlank().p3;
+  return d;
+}
+function spToItems(d) {
+  var items = [], n = 0, errs = [];
+  var add = function (P, topic, q, h) { items.push({ no: ++n, kind: 'speak', keyword: P, prefix: topic.trim(), prompt: q.trim(), options: [], answer: '', explanation: (h || '').trim(), suffix: '' }); };
+  d.p1.forEach(function (t, i) { var qs = t.qs.filter(function (x) { return x.q.trim(); }); if (qs.length && !t.topic.trim()) errs.push('Part 1: chủ đề ' + (i + 1) + ' chưa có tên.'); qs.forEach(function (x) { add('P1', t.topic, x.q, x.h); }); });
+  if (!items.length) errs.push('Part 1 chưa có câu hỏi.');
+  var b = d.p2.bullets.filter(function (x) { return x.trim(); });
+  if (!d.p2.task.trim()) errs.push('Part 2 chưa có đề (Describe …).');
+  else {
+    var cue = d.p2.task.trim() + (b.length ? '\nYou should say:\n' + b.map(function (x) { return '– ' + x.trim(); }).join('\n') : '') + (d.p2.explain.trim() ? '\n' + d.p2.explain.trim() : '');
+    add('P2', '', cue, d.p2.hint);
+    if (d.p2.follow.trim()) add('P2', '', 'Follow-up: ' + d.p2.follow.trim(), d.p2.followHint);
+  }
+  var c3 = 0;
+  d.p3.forEach(function (t, i) { var qs = t.qs.filter(function (x) { return x.q.trim(); }); if (qs.length && !t.topic.trim()) errs.push('Part 3: chủ đề ' + (i + 1) + ' chưa có tên.'); qs.forEach(function (x) { c3++; add('P3', t.topic, x.q, x.h); }); });
+  if (!c3) errs.push('Part 3 chưa có câu hỏi.');
+  if (!d.title.trim()) errs.push('Chưa có tiêu đề đề thi.');
+  return { items: items, errors: errs };
+}
+function openSpEditor(id) {
+  A.tab = 'spedit';
+  if (!id) { A.sp = spBlank(); go('admin'); window.scrollTo(0, 0); return; }
+  A.sp = { loading: true }; go('admin');
+  call('adminGetExercise', { id: id }).then(function (r) { A.sp = spFromItems(r.ex, r.items); A.sp.canEdit = r.ex.canEdit !== false; render(); window.scrollTo(0, 0); })
+    .catch(function (e) { toast(e.message, 'err'); A.tab = 'exercises'; render(); });
+}
+function spIn(path, val, ph, cls) { return '<input class="input ' + (cls || '') + '" data-sp="' + path + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '">'; }
+function spTopicBlock(part, t, i, nQ) {
+  var p = part + '.' + i;
+  return '<div class="sptopic"><div class="row" style="gap:8px;align-items:center"><span class="badge">Chủ đề ' + (i + 1) + '</span>' + spIn(p + '.topic', t.topic, part === 'p1' ? 'VD: Hometown, Music, Food…' : 'VD: Childhood friends, Learning in the future…', 'grow') +
+    '<button class="btn sm ghost danger" data-act="spdel" data-p="' + part + '" data-i="' + i + '" title="Xoá chủ đề">' + icon('x', 14) + '</button></div>' +
+    t.qs.map(function (x, k) {
+      return '<div class="spq"><span class="qn">' + (k + 1) + '</span><div style="flex:1;display:grid;gap:6px">' + spIn(p + '.qs.' + k + '.q', x.q, 'Câu hỏi bằng tiếng Anh') +
+        spIn(p + '.qs.' + k + '.h', x.h, 'Gợi ý / câu trả lời mẫu (học sinh xem sau khi nộp) – không bắt buộc', 'small') + '</div>' +
+        '<button class="btn sm ghost" data-act="spqdel" data-path="' + p + '" data-k="' + k + '" title="Xoá câu">' + icon('x', 14) + '</button></div>';
+    }).join('') +
+    '<button class="btn sm" data-act="spqadd" data-path="' + p + '">+ Thêm câu hỏi</button>' + (t.qs.length !== nQ ? ' <span class="small muted">Chuẩn: ' + nQ + ' câu</span>' : '') + '</div>';
+}
+function viewSpEdit(h) {
+  var d = A.sp; if (!d) return h;
+  if (d.loading) return h + '<div class="loading"><span class="spin"></span>Đang tải đề…</div>';
+  var chk = spToItems(d);
+  var x = '<div class="ph"><button class="back" data-act="spcancel">' + icon('back') + '</button><div><h2>' + (d.id ? 'Sửa đề IELTS Speaking' : 'Soạn đề IELTS Speaking') + '</h2><div class="muted small">Điền theo đúng 3 phần của đề thi thật · ' + chk.items.length + ' câu</div></div></div>' +
+    (d.canEdit === false ? '<div class="notice err">Đề này do người khác tạo – thầy/cô chỉ xem được. Dùng “Nhân bản” trong Kho bài tập để tạo bản riêng.</div>' : '') +
+    '<div class="card pad"><div class="grid3">' + edField('Tiêu đề đề thi *', spIn('title', d.title, 'VD: IELTS Speaking Practice Test 2 – Family, sport, technology')) +
+    edField('Cấp độ', '<select class="input" data-sp="level">' + ['B1', 'B2', 'C1'].map(function (l) { return '<option' + (l === d.level ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>') +
+    edField('Hiển thị cho học sinh', '<select class="input" data-sp="active"><option value="1"' + (d.active ? ' selected' : '') + '>Có</option><option value="0"' + (d.active ? '' : ' selected') + '>Ẩn</option></select>') + '</div>' +
+    edField('Hướng dẫn chung', '<textarea class="input" rows="2" data-sp="instructions">' + esc(d.instructions) + '</textarea>') + '</div>';
+  x += '<div class="spkhead sp1"><div><b>PART 1</b><span>Interview · 4–5 minutes</span></div><p>2 chủ đề quen thuộc, mỗi chủ đề 4 câu hỏi ngắn.</p></div>' +
+    d.p1.map(function (t, i) { return spTopicBlock('p1', t, i, 4); }).join('') + (d.p1.length < 3 ? '<button class="btn sm" data-act="spadd" data-p="p1">+ Thêm chủ đề Part 1</button>' : '');
+  var b = d.p2.bullets;
+  x += '<div class="spkhead sp2"><div><b>PART 2</b><span>Cue card · 3–4 minutes</span></div><p>Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút; sau đó 1 câu hỏi follow-up.</p></div>' +
+    '<div class="sptopic cuebox">' + edField('Đề bài', spIn('p2.task', d.p2.task, 'Describe a place you visited that you found very beautiful.')) +
+    '<div class="field"><label>You should say:</label>' + b.map(function (v, k) { return '<div class="row" style="gap:8px;margin-bottom:6px"><span class="muted">–</span>' + spIn('p2.bullets.' + k, v, ['where it is', 'when you went there', 'what you did there', 'who you went with'][k] || '…', 'grow') + '<button class="btn sm ghost" data-act="spbdel" data-k="' + k + '">' + icon('x', 14) + '</button></div>'; }).join('') +
+    (b.length < 5 ? '<button class="btn sm" data-act="spbadd">+ Thêm ý</button>' : '') + '</div>' +
+    edField('Câu kết (and explain …)', spIn('p2.explain', d.p2.explain, 'and explain why you found it so beautiful.')) +
+    edField('Dàn ý / bài mẫu cho học sinh', '<textarea class="input" rows="2" data-sp="p2.hint" placeholder="Hiện cho học sinh sau khi nộp – không bắt buộc">' + esc(d.p2.hint) + '</textarea>') +
+    '<div class="grid2">' + edField('Câu hỏi follow-up', spIn('p2.follow', d.p2.follow, 'Do you wish you could go back there?')) + edField('Gợi ý follow-up', spIn('p2.followHint', d.p2.followHint, 'không bắt buộc')) + '</div></div>';
+  x += '<div class="spkhead sp3"><div><b>PART 3</b><span>Discussion · 4–5 minutes</span></div><p>Câu hỏi mở rộng, trừu tượng theo chủ đề Part 2 – thường 2 nhóm, mỗi nhóm 3 câu.</p></div>' +
+    d.p3.map(function (t, i) { return spTopicBlock('p3', t, i, 3); }).join('') + (d.p3.length < 3 ? '<button class="btn sm" data-act="spadd" data-p="p3">+ Thêm chủ đề Part 3</button>' : '');
+  x += '<div id="sperr">' + (chk.errors.length ? '<div class="notice err" style="margin-top:14px">' + chk.errors.map(esc).join('<br>') + '</div>' : '') + '</div>' +
+    '<div class="foot"><button class="btn" data-act="spcancel">Huỷ</button>' + (d.id ? '<button class="btn" data-act="open" data-id="' + esc(d.id) + '">' + icon('play', 12) + 'Làm thử</button>' : '') +
+    (d.canEdit === false ? '' : '<button class="btn primary" data-act="spsave">' + icon('check', 18) + 'Lưu đề</button>') + '</div>';
+  return h + x;
+}
+function spSet(path, val) {
+  var keys = path.split('.'), o = A.sp;
+  for (var i = 0; i < keys.length - 1; i++) o = o[/^\d+$/.test(keys[i]) ? +keys[i] : keys[i]];
+  var k = keys[keys.length - 1]; o[/^\d+$/.test(k) ? +k : k] = val;
+}
+function spGet(path) { var o = A.sp; path.split('.').forEach(function (k) { o = o[/^\d+$/.test(k) ? +k : k]; }); return o; }
+function spRefreshErr() { var el = $('#sperr'); if (!el) return; var c = spToItems(A.sp); el.innerHTML = c.errors.length ? '<div class="notice err" style="margin-top:14px">' + c.errors.map(esc).join('<br>') + '</div>' : ''; }
+function spSave(btn) {
+  var d = A.sp, c = spToItems(d);
+  if (c.errors.length) { spRefreshErr(); return toast(c.errors[0], 'err'); }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  call('adminSaveExercise', { ex: { id: d.id, part: 'IELTS_S', type: 'IS_TEST', level: d.level, title: d.title.trim(), timeLimit: 0, maxPlays: 0, instructions: d.instructions,
+      passage: '', choices: '', audioFileId: '', active: !!d.active }, items: c.items })
+    .then(function (r) { toast((r.created ? 'Đã tạo đề ' : 'Đã lưu đề ') + r.id + ' (' + r.items + ' câu).', 'ok'); A.sp = null; A.tab = 'exercises'; invalidate('exs', 'ov'); S.exercises = null; render(); window.scrollTo(0, 0); })
+    .catch(function (e) { btn.disabled = false; btn.innerHTML = icon('check', 18) + 'Lưu đề'; toast(e.message, 'err'); });
+}
+Object.assign(EXTRA_ACTS, {
+  spnew: function () { openSpEditor(null); },
+  spedit: function (t, d) { openSpEditor(d.id); },
+  spcancel: function () { A.sp = null; A.tab = 'exercises'; render(); },
+  spsave: function (t) { spSave(t); },
+  spadd: function (t, d) { var n = d.p === 'p1' ? 4 : 3, qs = []; for (var i = 0; i < n; i++) qs.push({ q: '', h: '' }); A.sp[d.p].push({ topic: '', qs: qs }); render(); },
+  spdel: function (t, d) { if (A.sp[d.p].length <= 1) return toast('Mỗi phần cần ít nhất 1 chủ đề.', 'err'); A.sp[d.p].splice(+d.i, 1); render(); },
+  spqadd: function (t, d) { spGet(d.path).qs.push({ q: '', h: '' }); render(); },
+  spqdel: function (t, d) { var g = spGet(d.path); if (g.qs.length <= 1) return toast('Chủ đề cần ít nhất 1 câu hỏi.', 'err'); g.qs.splice(+d.k, 1); render(); },
+  spbadd: function () { A.sp.p2.bullets.push(''); render(); },
+  spbdel: function (t, d) { A.sp.p2.bullets.splice(+d.k, 1); if (!A.sp.p2.bullets.length) A.sp.p2.bullets.push(''); render(); }
+});
 /* ================================================================ EVENTS */
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]'); if (!t) return;
@@ -2441,6 +2570,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('input', function (e) {
   var t = e.target;
+  if (t.dataset && t.dataset.sp && A.sp) { spSet(t.dataset.sp, t.dataset.sp === 'active' ? t.value === '1' : t.value); if (/topic|\.q$|task|title/.test(t.dataset.sp)) spRefreshErr(); return; }
   if (t.dataset && t.dataset.ed && A.ed) { A.ed[t.dataset.ed] = t.value; if (t.dataset.ed === 'audioFileId') A.ed.audioName = ''; edRefreshPreview(); return; }
   if (t.id === 'exq') { A.exQ = t.value; clearTimeout(window._exq); window._exq = setTimeout(function () { var pos = t.selectionStart; render(); var n = $('#exq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); return; }
   if (EXTRA_INPUT(t)) return;
@@ -2463,7 +2593,10 @@ document.addEventListener('change', function (e) {
     if (!/^audio\//.test(f.type || '') && !/\.(m4a|mp3|wav|webm|ogg|aac|amr|3gp)$/i.test(f.name)) { toast('Hãy chọn file âm thanh.', 'err'); t.value = ''; return; }
     recSave(n, f, f.type || 'audio/mp4', { file: true }); spkRefresh(n); return;
   }
-  if (t.tagName === 'SELECT' && t.dataset.ed && A.ed) { var f = t.dataset.ed; A.ed[f] = t.value; if (f === 'part') A.ed.type = PART_TYPES[t.value][0]; render(); return; }
+  if (t.tagName === 'SELECT' && t.dataset.sp && A.sp) { spSet(t.dataset.sp, t.dataset.sp === 'active' ? t.value === '1' : t.value); return; }
+  if (t.tagName === 'SELECT' && t.dataset.ed && A.ed) { var f = t.dataset.ed; A.ed[f] = t.value; if (f === 'part') A.ed.type = PART_TYPES[t.value][0];
+    if (A.ed.type === 'IS_TEST' && !A.ed.id) { var keep = A.ed; A.ed = null; A.sp = spBlank(); A.sp.title = keep.title || ''; A.sp.level = keep.level || 'B2'; A.tab = 'spedit'; }
+    render(); return; }
   if (t.id === 'exp') { A.exPart = t.value; render(); return; }
   if (t.id === 'exl') { A.exLv = t.value; render(); return; }
   if (t.id === 'fu') { A.fUser = t.value; invalidate('results'); render(); return; }
