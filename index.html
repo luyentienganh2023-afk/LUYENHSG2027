@@ -434,6 +434,14 @@ img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
 .spk audio,.spplay audio{max-width:100%;height:40px}
 .spk .btn.ghost{border:1px dashed var(--line)}
 .spgrade{margin-bottom:14px;border:2px solid var(--brand-soft)}
+.spkhead{margin:22px 0 10px;padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#9d174d,#db2777)}
+.spkhead.sp2{background:linear-gradient(135deg,#7c2d12,#ea580c)}.spkhead.sp3{background:linear-gradient(135deg,#3730a3,#7c3aed)}
+.spkhead div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.spkhead b{font-size:20px;letter-spacing:.02em}.spkhead span{font-weight:600;opacity:.92}
+.spkhead p{margin:6px 0 0;font-size:14px;opacity:.95}
+.spktopic{margin:4px 0 10px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.spktopic::before{content:"";width:8px;height:8px;border-radius:50%;background:#db2777}
+.card.q.cue{border:2px solid #ea580c;background:color-mix(in srgb,#ea580c 5%,var(--surface))}
+.card.q.cue .pr{font-size:17px;line-height:1.7}
 .exam-body>.pane{min-width:0}.passage{overflow-wrap:anywhere}
 .ptbl .inl{width:100%;min-width:90px;max-width:220px}
 </style>
@@ -468,7 +476,7 @@ var TYPES = {
   IR_SUMM: 'Summary / Note / Table / Flow-chart completion', IR_DIAG: 'Diagram label completion', IR_MCQ: 'Multiple choice',
   IR_SHORT: 'Short-answer questions', IR_TITLE: 'Choosing a title',
   IL_MCQ: 'Multiple choice', IL_MATCH: 'Matching', IL_MAP: 'Plan / Map / Diagram labelling', IL_COMP: 'Form / Note / Table / Sentence completion',
-  IL_SHORT: 'Short-answer questions', IS_P1: 'Part 1 – Interview', IS_P2: 'Part 2 – Cue card (long turn)', IS_P3: 'Part 3 – Discussion'
+  IL_SHORT: 'Short-answer questions', IS_TEST: 'Full test – Part 1, 2, 3', IS_P1: 'Luyện riêng Part 1 – Interview', IS_P2: 'Luyện riêng Part 2 – Cue card', IS_P3: 'Luyện riêng Part 3 – Discussion'
 };
 var TYPE_ORDER = Object.keys(TYPES);
 var ICONS = {
@@ -815,8 +823,10 @@ function viewExam() {
   if (ch.items.length && ch.labelled) qs += '<div class="card choices">' + ch.items.map(function (c) { return '<div class="c"><b>' + esc(c.label) + '</b><span>' + esc(c.text) + '</span></div>'; }).join('') + '</div>';
   // khung tóm tắt / ghi chú đặt ngay trước câu đầu tiên của nó (theo thứ tự câu hỏi)
   var taskCard = sp.task ? '<div class="card passage">' + rich(sp.task) + '</div>' : '', taskDone = !taskCard;
+  var prevIt = null;
   ex.items.forEach(function (it) {
     if (!taskDone && taskInl[it.no]) { qs += taskCard; taskDone = true; }
+    if (it.kind === 'speak') { qs += speakHead(it, prevIt, ex); prevIt = it; }
     if (!inl[it.no]) qs += itemCard(it);
   });
   if (ex.type === 'R_ORDER') qs += '<div class="card preview" id="preview"></div>';
@@ -835,7 +845,7 @@ function viewExam() {
     '<div class="foot"><button class="btn" data-act="leave">Thoát</button>' + (S.test && S.test.idx < S.test.sections.length - 1 ? '<button class="btn" data-act="sec" data-i="' + (S.test.idx + 1) + '">Phần tiếp theo →</button>' : '') + '<button class="btn primary" data-act="submit">Nộp bài</button></div></main>';
 }
 function itemCard(it) {
-  var v = S.cur.answers[it.no], h = '<div class="card q" id="q' + it.no + '"><div class="qh"><span class="qn">' + it.no + '</span><div class="pr">';
+  var v = S.cur.answers[it.no], h = '<div class="card q' + (it.kind === 'speak' && isCue(it, S.cur.ex) ? ' cue' : '') + '" id="q' + it.no + '"><div class="qh"><span class="qn">' + it.no + '</span><div class="pr">';
   if (it.kind === 'text' && /_{3,}/.test(it.prompt)) {
     h += fmtInline(it.prompt).replace(/_{3,}/, '<input class="inl" data-no="' + it.no + '" value="' + esc(v || '') + '" autocomplete="off" autocapitalize="none" spellcheck="false">');
     if (it.keyword) h += ' <span class="kw" style="margin:0 0 0 6px">' + esc(it.keyword) + '</span>';
@@ -1131,7 +1141,7 @@ function viewAdmin() {
   if (A.tab === 'attempt') {
     var d = A.attempt;
     var body = d.isTest ? d.sections.map(function (sec, i) { return '<div class="sechead"><b>Phần ' + (i + 1) + ': ' + esc(sec.title) + '</b><span class="badge">' + sec.score + '/' + sec.total + '</span></div>' + sec.detail.map(function (x) { return resItem(x, sec.exercise, true, d.attemptId, i); }).join(''); }).join('')
-      : d.detail.map(function (x) { return resItem(x, d.exercise, true, d.attemptId); }).join('');
+      : d.speaking ? speakResList(d.detail, d.exercise, d.attemptId) : d.detail.map(function (x) { return resItem(x, d.exercise, true, d.attemptId); }).join('');
     return h + '<div class="ph"><button class="back" data-act="atback">' + icon('back') + '</button><div><h2>' + esc(d.fullName) + ' – ' + esc(d.title) + '</h2><div class="muted small">' + esc(d.submittedAt) + ' · ' + mmss(d.durationSec) + ' · <b>' + (d.speaking ? (d.band == null ? 'Chờ chấm band' : 'Band ' + bandTxt(d.band)) : d.score + '/' + d.total + ' (' + d.percent + '%) · ' + fmt10(d.score10) + ' điểm' + (d.band != null ? ' · Band ≈ ' + bandTxt(d.band) : '')) + '</b>' + (d.late ? ' · <span style="color:var(--bad)">Nộp muộn</span>' : '') + '</div></div></div>' +
       (d.speaking ? speakGradePanel(d) : '<div class="notice info">Bấm “Chấm đúng / Chấm sai” để điều chỉnh từng câu; điểm sẽ tự tính lại.</div>') + body;
   }
@@ -1170,7 +1180,7 @@ var PART_TYPES = {
   WRITING: ['W_TRANS', 'W_KWT'],
   IELTS_R: ['IR_TFNG', 'IR_YNNG', 'IR_HEAD', 'IR_MINFO', 'IR_MFEAT', 'IR_MEND', 'IR_SENT', 'IR_SUMM', 'IR_DIAG', 'IR_MCQ', 'IR_SHORT', 'IR_TITLE'],
   IELTS_L: ['IL_MCQ', 'IL_MATCH', 'IL_MAP', 'IL_COMP', 'IL_SHORT'],
-  IELTS_S: ['IS_P1', 'IS_P2', 'IS_P3']
+  IELTS_S: ['IS_TEST', 'IS_P1', 'IS_P2', 'IS_P3']
 };
 var CHOICE_TYPES = ['L_MATCH', 'R_ORDER', 'R_GAPPED', 'R_HEAD', 'R_MULTI', 'IR_HEAD', 'IR_MINFO', 'IR_MFEAT', 'IR_MEND', 'IL_MATCH', 'IL_MAP'];
 // Hướng dẫn ngắn + mẫu cho từng dạng: p = ngữ liệu, c = danh sách lựa chọn, q = câu hỏi
@@ -1194,6 +1204,7 @@ var TPL = {
   DIAG: { p: '# Tiêu đề bài đọc\n\nNội dung bài đọc…\n\n[TASK]\n**Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.**\n\n[IMG:ID_ảnh_trên_Drive]\n\n1 – {{1}}\n2 – {{2}}', q: '1.\nĐáp án: water tank\nGiải thích: …\n\n2.\nĐáp án: pipe|pipes' },
   MAP: { p: '**Label the map below. Write the correct letter, A–H.**\n\n[IMG:ID_ảnh_trên_Drive]', c: 'A\nB\nC\nD\nE\nF\nG\nH', q: '1. Café\nĐáp án: C\nGiải thích: …\n\n2. Car park\nĐáp án: F' },
   LCOMP: { p: '# Hotel booking form\n\n**Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.**\n\nName: Sarah {{1}}\nNumber of nights: {{2}}\nRoom type: {{3}} room\n\n| Day | Activity |\n| --- | --- |\n| Monday | visit the {{4}} |', q: '1.\nĐáp án: Brown\n\n2.\nĐáp án: 3|three\n\n3.\nĐáp án: double\n\n4.\nĐáp án: castle' },
+  SPEAKT: { q: 'PART 1: Hometown\n1. Where is your hometown?\n2. What do you like most about it?\n3. Has it changed much in recent years?\n4. Would you like to live there in the future?\n\nPART 1: Music\n5. What kind of music do you enjoy?\n6. When do you usually listen to music?\n7. Did you learn to play an instrument as a child?\n8. Do you prefer live music or recorded music?\n\nPART 2\n9. Describe a teacher who has influenced you.\nYou should say:\n– who this teacher was\n– what subject he or she taught\n– what was special about this teacher\nand explain how this teacher influenced you.\n\n10. Follow-up: Are you still in contact with this teacher?\n\nPART 3: Teachers and teaching\n11. What makes a good teacher?\n12. Is teaching a respected job in your country?\n13. Should teachers be paid more?\n\nPART 3: Learning in the future\n14. Will computers replace teachers one day?\n15. How might schools change in the next 20 years?\n16. Is it better to study alone or in a group?' },
   SPEAK1: { q: '1. Do you work or are you a student?\nGiải thích: Gợi ý trả lời: I’m a student at … I’m in my final year, and I’m studying …\n\n2. What do you like most about your hometown?\n\n3. How often do you read books?' },
   SPEAK2: { q: '1. Describe a place you visited that you found very beautiful.\nYou should say:\n– where it is\n– when you went there\n– what you did there\nand explain why you found it so beautiful.\nGiải thích: Bài mẫu / dàn ý gợi ý cho học sinh xem sau khi nộp.' },
   SPEAK3: { q: '1. Why do people like to travel to beautiful places?\n\n2. Do you think tourism can damage the natural environment? Why?\n\n3. How might people travel differently in the future?' },
@@ -1202,7 +1213,7 @@ var TPL = {
 function tplKey(type) {
   var I = { IR_YNNG: 'YNNG', IR_HEAD: 'HEAD', IR_MINFO: 'MINFO', IR_MFEAT: 'MFEAT', IR_MEND: 'MEND', IR_SENT: 'SHORT', IR_SHORT: 'SHORT', IL_SHORT: 'SHORT',
     IR_SUMM: 'SUMM', IR_DIAG: 'DIAG', IR_MCQ: 'IMCQ', IL_MCQ: 'IMCQ', IR_TITLE: 'TITLE', IL_MATCH: 'MFEAT', IL_MAP: 'MAP', IL_COMP: 'LCOMP',
-    IS_P1: 'SPEAK1', IS_P2: 'SPEAK2', IS_P3: 'SPEAK3' }[type];
+    IS_TEST: 'SPEAKT', IS_P1: 'SPEAK1', IS_P2: 'SPEAK2', IS_P3: 'SPEAK3' }[type];
   if (I) return I;
   if (/_MCQ$|U_STRUCT|U_VOCAB|U_GCLOZE/.test(type)) return 'MCQ';
   if (/TFNG/.test(type)) return 'TFNG';
@@ -1249,6 +1260,7 @@ var TYPE_HELP = {
   IL_MAP: 'Gắn file nghe; “Ngữ liệu” chèn ảnh bản đồ / sơ đồ; “Danh sách lựa chọn” ghi các chữ cái trên hình (A, B, C… mỗi dòng một chữ); mỗi câu là một địa điểm.',
   IL_COMP: 'Gắn file nghe; “Ngữ liệu” là biểu mẫu / ghi chú / bảng / lưu đồ có {{1}}, {{2}}…',
   IL_SHORT: 'Gắn file nghe; mỗi câu hỏi kết thúc bằng ___; ghi giới hạn từ trong “Hướng dẫn”.',
+  IS_TEST: 'Một lượt thi đủ 3 phần. Ghi dòng “PART 1: chủ đề” trước mỗi nhóm câu (Part 1 gồm 2 chủ đề × 4 câu), “PART 2” trước thẻ đề (câu tiếp theo là câu hỏi follow-up), “PART 3: chủ đề” trước các câu thảo luận. Đánh số câu liên tục 1, 2, 3…; dòng “Giải thích:” là gợi ý hiện sau khi nộp.',
   IS_P1: 'Mỗi câu là một câu hỏi ngắn; học sinh ghi âm câu trả lời (tối đa 1 phút/câu). Dòng “Giải thích:” là gợi ý hiện sau khi nộp. Giáo viên nghe và chấm band.',
   IS_P2: 'Câu 1 là thẻ đề (cue card), các gạch đầu dòng viết mỗi ý một dòng; học sinh có 1 phút chuẩn bị, nói tối đa 2 phút.',
   IS_P3: 'Các câu hỏi thảo luận mở rộng theo chủ đề Part 2; học sinh ghi âm tối đa 2 phút/câu.'
@@ -1266,9 +1278,14 @@ function guessKind(type, it) {
   return 'gap';
 }
 function parseQ(text, type) {
-  var out = [], errs = [];
-  String(text || '').replace(/\r/g, '').split(/\n[ \t]*\n/).forEach(function (b) {
+  var out = [], errs = [], spk = /^IS_/.test(type), curP = '', curT = '';
+  text = String(text || '').replace(/\r/g, '');
+  // Speaking: mỗi dòng bắt đầu bằng số là một câu mới; dòng “PART 1: chủ đề” mở một nhóm.
+  if (spk) text = text.replace(/\n(?=[ \t]*(?:(?:Câu|Question|Q)\s*)?\d+\s*[.):]\s)/gi, '\n\n').replace(/\n(?=[ \t]*PART\s*[123]\b)/gi, '\n\n');
+  text.split(/\n[ \t]*\n/).forEach(function (b) {
     b = b.trim(); if (!b) return;
+    var hm = spk && b.match(/^PART\s*([123])\b[ \t]*[:–—.-]?[ \t]*([^\n]*)/i);
+    if (hm) { curP = 'P' + hm[1]; curT = hm[2].replace(/\(.*?\)/g, '').trim(); return; }
     var lines = b.split('\n'), first = lines.shift(), m = first.match(/^\s*(?:Câu|Question|Q)?\s*(\d+)\s*[.):]\s*(.*)$/i);
     if (!m) { errs.push('Không đọc được số câu ở dòng: “' + first.slice(0, 60) + '”. Mỗi câu phải bắt đầu bằng số, ví dụ “1.”'); return; }
     var it = { no: +m[1], prompt: '', options: [], answer: '', explanation: '', keyword: '', prefix: '', suffix: '', kind: '' }, pr = [], last = '';
@@ -1285,6 +1302,7 @@ function parseQ(text, type) {
       else if (!it.answer) pr.push(t);
     });
     it.prompt = pr.join('\n');
+    if (spk) { if (!it.keyword) it.keyword = curP; if (!it.prefix) it.prefix = curT; }
     it.kind = guessKind(type, it);
     var a = it.answer;
     if (it.kind === 'tfng') a = ({ TRUE: 'T', FALSE: 'F', 'NOT GIVEN': 'NG', NM: 'NG', 'NOT MENTIONED': 'NG' })[a.toUpperCase()] || a.toUpperCase();
@@ -1307,7 +1325,13 @@ function parseQ(text, type) {
   return { items: out, errors: errs };
 }
 function itemsToText(items) {
+  var lastH = '';
   return items.map(function (it) {
+    if (it.kind === 'speak') {
+      var hd = /^P[123]$/.test(it.keyword) ? 'PART ' + it.keyword.slice(1) + (it.prefix ? ': ' + it.prefix : '') : '';
+      var S2 = [it.no + '. ' + it.prompt]; if (it.explanation) S2.push('Giải thích: ' + it.explanation);
+      var out2 = (hd && hd !== lastH ? hd + '\n' : '') + S2.join('\n'); if (hd) lastH = hd; return out2;
+    }
     var L = [it.no + '.' + (it.prompt ? ' ' + it.prompt : '')];
     String(it.options || '').split('\n').filter(function (o) { return o.trim(); }).forEach(function (o, i) { L.push('ABCDEFGH'[i] + '. ' + o.trim()); });
     if (it.keyword) L.push('Từ khoá: ' + it.keyword);
@@ -2014,9 +2038,29 @@ function bandTxt(b) { return b == null || b === '' ? '' : String(b).replace('.',
 function ieltsSkill(type) { return /^IR_/.test(type) ? 'Reading' : /^IL_/.test(type) ? 'Listening' : /^IS_/.test(type) ? 'Speaking' : ''; }
 /* ---- ghi âm Speaking ---- */
 var REC = { mr: null, chunks: [], no: null, t0: 0, tick: null, stream: null, prepNo: null, prepEnd: 0, done: null };
-function speakMax(ex) { return ex.type === 'IS_P1' ? 60 : 120; }
+function spkPart(it, ex) {
+  var k = String(it.keyword || '').match(/^P([123])$/i); if (k) return +k[1];
+  var m = String(ex.type).match(/^IS_P([123])$/); return m ? +m[1] : 1;
+}
+function isCue(it, ex) {
+  if (spkPart(it, ex) !== 2) return false;
+  var f = ex.items.filter(function (i) { return spkPart(i, ex) === 2; })[0];
+  return !!f && f.no === it.no;
+}
+function speakMax(it) { var p = spkPart(it, S.cur.ex); return p === 1 ? 60 : p === 2 ? (isCue(it, S.cur.ex) ? 120 : 60) : 120; }
+var SPK_PART = {
+  1: ['Interview', '4–5 minutes', 'The examiner asks questions about familiar topics. Answer each question in 2–4 sentences.'],
+  2: ['Cue card', '3–4 minutes', 'You have 1 minute to read the task and prepare. You can make notes. Then speak for 1 to 2 minutes on the topic.'],
+  3: ['Discussion', '4–5 minutes', 'The examiner asks broader questions related to the Part 2 topic. Give reasons and examples.']
+};
+function speakHead(it, prev, ex) {
+  var p = spkPart(it, ex), pp = prev ? spkPart(prev, ex) : 0, h = '';
+  if (p !== pp) h += '<div class="spkhead sp' + p + '"><div><b>PART ' + p + '</b><span>' + SPK_PART[p][0] + ' · ' + SPK_PART[p][1] + '</span></div><p>' + SPK_PART[p][2] + '</p></div>';
+  if (it.prefix && (p !== pp || it.prefix !== (prev && prev.prefix))) h += '<div class="spktopic">' + esc(it.prefix) + '</div>';
+  return h;
+}
 function speakBox(it) {
-  var no = it.no, r = S.cur.rec && S.cur.rec[no], max = speakMax(S.cur.ex), p2 = S.cur.ex.type === 'IS_P2';
+  var no = it.no, r = S.cur.rec && S.cur.rec[no], max = speakMax(it), p2 = isCue(it, S.cur.ex);
   if (REC.prepNo === no) return '<div class="spk prep"><span class="spk-ic">' + icon('clock', 18) + '</span><b id="rt' + no + '">Chuẩn bị: ' + mmss((REC.prepEnd - Date.now()) / 1000) + '</b><span class="small muted">Ghi chú ý chính ra giấy nháp</span><button class="btn sm primary" data-act="recstart" data-no="' + no + '">' + icon('mic', 16) + 'Thu âm ngay</button></div>';
   if (REC.no === no) return '<div class="spk on"><button class="recbtn rec" data-act="recstop" aria-label="Dừng thu âm">' + icon('stop', 26) + '</button><div><b class="rlab"><span class="dot"></span>Đang thu âm… <span id="rt' + no + '">0:00</span></b><span class="small muted">Tối đa ' + mmss(max) + ' · bấm nút đỏ để dừng</span></div></div>';
   if (r) return '<div class="spk done"><span class="badge b-ok">' + icon('check', 12) + ' Đã thu âm</span><audio controls preload="metadata" src="' + r.url + '"></audio><button class="btn sm" data-act="recredo" data-no="' + no + '">' + icon('mic', 14) + 'Thu âm lại</button></div>';
@@ -2066,7 +2110,7 @@ function recStart(no) {
       };
     });
     mr.start(1000); spkRefresh(no);
-    var max = speakMax(S.cur.ex);
+    var max = speakMax(itemByNo(no));
     REC.tick = setInterval(function () {
       var t = (Date.now() - REC.t0) / 1000, el = document.getElementById('rt' + no);
       if (el) el.textContent = mmss(t);
@@ -2114,13 +2158,21 @@ function speakResItem(d, it, attemptId) {
     (player ? '<div class="ans"><div class="spplay">' + player + '</div></div>' : '') +
     (d.explanation ? '<div class="ex">💡 ' + esc(d.explanation) + '</div>' : '') + '</div>';
 }
+function speakResList(detail, ex, attemptId) {
+  var prev = null;
+  return detail.map(function (d) {
+    var it = ex ? ex.items.filter(function (i) { return i.no === d.no; })[0] : null, h = '';
+    if (it && ex) { h = speakHead(it, prev, ex); prev = it; }
+    return h + speakResItem(d, it, attemptId);
+  }).join('');
+}
 function viewSpeakResult(r) {
   var graded = r.band != null && r.band !== '' && !r.review;
   var h = '<div class="ph"><button class="back" data-act="resback" aria-label="Quay lại">' + icon('back') + '</button><div style="min-width:0"><h1>Kết quả Speaking</h1><div class="muted small">' + esc(r.title) + '</div></div></div>';
   h += graded ? '<div class="rs"><div class="card rsum" style="justify-content:center"><div class="ring" style="background:conic-gradient(var(--brand) ' + (r.band / 9 * 360) + 'deg,var(--surface-2) 0)"><div><div><b>' + bandTxt(r.band) + '</b><span>Band Speaking</span></div></div></div></div>' +
       '<div class="card rsum"><div class="kv"><span class="muted small">Nhận xét của giáo viên</span><b style="font-size:15px;font-weight:500;white-space:pre-line">' + esc(r.feedback || '—') + '</b></div></div></div>'
     : '<div class="notice info">' + icon('mic', 16) + ' Bài nói đã được gửi' + (r.attemptId ? '' : ' (chế độ xem thử – không lưu)') + '. Giáo viên sẽ nghe và chấm band; em xem lại kết quả trong mục <b>Lịch sử</b>.</div>';
-  h += (r.detail || []).map(function (d) { return speakResItem(d, r.exercise ? r.exercise.items.filter(function (i) { return i.no === d.no; })[0] : null, r.attemptId); }).join('');
+  h += speakResList(r.detail || [], r.exercise, r.attemptId);
   return h + '<div style="height:30px"></div>';
 }
 function speakGradePanel(d) {
@@ -2159,7 +2211,7 @@ Object.assign(EXTRA_ACTS, {
     confirmBox('Thu âm lại câu ' + d.no + '?', '<p>Bản thu âm hiện tại sẽ bị thay thế.</p>', 'Thu âm lại').then(function (ok) {
       if (!ok) return; var n = +d.no, r = S.cur.rec && S.cur.rec[n]; if (r) { try { URL.revokeObjectURL(r.url); } catch (e) {} delete S.cur.rec[n]; }
       delete S.cur.answers[n]; spkRefresh(n);
-      if (S.cur.ex.type === 'IS_P2') recPrep(n); else recStart(n);
+      if (isCue(itemByNo(n), S.cur.ex)) recPrep(n); else recStart(n);
     });
   },
   spplay: function (t, d) {
