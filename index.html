@@ -444,6 +444,27 @@ img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
 .card.q.cue .pr{font-size:17px;line-height:1.7}
 .exam-body>.pane{min-width:0}.passage{overflow-wrap:anywhere}
 .ptbl .inl{width:100%;min-width:90px;max-width:220px}
+
+.trs{flex-basis:100%;margin-top:4px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:14px;line-height:1.55}
+.trs.live{min-height:42px}
+.ttsb{margin-left:auto}
+.spkhero{display:grid;gap:16px;padding:22px;border-radius:20px;color:#fff;margin-bottom:16px;background:linear-gradient(135deg,#9d174d,#db2777 55%,#f472b6)}
+.spkhero h1{display:flex;align-items:center;gap:10px;font-size:28px}.spkhero p{margin:6px 0 0;opacity:.95;max-width:70ch}
+.spkhero .fmt{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:700px){.spkhero .fmt{grid-template-columns:repeat(3,1fr)}}
+.spkhero .fmt div{background:rgba(255,255,255,.16);border-radius:14px;padding:12px;display:grid;gap:2px}.spkhero .fmt b{font-size:18px}.spkhero .fmt small{opacity:.9}
+.critinfo{display:grid;gap:10px}@media(min-width:700px){.critinfo{grid-template-columns:1fr 1fr}}
+.spkrep{margin-bottom:14px}
+.rephead{display:grid;gap:16px;align-items:center}@media(min-width:760px){.rephead{grid-template-columns:180px 1fr}}
+.bigband{display:grid;place-items:center;text-align:center;padding:18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#9d174d,#db2777)}
+.bigband b{font-size:52px;line-height:1}.bigband span{font-size:13px;opacity:.92;margin-top:6px}
+.crits{display:grid;gap:12px}@media(min-width:900px){.crits{grid-template-columns:1fr 1fr}}
+.crit .ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.crit .cb{font-size:22px;font-weight:800;color:#db2777}
+.crit .mbar{margin:4px 0}.crit .mbar i{background:linear-gradient(90deg,#db2777,#f472b6)}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}@media(min-width:700px){.stats4{grid-template-columns:repeat(4,1fr)}}
+.stats4 div{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:grid}.stats4 b{font-size:20px}.stats4 span{font-size:12px;color:var(--muted)}
+.tips{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}.tips li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.tips .tg{flex:none;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,#db2777 14%,var(--surface));color:#db2777;margin-top:2px}
+.crit4{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}@media(min-width:760px){.crit4{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -462,7 +483,7 @@ var PARTS = {
   IELTS_S:   { name: 'IELTS Speaking', vn: 'Thu âm câu trả lời', ic: 'mic' }
 };
 var PART_ORDER = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS_R', 'IELTS_L', 'IELTS_S'];
-var CORE_PARTS = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING'], IELTS_PARTS = ['IELTS_R', 'IELTS_L', 'IELTS_S'];
+var CORE_PARTS = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING'], IELTS_PARTS = ['IELTS_R', 'IELTS_L'];
 function isListen(ex) { return ex.part === 'LISTENING' || ex.part === 'IELTS_L' || /^IL_/.test(ex.type || ''); }
 var TYPES = {
   L_TFNG: 'True / False / Not Given', L_MATCH: 'Matching', L_GAP: 'Gap fill', L_MCQ: 'Multiple choice',
@@ -576,7 +597,7 @@ function go(view, opts) {
   Object.assign(S, opts || {});
   render();
   window.scrollTo(0, 0);
-  if (hist && ['home', 'part', 'history', 'admin', 'docs'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
+  if (hist && ['home', 'part', 'history', 'admin', 'docs', 'speaking'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
 }
 if (hist) {
   try {
@@ -584,7 +605,7 @@ if (hist) {
       var st = (e && e.state) || {};
       if (S.view === 'exam') { leaveExam(); return; }
       if (!S.token) return;
-      if (st.v === 'part' && st.p) { S.part = st.p; S.view = 'part'; } else if (st.v === 'history' || st.v === 'admin' || st.v === 'docs') { S.view = st.v; } else { S.view = staff() ? 'admin' : 'home'; }
+      if (st.v === 'part' && st.p) { S.part = st.p; S.view = 'part'; } else if (st.v === 'history' || st.v === 'admin' || st.v === 'docs' || st.v === 'speaking') { S.view = st.v; } else { S.view = staff() ? 'admin' : 'home'; }
       render();
     });
   } catch (e) {}
@@ -603,6 +624,7 @@ function render() {
   else if (S.view === 'history') body = viewHistory();
   else if (S.view === 'admin') body = viewAdmin();
   else if (S.view === 'docs') body = viewDocs();
+  else if (S.view === 'speaking') body = viewSpeaking();
   else if (S.view === 'doc') body = viewDoc();
   app.innerHTML = topbar() + '<main class="wrap">' + body + '</main>';
   if (S.view === 'home' && !S.exercises) loadExercises();
@@ -611,14 +633,15 @@ function render() {
   if (S.view === 'admin') adminLoad();
   if (S.view === 'home' && !staff() && !S.asg && !S._lasg) loadMyAsg();
   if (S.view === 'docs' && !S.docs) loadDocs();
+  if (S.view === 'speaking' && !S.exercises && !S._lex) { S._lex = true; call('listExercises').then(function (d) { S.exercises = d; S._lex = false; if (S.view === 'speaking') render(); }).catch(function (e) { S._lex = false; toast(e.message, 'err'); }); }
 }
 
 function topbar() {
   var nav = '';
   if (staff()) {
-    nav = navBtn('admin', 'shield', 'Quản trị') + navBtn('home', 'home', 'Luyện tập');
+    nav = navBtn('admin', 'shield', 'Quản trị') + navBtn('home', 'home', 'Luyện tập') + navBtn('speaking', 'mic', 'Speaking');
   } else {
-    nav = navBtn('home', 'home', 'Trang chủ') + navBtn('docs', 'folder', 'Tài liệu') + navBtn('history', 'history', 'Lịch sử');
+    nav = navBtn('home', 'home', 'Trang chủ') + navBtn('speaking', 'mic', 'Speaking') + navBtn('docs', 'folder', 'Tài liệu') + navBtn('history', 'history', 'Lịch sử');
   }
   var ini = (S.user && S.user.fullName ? S.user.fullName.trim().split(/\s+/).pop()[0] : '?').toUpperCase();
   return '<header class="topbar"><div class="wrap"><div class="brand" data-act="home"><img class="logo" src="' + LOGO + '" alt=""><span>' + esc(S.appName) + '</span></div>' +
@@ -726,7 +749,9 @@ function viewHome() {
       '<h3>' + PARTS[p].name + '</h3><p>' + PARTS[p].vn + ' · ' + list.length + ' bài</p><div class="row">' + (lv || '<span class="badge">Chưa có bài</span>') + '</div></button>';
   };
   h += '<div class="parts">' + CORE_PARTS.map(card).join('') + '</div>';
-  h += '<div class="sech ieltshead"><h2>' + icon('globe', 20) + ' Luyện thi IELTS</h2></div><div class="parts ielts">' + IELTS_PARTS.map(card).join('') + '</div>';
+  var spN = ex.filter(function (e) { return e.part === 'IELTS_S'; }).length;
+  h += '<div class="sech ieltshead"><h2>' + icon('globe', 20) + ' Luyện thi IELTS</h2></div><div class="parts ielts">' + IELTS_PARTS.map(card).join('') +
+    '<button class="card part pc-IELTS_S" data-act="nav" data-v="speaking"><div class="bar"></div><div class="ic">' + icon('mic', 24) + '</div><h3>IELTS Speaking</h3><p>Thi thử 3 phần · thu âm · tự chấm band · ' + spN + ' bài</p><div class="row"><span class="badge">Mở phòng thi Speaking →</span></div></button></div>';
   return h;
 }
 function viewPart() {
@@ -746,7 +771,7 @@ function viewPart() {
   return h;
 }
 function exCard(e) {
-  var sp = e.best == null ? '<div class="score-pill">' + icon('play', 16) + '</div>' : '<div class="score-pill ' + pctClass(e.best) + '">' + Math.round(e.best) + '%</div>';
+  var sp = e.best == null ? '<div class="score-pill">' + icon('play', 16) + '</div>' : e.part === 'IELTS_S' ? '<div class="score-pill ' + pctClass(e.best) + '" title="Band cao nhất">' + bandTxt(Math.round(e.best * 9 / 50) / 2) + '</div>' : '<div class="score-pill ' + pctClass(e.best) + '">' + Math.round(e.best) + '%</div>';
   return '<button class="card ex pe-' + e.part + '" data-act="open" data-id="' + esc(e.id) + '">' + sp + '<div class="main"><div class="t">' + esc(e.title) + '</div><div class="row">' + lvBadge(e.level) +
     '<span class="badge">' + e.itemCount + ' câu</span><span class="badge">' + icon('clock', 12) + ' ' + (e.timeLimit ? e.timeLimit + ' phút' : 'Không giới hạn') + '</span>' +
     (e.attempts ? '<span class="badge">' + e.attempts + ' lượt</span>' : '') + '</div></div></button>';
@@ -932,7 +957,7 @@ function startTimer() {
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 function leaveExam() {
   confirmBox('Thoát bài làm?', '<p>Câu trả lời của em sẽ không được lưu.</p>', 'Thoát', 'danger').then(function (ok) {
-    if (ok) { stopTimer(); recStop(); var a = $('#aud'); if (a) a.pause(); var back = S.test || S.cur.asg ? (staff() ? 'admin' : 'home') : 'part'; S.test = null; go(back, back === 'part' ? { part: S.cur.ex.part } : {}); }
+    if (ok) { stopTimer(); recStop(); var a = $('#aud'); if (a) a.pause(); var back = S.test || S.cur.asg ? (staff() ? 'admin' : 'home') : S.cur.ex.part === 'IELTS_S' ? 'speaking' : 'part'; S.test = null; go(back, back === 'part' ? { part: S.cur.ex.part } : {}); }
     else if (hist) { try { hist.push({ v: 'exam' }, {}); } catch (e) {} }
   });
 }
@@ -1074,7 +1099,7 @@ function viewHistory() {
 }
 function attemptCard(x) {
   return '<button class="card ex pe-' + x.part + '" data-act="attempt" data-id="' + esc(x.attemptId) + '"><div class="score-pill ' + (x.speaking && x.band == null ? '' : pctClass(x.percent)) + '">' + (x.speaking ? (x.band == null ? icon('mic', 18) : bandTxt(x.band)) : x.isTest || x.assignmentId ? fmt10(x.score10) : Math.round(x.percent) + '%') + '</div><div class="main"><div class="t">' + esc(x.title) + '</div><div class="row">' +
-    lvBadge(x.level) + '<span class="badge">' + esc(x.isTest ? 'Mini test' : PARTS[x.part] ? PARTS[x.part].name : x.part) + '</span>' + (x.assignmentId ? '<span class="badge b-asg">Bài được giao</span>' : '') + (x.late ? '<span class="badge b-bad">Nộp muộn</span>' : '') + (x.speaking ? (x.band == null ? '<span class="badge b-warn">Chờ chấm band</span>' : '<span class="badge b-ok">Band ' + bandTxt(x.band) + '</span>') : x.band != null ? '<span class="badge b-asg">Band ≈ ' + bandTxt(x.band) + '</span>' : '') + (x.locked ? '<span class="badge">Đáp án mở sau ' + esc(x.revealAt) + '</span>' : '') + '<span class="badge">' + x.score + '/' + x.total + '</span><span class="badge">' + icon('clock', 12) + ' ' + mmss(x.durationSec) + '</span>' +
+    lvBadge(x.level) + '<span class="badge">' + esc(x.isTest ? 'Mini test' : PARTS[x.part] ? PARTS[x.part].name : x.part) + '</span>' + (x.assignmentId ? '<span class="badge b-asg">Bài được giao</span>' : '') + (x.late ? '<span class="badge b-bad">Nộp muộn</span>' : '') + (x.speaking ? (x.scores && x.scores.teacher ? '<span class="badge b-ok">Band ' + bandTxt(x.band) + ' · GV chấm</span>' : x.band != null ? '<span class="badge b-warn">Máy chấm band ' + bandTxt(x.band) + ' · chờ GV</span>' : '<span class="badge b-warn">Chờ chấm band</span>') : x.band != null ? '<span class="badge b-asg">Band ≈ ' + bandTxt(x.band) + '</span>' : '') + (x.locked ? '<span class="badge">Đáp án mở sau ' + esc(x.revealAt) + '</span>' : '') + '<span class="badge">' + x.score + '/' + x.total + '</span><span class="badge">' + icon('clock', 12) + ' ' + mmss(x.durationSec) + '</span>' +
     (x.review ? '<span class="badge b-warn">Chờ GV xem lại</span>' : '') + (staff() ? '<span class="badge">' + esc(x.fullName) + (userClass(x.userId) ? ' · ' + esc(userClass(x.userId)) : '') + '</span>' : '') +
     '</div><div class="small muted" style="margin-top:6px">' + esc(x.submittedAt) + '</div></div></button>';
 }
@@ -2037,7 +2062,7 @@ function EXTRA_CHANGE(t) {
 function bandTxt(b) { return b == null || b === '' ? '' : String(b).replace('.', ','); }
 function ieltsSkill(type) { return /^IR_/.test(type) ? 'Reading' : /^IL_/.test(type) ? 'Listening' : /^IS_/.test(type) ? 'Speaking' : ''; }
 /* ---- ghi âm Speaking ---- */
-var REC = { mr: null, chunks: [], no: null, t0: 0, tick: null, stream: null, prepNo: null, prepEnd: 0, done: null };
+var REC = { mr: null, chunks: [], no: null, t0: 0, tick: null, stream: null, prepNo: null, prepEnd: 0, done: null, sr: null };
 function spkPart(it, ex) {
   var k = String(it.keyword || '').match(/^P([123])$/i); if (k) return +k[1];
   var m = String(ex.type).match(/^IS_P([123])$/); return m ? +m[1] : 1;
@@ -2059,23 +2084,28 @@ function speakHead(it, prev, ex) {
   if (it.prefix && (p !== pp || it.prefix !== (prev && prev.prefix))) h += '<div class="spktopic">' + esc(it.prefix) + '</div>';
   return h;
 }
+var SR_API = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function srOK() { return !!SR_API; }
 function speakBox(it) {
   var no = it.no, r = S.cur.rec && S.cur.rec[no], max = speakMax(it), p2 = isCue(it, S.cur.ex);
+  var tts = 'speechSynthesis' in window ? '<button class="btn sm ghost ttsb" data-act="tts" data-no="' + no + '" title="Nghe giám khảo đọc câu hỏi">' + icon('headphones', 14) + 'Nghe câu hỏi</button>' : '';
   if (REC.prepNo === no) return '<div class="spk prep"><span class="spk-ic">' + icon('clock', 18) + '</span><b id="rt' + no + '">Chuẩn bị: ' + mmss((REC.prepEnd - Date.now()) / 1000) + '</b><span class="small muted">Ghi chú ý chính ra giấy nháp</span><button class="btn sm primary" data-act="recstart" data-no="' + no + '">' + icon('mic', 16) + 'Thu âm ngay</button></div>';
-  if (REC.no === no) return '<div class="spk on"><button class="recbtn rec" data-act="recstop" aria-label="Dừng thu âm">' + icon('stop', 26) + '</button><div><b class="rlab"><span class="dot"></span>Đang thu âm… <span id="rt' + no + '">0:00</span></b><span class="small muted">Tối đa ' + mmss(max) + ' · bấm nút đỏ để dừng</span></div></div>';
-  if (r) return '<div class="spk done"><span class="badge b-ok">' + icon('check', 12) + ' Đã thu âm</span><audio controls preload="metadata" src="' + r.url + '"></audio><button class="btn sm" data-act="recredo" data-no="' + no + '">' + icon('mic', 14) + 'Thu âm lại</button></div>';
+  if (REC.no === no) return '<div class="spk on"><button class="recbtn rec" data-act="recstop" aria-label="Dừng thu âm">' + icon('stop', 26) + '</button><div><b class="rlab"><span class="dot"></span>Đang thu âm… <span id="rt' + no + '">0:00</span></b><span class="small muted">Tối đa ' + mmss(max) + ' · bấm nút đỏ để dừng</span></div>' +
+    (REC.sr ? '<div class="trs live" id="tr' + no + '"><span class="muted">Máy đang nghe…</span></div>' : '') + '</div>';
+  if (r) return '<div class="spk done"><span class="badge b-ok">' + icon('check', 12) + ' Đã thu âm' + (r.dur ? ' · ' + mmss(r.dur) : '') + '</span><audio controls preload="metadata" src="' + r.url + '"></audio><button class="btn sm" data-act="recredo" data-no="' + no + '">' + icon('mic', 14) + 'Thu âm lại</button>' +
+    (r.tr ? '<div class="trs"><b>Máy nghe được:</b> ' + esc(r.tr) + '</div>' : r.file ? '<div class="trs muted">File tải lên không được chấm tự động – giáo viên sẽ chấm.</div>' : srOK() ? '<div class="trs muted">Chưa nhận dạng được lời nói – hãy nói to, rõ hơn hoặc thu âm lại.</div>' : '') + '</div>';
   return '<div class="spk"><button class="recbtn" data-act="' + (p2 ? 'recprep' : 'recstart') + '" data-no="' + no + '" aria-label="Thu âm">' + icon('mic', 28) + '</button><div><b>' + (p2 ? 'Thu âm (có 1 phút chuẩn bị)' : 'Thu âm câu trả lời') + '</b><span class="small muted">Bấm nút micro để bắt đầu · tối đa ' + (max / 60) + ' phút</span>' +
-    '<label class="small linkish">hoặc tải file ghi âm từ máy<input type="file" accept="audio/*" data-recfile="' + no + '" hidden></label></div></div>';
+    '<label class="small linkish">hoặc tải file ghi âm từ máy<input type="file" accept="audio/*" data-recfile="' + no + '" hidden></label></div>' + tts + '</div>';
 }
 function spkRefresh(no) {
   var c = document.querySelector('#q' + no + ' .spk'), it = itemByNo(no);
   if (c && it) c.outerHTML = speakBox(it);
   updateProgress();
 }
-function recSave(no, blob, mime) {
+function recSave(no, blob, mime, extra) {
   S.cur.rec = S.cur.rec || {};
   var old = S.cur.rec[no]; if (old && old.url) { try { URL.revokeObjectURL(old.url); } catch (e) {} }
-  S.cur.rec[no] = { blob: blob, mime: (mime || blob.type || 'audio/webm').split(';')[0], url: URL.createObjectURL(blob) };
+  S.cur.rec[no] = Object.assign({ blob: blob, mime: (mime || blob.type || 'audio/webm').split(';')[0], url: URL.createObjectURL(blob) }, extra || {});
   S.cur.answers[no] = 'rec';
 }
 function recPrep(no) {
@@ -2087,10 +2117,47 @@ function recPrep(no) {
     if (left <= 0) recStart(no);
   }, 500);
 }
+/** Nhận dạng giọng nói của trình duyệt chạy song song với ghi âm (để tự chấm). */
+function srStart(no) {
+  if (!SR_API) return null;
+  var o = { finals: [], confs: [], segs: 0, interim: '', stopped: false, err: '' };
+  try {
+    var rec = new SR_API(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    o.rec = rec;
+    o.done = new Promise(function (res) { o.res = res; });
+    rec.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var r = e.results[i];
+        if (r.isFinal) { var t = r[0].transcript.trim(); if (t) { o.finals.push(t); o.segs++; if (r[0].confidence > 0) o.confs.push(r[0].confidence); } }
+        else interim += r[0].transcript;
+      }
+      o.interim = interim;
+      var el = document.getElementById('tr' + no);
+      if (el) el.innerHTML = esc(o.finals.join(' ')) + (interim ? ' <span class="muted">' + esc(interim) + '</span>' : '');
+    };
+    rec.onerror = function (e) { o.err = e.error || 'error'; };
+    rec.onend = function () {
+      if (!o.stopped && !/not-allowed|service-not-allowed|audio-capture|network|language/.test(o.err) && (o.restarts = (o.restarts || 0) + 1) < 40) { try { rec.start(); return; } catch (x) {} }
+      o.res();
+    };
+    rec.start();
+  } catch (x) { return null; }
+  return o;
+}
+function srStop(o) {
+  if (!o) return Promise.resolve();
+  o.stopped = true;
+  try { o.rec.stop(); } catch (x) { o.res && o.res(); }
+  return Promise.race([o.done, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () {
+    if (o.interim && o.interim.trim()) { o.finals.push(o.interim.trim()); o.segs++; }
+  });
+}
 function recStart(no) {
   if (REC.tick) { clearInterval(REC.tick); REC.tick = null; }
   var wasPrep = REC.prepNo === no; REC.prepNo = null;
   if (REC.no != null) { toast('Hãy dừng câu đang ghi trước.', 'err'); return; }
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   var md = navigator.mediaDevices;
   if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { spkRefresh(no); return toast('Trình duyệt không ghi âm được ở đây. Hãy dùng nút “Tải file ghi âm” (ghi bằng ứng dụng ghi âm của điện thoại).', 'err'); }
   md.getUserMedia({ audio: true }).then(function (stream) {
@@ -2098,15 +2165,21 @@ function recStart(no) {
     var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0] || '';
     var mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined), chunks = [], cur = S.cur;
     REC.mr = mr; REC.stream = stream; REC.no = no; REC.t0 = Date.now();
+    var sr = srStart(no); REC.sr = sr;
     REC.done = new Promise(function (res) {
       mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onstop = function () {
+        var secs = (Date.now() - REC.t0) / 1000;
         stream.getTracks().forEach(function (t) { t.stop(); });
-        if (chunks.length && cur === S.cur) recSave(no, new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' }), mr.mimeType || mime);
-        REC.mr = null; REC.no = null; REC.stream = null;
+        REC.mr = null; REC.no = null; REC.stream = null; REC.sr = null;
         if (REC.tick) { clearInterval(REC.tick); REC.tick = null; }
-        if (cur === S.cur && S.view === 'exam') spkRefresh(no);
-        res();
+        srStop(sr).then(function () {
+          if (chunks.length && cur === S.cur) recSave(no, new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' }), mr.mimeType || mime, {
+            tr: sr ? sr.finals.join(' ').replace(/\s+/g, ' ').trim() : '', dur: Math.round(secs * 10) / 10,
+            conf: sr && sr.confs.length ? sr.confs.reduce(function (a, b) { return a + b; }, 0) / sr.confs.length : 0, seg: sr ? sr.segs : 0, srErr: sr ? sr.err : 'unsupported' });
+          if (cur === S.cur && S.view === 'exam') spkRefresh(no);
+          res();
+        });
       };
     });
     mr.start(1000); spkRefresh(no);
@@ -2124,38 +2197,41 @@ function recStart(no) {
 function recStop() {
   if (REC.tick && REC.prepNo != null) { clearInterval(REC.tick); REC.tick = null; var n = REC.prepNo; REC.prepNo = null; spkRefresh(n); }
   if (REC.mr && REC.mr.state !== 'inactive') { try { REC.mr.stop(); } catch (e) {} return REC.done; }
-  return Promise.resolve();
+  return REC.done || Promise.resolve();
 }
 function blobB64(blob) {
   return new Promise(function (res, rej) { var rd = new FileReader(); rd.onload = function () { res(String(rd.result).split(',')[1] || ''); }; rd.onerror = rej; rd.readAsDataURL(blob); });
 }
-/** Trước khi nộp: tải từng bản ghi âm lên (học sinh); giáo viên xem thử thì bỏ qua. */
+function spkAnswer(r, fileId) { return { f: fileId || '', t: r.tr || '', d: r.dur || 0, c: r.conf || 0, s: r.seg || 0 }; }
+/** Trước khi nộp: tải từng bản ghi âm lên (học sinh) rồi gửi kèm văn bản nhận dạng để máy chấm band. Giáo viên xem thử: chỉ gửi văn bản. */
 function uploadRecordings() {
   return (REC.done || Promise.resolve()).then(function () {
     var cur = S.cur, recs = cur.rec || {}, nos = Object.keys(recs);
     if (!nos.length) return;
-    if (staff()) { nos.forEach(function (n) { delete cur.answers[n]; }); return; }
+    if (staff()) { nos.forEach(function (n) { cur.answers[n] = spkAnswer(recs[n], ''); }); return; }
     var i = 0;
     var next = function () {
       if (i >= nos.length) return Promise.resolve();
       var n = nos[i++], r = recs[n];
-      if (r.fileId) { cur.answers[n] = r.fileId; return next(); }
+      if (r.fileId) { cur.answers[n] = spkAnswer(r, r.fileId); return next(); }
       toast('Đang gửi bản ghi âm ' + i + '/' + nos.length + '…', '');
       return blobB64(r.blob).then(function (b64) { return call('uploadSpeech', { attemptToken: cur.ex.attemptToken, no: +n, b64: b64, mime: r.mime }); })
-        .then(function (x) { r.fileId = x.fileId; cur.answers[n] = x.fileId; return next(); });
+        .then(function (x) { r.fileId = x.fileId; cur.answers[n] = spkAnswer(r, x.fileId); return next(); });
     };
     return next();
   });
 }
 function speakResItem(d, it, attemptId) {
   var local = S.view === 'result' && S.result && S.result.rec && S.result.attemptId === attemptId ? S.result.rec[d.no] : null;
-  var has = /^audio:/.test(String(d.given || '')) || !!local;
+  var has = /^audio:/.test(String(d.given || '')) || !!local || !!d.tr;
   var player = local ? '<audio controls preload="metadata" src="' + local.url + '"></audio>' :
-    has && attemptId ? '<button class="btn sm" data-act="spplay" data-a="' + esc(attemptId) + '" data-no="' + d.no + '">' + icon('play', 12) + 'Nghe bản ghi</button>' : '';
+    /^audio:/.test(String(d.given || '')) && attemptId ? '<button class="btn sm" data-act="spplay" data-a="' + esc(attemptId) + '" data-no="' + d.no + '">' + icon('play', 12) + 'Nghe bản ghi</button>' : '';
+  var wc = d.tr ? d.tr.split(/\s+/).length : 0;
   return '<div class="card rq ' + (has ? 'rv' : 'bad') + '"><div class="qh" style="display:flex;gap:10px;align-items:flex-start"><span class="qn">' + d.no + '</span><div style="flex:1">' +
     (it && it.prompt ? fmtInlinePlain(it.prompt).replace(/\n/g, '<br>') : 'Câu ' + d.no) + '</div>' +
-    (has ? '<span class="badge b-asg">' + icon('mic', 12) + ' Đã ghi âm</span>' : '<span class="badge b-bad">Bỏ trống</span>') + '</div>' +
+    (has ? '<span class="badge b-asg">' + icon('mic', 12) + ' Đã ghi âm' + (d.dur ? ' · ' + mmss(d.dur) : '') + '</span>' : '<span class="badge b-bad">Bỏ trống</span>') + '</div>' +
     (player ? '<div class="ans"><div class="spplay">' + player + '</div></div>' : '') +
+    (d.tr ? '<div class="trs"><b>Bài nói (máy nhận dạng, ' + wc + ' từ):</b> ' + esc(d.tr) + '</div>' : has ? '<div class="trs muted">Không có văn bản nhận dạng – câu này chỉ giáo viên chấm.</div>' : '') +
     (d.explanation ? '<div class="ex">💡 ' + esc(d.explanation) + '</div>' : '') + '</div>';
 }
 function speakResList(detail, ex, attemptId) {
@@ -2166,22 +2242,101 @@ function speakResList(detail, ex, attemptId) {
     return h + speakResItem(d, it, attemptId);
   }).join('');
 }
+/* ---- Band descriptors (tóm tắt tiếng Việt, dựa trên Speaking Band Descriptors) ---- */
+var CRIT = [
+  ['fc', 'Fluency & Coherence', 'Độ trôi chảy & mạch lạc'],
+  ['lr', 'Lexical Resource', 'Vốn từ vựng'],
+  ['gra', 'Grammatical Range & Accuracy', 'Ngữ pháp: đa dạng & chính xác'],
+  ['pr', 'Pronunciation', 'Phát âm']
+];
+var DESC = {
+  fc: { 9: 'Nói trôi chảy, rất hiếm khi lặp lại hay tự sửa; phát triển ý mạch lạc, đầy đủ.', 8: 'Trôi chảy; thỉnh thoảng ngập ngừng để tìm ý; ý phát triển mạch lạc, phù hợp.', 7: 'Nói dài không mấy khó khăn; đôi lúc ngập ngừng, lặp lại; dùng từ nối linh hoạt.', 6: 'Sẵn sàng nói dài nhưng đôi khi mất mạch do ngập ngừng, lặp lại; dùng từ nối chưa luôn phù hợp.', 5: 'Thường duy trì được nhưng phải lặp lại, tự sửa hoặc nói chậm; lạm dụng một số từ nối.', 4: 'Hay ngừng; nói chậm, lặp lại nhiều; nối câu đơn giản bằng từ nối lặp đi lặp lại.', 3: 'Ngừng lâu để tìm từ; khó nối các câu đơn giản; thường không truyền đạt được ý.', 2: 'Ngừng rất lâu trước hầu hết các từ; gần như không giao tiếp được.', 1: 'Không có lời nói mạch lạc.' },
+  lr: { 9: 'Dùng từ hoàn toàn linh hoạt, chính xác, tự nhiên và giàu thành ngữ.', 8: 'Vốn từ rộng, dùng linh hoạt; dùng khéo từ ít phổ biến, thành ngữ; diễn đạt lại hiệu quả.', 7: 'Đủ từ cho nhiều chủ đề; có dùng từ ít phổ biến, thành ngữ, ý thức về kết hợp từ.', 6: 'Đủ từ để nói dài; đôi khi dùng chưa đúng nhưng nghĩa rõ; thường diễn đạt lại được.', 5: 'Đủ từ cho chủ đề quen và lạ nhưng kém linh hoạt; cố diễn đạt lại nhưng chưa luôn thành công.', 4: 'Đủ từ cho chủ đề quen; với chủ đề lạ chỉ nói được ý cơ bản; hay chọn từ sai.', 3: 'Vốn từ hạn chế, chủ yếu để nói về thông tin cá nhân.', 2: 'Vốn từ rất ít, chủ yếu là từ rời hoặc câu học thuộc.', 1: 'Chỉ vài từ rời.' },
+  gra: { 9: 'Cấu trúc chính xác, đa dạng mọi lúc.', 8: 'Nhiều cấu trúc dùng linh hoạt; phần lớn câu không lỗi.', 7: 'Dùng nhiều cấu trúc linh hoạt; câu không lỗi khá thường xuyên; câu đơn và phức hiệu quả.', 6: 'Kết hợp câu ngắn và câu phức nhưng kém linh hoạt; lỗi ở câu phức khá thường xuyên nhưng ít gây khó hiểu.', 5: 'Câu đơn khá chuẩn; có thử câu phức nhưng hạn chế và hầu như đều có lỗi.', 4: 'Câu cơ bản, ngắn, lặp lại; hiếm mệnh đề phụ; lỗi thường xuyên.', 3: 'Thử dùng câu cơ bản nhưng lỗi rất nhiều, trừ câu học thuộc.', 2: 'Không có dạng câu cơ bản.', 1: 'Không có ngôn ngữ đánh giá được.' },
+  pr: { 9: 'Dùng đầy đủ các đặc điểm ngữ âm; dễ hiểu hoàn toàn; giọng không ảnh hưởng.', 8: 'Ngữ điệu, trọng âm linh hoạt; dễ hiểu suốt bài; giọng ảnh hưởng rất ít.', 7: 'Có tất cả ưu điểm của band 6 và một số ưu điểm của band 8.', 6: 'Dùng được nhiều đặc điểm ngữ âm nhưng chưa ổn định; đôi khi phát âm sai từ nhưng nhìn chung dễ hiểu.', 5: 'Có ưu điểm của band 4 và một phần ưu điểm của band 6.', 4: 'Phát âm sai thường xuyên gây khó hiểu; người nghe phải cố gắng.', 3: 'Một số đặc điểm của band 2 và band 4.', 2: 'Phần lớn từ phát âm sai; thường không hiểu được.', 1: 'Không hiểu được.' }
+};
+var GRAM_VN = { subordinate: 'mệnh đề phụ (because, although…)', 'time clause': 'mệnh đề thời gian', relative: 'mệnh đề quan hệ', 'that-clause': 'mệnh đề “that”',
+  conditional: 'câu điều kiện', passive: 'bị động', perfect: 'thì hoàn thành', modal: 'động từ khuyết thiếu', comparison: 'so sánh', 'past habit / wish': 'used to / wish', 'gerund / infinitive': 'V-ing / to V' };
+function spkTips(a) {
+  var m = a.m || {}, t = [];
+  if (!m.wpm) return t;
+  if (m.wpm < 90) t.push(['fc', 'Tốc độ nói ' + m.wpm + ' từ/phút – còn chậm. Luyện nói liền mạch theo cụm ý, tránh dừng giữa câu.']);
+  if (m.lenRatio < 70) t.push(['fc', 'Câu trả lời còn ngắn (đạt ' + m.lenRatio + '% độ dài mong đợi). Part 1: 2–4 câu; Part 2: nói đủ 1,5–2 phút; Part 3: nêu ý + lý do + ví dụ.']);
+  if (m.disfl > 4) t.push(['fc', 'Ngập ngừng / lặp từ khá nhiều (' + m.fillers + ' từ đệm, ' + m.repeats + ' lần lặp).']);
+  if (m.dmKinds < 4) t.push(['fc', 'Dùng thêm từ nối đa dạng: however, for example, on the other hand, as a result, to be honest…' + (m.dm.length ? ' (em đã dùng: ' + m.dm.join(', ') + ')' : '')]);
+  if (m.andRate > 6) t.push(['fc', 'Lạm dụng “and” (' + m.andRate + '% số từ) – thay bằng từ nối khác hoặc tách câu.']);
+  if (m.rarePct < 5) t.push(['lr', 'Từ vựng còn phổ thông. Thêm từ chủ đề, tính từ miêu tả chính xác và collocation (VD: broaden my horizons, play an important role).']);
+  else t.push(['lr', 'Từ ít phổ biến em đã dùng tốt: ' + (m.rare || []).slice(0, 8).join(', ') + '.']);
+  if (!(m.idioms || []).length) t.push(['lr', 'Chưa có cụm từ / thành ngữ tự nhiên – thử dùng 1–2 cụm phù hợp chủ đề.']);
+  if ((m.structures || []).length < 5) t.push(['gra', 'Mở rộng cấu trúc: mệnh đề quan hệ (which/who), câu điều kiện, bị động, hiện tại hoàn thành, so sánh.' + (m.structures.length ? ' Đã dùng: ' + m.structures.map(function (x) { return GRAM_VN[x] || x; }).join(', ') + '.' : '')]);
+  if ((m.errors || []).length) t.push(['gra', 'Lỗi có thể có: “' + m.errors.join('”, “') + '” – kiểm tra chia động từ / số ít – số nhiều.']);
+  if (m.conf && m.conf < 80) t.push(['pr', 'Máy nhận dạng chưa chắc chắn (' + m.conf + '%) – phát âm rõ âm cuối, nhấn trọng âm từ, nói to và đều.']);
+  return t;
+}
+function spkReport(sc, teacher) {
+  var a = sc && sc.auto, tch = (sc && sc.teacher) || null;
+  if (!a && !tch) return '';
+  var use = tch && tch.fc != null ? tch : a;
+  var h = '<div class="card pad spkrep"><div class="rephead"><div class="bigband"><b>' + bandTxt(tch ? tch.overall : a.overall) + '</b><span>Overall band' + (tch ? ' · giáo viên chấm' : ' · máy ước tính') + '</span></div>' +
+    '<div class="crits">' + CRIT.map(function (c) {
+      var v = use ? use[c[0]] : null;
+      return '<div class="crit"><div class="ct"><b>' + c[1] + '</b><span class="cb">' + (v == null ? '—' : v) + '</span></div><div class="mbar"><i style="width:' + ((v || 0) / 9 * 100) + '%"></i></div><div class="small muted">' + c[2] + (v ? ' – ' + DESC[c[0]][v] : '') + '</div></div>';
+    }).join('') + '</div></div>';
+  if (a && a.m && !teacher) {
+    var m = a.m;
+    h += '<div class="stats4"><div><b>' + a.words + '</b><span>từ đã nói</span></div><div><b>' + mmss(a.seconds) + '</b><span>thời gian nói</span></div><div><b>' + m.wpm + '</b><span>từ / phút</span></div><div><b>' + a.answered + '/' + a.questions + '</b><span>câu đã trả lời</span></div></div>';
+    var tips = spkTips(a);
+    if (tips.length) h += '<h3 style="margin:14px 0 6px">Gợi ý cải thiện</h3><ul class="tips">' + tips.map(function (x) { return '<li><span class="tg">' + x[0].toUpperCase() + '</span>' + esc(x[1]) + '</li>'; }).join('') + '</ul>';
+  }
+  if (a && tch) h += '<div class="small muted" style="margin-top:8px">Máy ước tính: ' + bandTxt(a.overall) + ' (FC ' + a.fc + ' · LR ' + a.lr + ' · GRA ' + a.gra + ' · P ' + a.pr + ')</div>';
+  h += '<p class="small muted" style="margin:10px 0 0">Điểm máy là ước tính từ văn bản nhận dạng giọng nói, tốc độ nói và độ rõ – không thay thế giám khảo. Phát âm chỉ được ước lượng gián tiếp.</p></div>';
+  return h;
+}
 function viewSpeakResult(r) {
-  var graded = r.band != null && r.band !== '' && !r.review;
+  var sc = r.scores, tch = sc && sc.teacher;
   var h = '<div class="ph"><button class="back" data-act="resback" aria-label="Quay lại">' + icon('back') + '</button><div style="min-width:0"><h1>Kết quả Speaking</h1><div class="muted small">' + esc(r.title) + '</div></div></div>';
-  h += graded ? '<div class="rs"><div class="card rsum" style="justify-content:center"><div class="ring" style="background:conic-gradient(var(--brand) ' + (r.band / 9 * 360) + 'deg,var(--surface-2) 0)"><div><div><b>' + bandTxt(r.band) + '</b><span>Band Speaking</span></div></div></div></div>' +
-      '<div class="card rsum"><div class="kv"><span class="muted small">Nhận xét của giáo viên</span><b style="font-size:15px;font-weight:500;white-space:pre-line">' + esc(r.feedback || '—') + '</b></div></div></div>'
-    : '<div class="notice info">' + icon('mic', 16) + ' Bài nói đã được gửi' + (r.attemptId ? '' : ' (chế độ xem thử – không lưu)') + '. Giáo viên sẽ nghe và chấm band; em xem lại kết quả trong mục <b>Lịch sử</b>.</div>';
+  if (!r.attemptId && !r.fromHistory) h += '<div class="notice info">Chế độ xem thử của giáo viên – kết quả không được lưu.</div>';
+  if (sc && sc.auto && sc.auto.words) h += spkReport(sc);
+  else if (!tch) h += '<div class="notice info">' + icon('mic', 16) + ' Bài nói đã được gửi. Máy không nhận dạng được lời nói (trình duyệt không hỗ trợ hoặc em tải file ghi âm) nên giáo viên sẽ nghe và chấm band.</div>';
+  if (tch) h += (sc.auto && sc.auto.words ? '' : spkReport(sc)) + '<div class="card pad" style="margin-bottom:14px"><h3>Nhận xét của giáo viên · Band ' + bandTxt(tch.overall) + '</h3><p style="white-space:pre-line;margin:6px 0 0">' + esc(r.feedback || '—') + '</p></div>';
+  else if (r.attemptId || r.fromHistory) h += '<div class="small muted" style="margin:-4px 0 12px">Giáo viên sẽ nghe lại và có thể điều chỉnh band.</div>';
   h += speakResList(r.detail || [], r.exercise, r.attemptId);
   return h + '<div style="height:30px"></div>';
 }
 function speakGradePanel(d) {
-  var opts = []; for (var b = 0; b <= 9; b += 0.5) opts.push(b);
-  return '<div class="card pad spgrade"><h3 style="margin-bottom:10px">' + icon('mic', 18) + ' Chấm band Speaking</h3>' +
-    '<p class="small muted" style="margin:0 0 10px">Nghe từng bản ghi bên dưới, rồi chấm band tổng (Fluency & Coherence · Lexical Resource · Grammatical Range & Accuracy · Pronunciation).</p>' +
-    '<div class="grid2">' + edField('Band', '<select class="input" id="spband"><option value="">— Chọn band —</option>' + opts.map(function (b) { return '<option value="' + b + '"' + (d.band === b ? ' selected' : '') + '>' + bandTxt(b) + '</option>'; }).join('') + '</select>') + '<div></div></div>' +
+  var sc = d.scores || {}, a = sc.auto || {}, t = sc.teacher || {};
+  var sel = function (k) { var cur = t[k] != null ? t[k] : a[k]; var o = ''; for (var b = 0; b <= 9; b++) o += '<option value="' + b + '"' + (cur === b ? ' selected' : '') + '>' + b + '</option>'; return '<select class="input spc" id="sp_' + k + '"><option value="">—</option>' + o + '</select>'; };
+  return '<div class="card pad spgrade"><h3 style="margin-bottom:6px">' + icon('mic', 18) + ' Chấm band Speaking</h3>' +
+    (a.words ? '<p class="small muted" style="margin:0 0 10px">Máy ước tính: <b>' + bandTxt(a.overall) + '</b> (FC ' + a.fc + ' · LR ' + a.lr + ' · GRA ' + a.gra + ' · P ' + a.pr + ') – đã điền sẵn, thầy/cô nghe bản ghi rồi chỉnh lại.</p>' : '<p class="small muted" style="margin:0 0 10px">Không có điểm máy (không nhận dạng được lời nói). Nghe bản ghi và chấm từng tiêu chí.</p>') +
+    '<div class="crit4">' + CRIT.map(function (c) { return edField(c[1], sel(c[0])); }).join('') + '</div>' +
+    '<div class="small" style="margin:-4px 0 10px">Overall: <b id="spov">' + (function () { var v = CRIT.map(function (c) { return t[c[0]] != null ? t[c[0]] : a[c[0]]; }); return v.every(function (x) { return x != null && x !== ''; }) ? bandTxt(ieltsRoundC(v.reduce(function (p, q) { return p + q; }, 0) / 4)) : '—'; })() + '</b> (trung bình 4 tiêu chí, làm tròn theo quy tắc IELTS)</div>' +
     edField('Nhận xét cho học sinh', '<textarea class="input" rows="3" id="spfb" placeholder="Điểm mạnh, lỗi cần sửa, gợi ý luyện tập…">' + esc(d.feedback || '') + '</textarea>') +
-    '<button class="btn primary" data-act="spgrade" data-a="' + esc(d.attemptId) + '">' + icon('check', 16) + (d.band != null ? 'Cập nhật band' : 'Lưu band') + '</button></div>';
+    '<button class="btn primary" data-act="spgrade" data-a="' + esc(d.attemptId) + '">' + icon('check', 16) + (t.overall != null ? 'Cập nhật band' : 'Xác nhận band') + '</button></div>';
+}
+function ieltsRoundC(x) { var f = Math.floor(x), r = x - f; return r < 0.25 ? f : r < 0.75 ? f + 0.5 : f + 1; }
+/* ======================================================= TRANG SPEAKING */
+function viewSpeaking() {
+  if (!S.exercises) return '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var list = S.exercises.filter(function (e) { return e.part === 'IELTS_S'; });
+  var tests = list.filter(function (e) { return e.type === 'IS_TEST'; }), parts = list.filter(function (e) { return e.type !== 'IS_TEST'; });
+  var h = '<div class="spkhero"><div><h1>' + icon('mic', 26) + ' IELTS Speaking</h1><p>Thi thử đủ 3 phần như phòng thi thật: thu âm từng câu trả lời, máy nhận dạng giọng nói và <b>ước tính band theo 4 tiêu chí</b> của IELTS; giáo viên nghe lại và xác nhận.</p></div>' +
+    '<div class="fmt"><div><b>Part 1</b><span>Interview · 4–5 phút</span><small>2 chủ đề quen thuộc, mỗi chủ đề ~4 câu</small></div><div><b>Part 2</b><span>Cue card · 3–4 phút</span><small>1 phút chuẩn bị, nói 1–2 phút</small></div><div><b>Part 3</b><span>Discussion · 4–5 phút</span><small>Câu hỏi mở rộng theo chủ đề Part 2</small></div></div></div>';
+  if (!srOK()) h += '<div class="notice err">Trình duyệt này không hỗ trợ nhận dạng giọng nói nên bài nói chỉ được giáo viên chấm. Hãy dùng <b>Chrome</b>, <b>Edge</b> hoặc <b>Safari</b> mới nhất để được chấm band tự động.</div>';
+  h += '<div class="group"><h3>Đề thi thử (Full test)</h3>' + (tests.length ? '<div class="exlist">' + tests.map(exCard).join('') + '</div>' : '<div class="card empty">Chưa có đề thi thử.</div>') + '</div>';
+  if (parts.length) h += '<div class="group"><h3>Luyện riêng từng phần</h3><div class="exlist">' + parts.map(exCard).join('') + '</div></div>';
+  h += '<div class="group"><h3>Tiêu chí chấm (Speaking Band Descriptors)</h3><div class="critinfo">' + CRIT.map(function (c) { return '<div class="card pad"><b>' + c[1] + '</b><div class="small muted">' + c[2] + '</div><div class="small" style="margin-top:6px"><b>Band 7:</b> ' + DESC[c[0]][7] + '</div><div class="small" style="margin-top:4px"><b>Band 5:</b> ' + DESC[c[0]][5] + '</div></div>'; }).join('') + '</div><p class="small muted">Overall band = trung bình 4 tiêu chí, làm tròn tới 0,5.</p></div>';
+  if (!staff()) {
+    if (!S.history) { if (!S._lhist) { S._lhist = true; call('myHistory').then(function (d) { S.history = d; S._lhist = false; if (S.view === 'speaking') render(); }).catch(function () { S._lhist = false; }); } }
+    else {
+      var mine = S.history.filter(function (x) { return x.speaking; });
+      h += '<div class="group"><h3>Kết quả của em</h3>' + (mine.length ? '<div class="card tblwrap"><table class="tbl"><thead><tr><th>Bài</th><th>Ngày</th><th>Overall</th><th>FC</th><th>LR</th><th>GRA</th><th>P</th><th></th></tr></thead><tbody>' +
+        mine.map(function (x) { var sc = x.scores || {}, u = sc.teacher && sc.teacher.fc != null ? sc.teacher : sc.auto || {};
+          return '<tr><td>' + esc(x.title) + '</td><td class="small">' + esc(x.submittedAt) + '</td><td class="num"><b>' + (x.band == null ? '—' : bandTxt(x.band)) + '</b>' + (sc.teacher ? ' <span class="badge b-ok">GV</span>' : x.band != null ? ' <span class="badge">máy</span>' : '') + '</td>' +
+            ['fc', 'lr', 'gra', 'pr'].map(function (k) { return '<td class="num">' + (u[k] != null && u[k] !== 0 ? u[k] : '—') + '</td>'; }).join('') + '<td><button class="btn sm" data-act="attempt" data-id="' + esc(x.attemptId) + '">Xem</button></td></tr>'; }).join('') +
+        '</tbody></table></div>' : '<div class="card empty">Em chưa làm bài Speaking nào.</div>') + '</div>';
+    }
+  }
+  return h;
 }
 function uploadImage(file) {
   if (file.size > 10 * 1024 * 1024) return toast('Ảnh quá lớn (tối đa 10 MB).', 'err');
@@ -2222,11 +2377,17 @@ Object.assign(EXTRA_ACTS, {
     }).catch(function (e) { t.disabled = false; t.textContent = 'Nghe bản ghi'; toast(e.message, 'err'); });
   },
   spgrade: function (t, d) {
-    var b = $('#spband').value; if (b === '') return toast('Hãy chọn band.', 'err');
+    var v = {}; ['fc', 'lr', 'gra', 'pr'].forEach(function (k) { v[k] = $('#sp_' + k).value; });
+    if (['fc', 'lr', 'gra', 'pr'].some(function (k) { return v[k] === ''; })) return toast('Hãy chấm đủ 4 tiêu chí.', 'err');
     t.disabled = true;
-    call('staffGradeSpeaking', { attemptId: d.a, band: +b, feedback: $('#spfb').value }).then(function (x) {
+    call('staffGradeSpeaking', { attemptId: d.a, fc: +v.fc, lr: +v.lr, gra: +v.gra, pr: +v.pr, feedback: $('#spfb').value }).then(function (x) {
       A.attempt = x; invalidate('results', 'ov'); toast('Đã lưu band ' + bandTxt(x.band) + '.', 'ok'); render();
     }).catch(function (e) { t.disabled = false; toast(e.message, 'err'); });
+  },
+  tts: function (t, d) {
+    var it = itemByNo(+d.no); if (!it || !window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(it.prompt).replace(/^Follow-up:\s*/i, '').replace(/[–—]/g, ',')); u.lang = 'en-GB'; u.rate = 0.95;
+      var vs = speechSynthesis.getVoices().filter(function (x) { return /^en-(GB|US)/.test(x.lang); }); if (vs.length) u.voice = vs[0]; speechSynthesis.speak(u); } catch (e) {}
   }
 });
 /* ================================================================ EVENTS */
@@ -2252,7 +2413,7 @@ document.addEventListener('click', function (e) {
     case 'pick': S.cur.answers[+d.no] = d.val; $$('[data-act=pick][data-no="' + d.no + '"]').forEach(function (b) { b.classList.toggle('on', b.dataset.val === d.val); }); updateProgress(); break;
     case 'aplay': audioToggle(); break;
     case 'rf': S.resFilter = d.f; render(); break;
-    case 'resback': S.resFilter = 'all'; if (S.result && S.result.fromHistory) go('history'); else if (S.result && (S.result.isTest || S.result.asg)) go(staff() ? 'admin' : 'home'); else go('part', { part: S.result && S.result.exercise ? S.result.exercise.part : S.part }); break;
+    case 'resback': S.resFilter = 'all'; if (S.result && S.result.fromHistory) go('history'); else if (S.result && (S.result.isTest || S.result.asg)) go(staff() ? 'admin' : 'home'); else if (S.result && S.result.speaking) go('speaking'); else go('part', { part: S.result && S.result.exercise ? S.result.exercise.part : S.part }); break;
     case 'attempt': openAttempt(d.id); break;
     case 'atabs': A.tab = d.t; render(); break;
     default: if (EXTRA_ACTS[act]) EXTRA_ACTS[act](t, d, e); break;
@@ -2295,11 +2456,12 @@ document.addEventListener('change', function (e) {
   var t = e.target;
   if (t.id === 'edaudio' && t.files && t.files[0]) { uploadAudio(t.files[0]); t.value = ''; return; }
   if (t.id === 'edimg' && t.files && t.files[0]) { uploadImage(t.files[0]); t.value = ''; return; }
+  if (t.classList && t.classList.contains('spc')) { var vv = ['fc', 'lr', 'gra', 'pr'].map(function (k) { return $('#sp_' + k).value; }); var ov = $('#spov'); if (ov) ov.textContent = vv.every(function (x) { return x !== ''; }) ? bandTxt(ieltsRoundC(vv.reduce(function (p, q) { return p + +q; }, 0) / 4)) : '—'; return; }
   if (t.dataset && t.dataset.recfile && t.files && t.files[0]) {
     var f = t.files[0], n = +t.dataset.recfile;
     if (f.size > 10 * 1024 * 1024) { toast('File ghi âm quá lớn (tối đa 10 MB).', 'err'); t.value = ''; return; }
     if (!/^audio\//.test(f.type || '') && !/\.(m4a|mp3|wav|webm|ogg|aac|amr|3gp)$/i.test(f.name)) { toast('Hãy chọn file âm thanh.', 'err'); t.value = ''; return; }
-    recSave(n, f, f.type || 'audio/mp4'); spkRefresh(n); return;
+    recSave(n, f, f.type || 'audio/mp4', { file: true }); spkRefresh(n); return;
   }
   if (t.tagName === 'SELECT' && t.dataset.ed && A.ed) { var f = t.dataset.ed; A.ed[f] = t.value; if (f === 'part') A.ed.type = PART_TYPES[t.value][0]; render(); return; }
   if (t.id === 'exp') { A.exPart = t.value; render(); return; }
