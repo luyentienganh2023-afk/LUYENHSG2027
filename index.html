@@ -577,6 +577,26 @@ img.logo{width:44px;height:44px;border:2px solid #fff;box-shadow:0 0 0 3px rgba(
 .impsec .input{min-height:36px;padding:6px 10px;font-size:13.5px}
 .impsec ul{margin:0;padding-left:18px;font-size:13px;color:var(--bad)}
 .implist{display:grid;gap:10px}
+
+/* luyện tập theo đề */
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-bottom:18px}
+.tcard{display:flex;gap:12px;text-align:left;padding:14px 16px;border:1px solid var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,47,116,.16)}
+.tcard .tic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0b2f74,#1554c0);box-shadow:0 0 0 3px rgba(245,179,1,.35)}
+.tcard .tmain{display:grid;gap:5px;min-width:0}
+.tcard b{font-size:16px}
+.tprog{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+.tprog i{display:block;height:100%;background:linear-gradient(90deg,#1f9d4c,#f5b301)}
+.badge.b-th{background:color-mix(in srgb,#f5b301 18%,var(--surface));color:#8a5a00;border-color:color-mix(in srgb,#f5b301 40%,var(--line))}
+.card.theory{padding:14px 18px;border-left:4px solid var(--gold);background:color-mix(in srgb,#f5b301 5%,var(--surface))}
+.card.theory .thh{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--navy)}
+:root[data-theme="dark"] .card.theory .thh{color:var(--gold-2)}
+.card.theory h4{margin:12px 0 6px;font-size:15px;color:var(--royal)}
+.card.theory ul{margin:4px 0 8px;padding-left:20px;display:grid;gap:4px}
+.card.theory li{line-height:1.55}
+.card.theory p{margin:6px 0}
+.lptabs{width:100%;margin-bottom:10px}.lptabs button{flex:1}
+@media(min-width:900px){.exam-body.two.withth #pmat{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;align-self:start}}
 </style>
 </head>
 <body>
@@ -708,11 +728,12 @@ function parseChoices(list) {
 var hist = (typeof google !== 'undefined' && google.script && google.script.history) ? google.script.history : null;
 function go(view, opts) {
   if (S.view === 'exam' && view !== 'result') stopTimer();
+  if (view === 'part' && S.topicBack) view = 'topics';
   S.view = view;
   Object.assign(S, opts || {});
   render();
   window.scrollTo(0, 0);
-  if (hist && ['home', 'part', 'history', 'admin', 'docs', 'speaking'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
+  if (hist && ['home', 'part', 'history', 'admin', 'docs', 'speaking', 'topics'].indexOf(view) >= 0) { try { hist.push({ v: view, p: S.part || '' }, {}); } catch (e) {} }
 }
 if (hist) {
   try {
@@ -741,9 +762,10 @@ function render() {
   else if (S.view === 'docs') body = viewDocs();
   else if (S.view === 'speaking') body = viewSpeaking();
   else if (S.view === 'doc') body = viewDoc();
+  else if (S.view === 'topics') body = viewTopics();
   app.innerHTML = topbar() + '<main class="wrap">' + body + '</main>';
   if (S.view === 'home' && !S.exercises) loadExercises();
-  if (S.view === 'part' && !S.exercises) loadExercises();
+  if ((S.view === 'part' || S.view === 'topics') && !S.exercises) loadExercises();
   if (S.view === 'history' && !S.history) loadHistory();
   if (S.view === 'admin') adminLoad();
   if (S.view === 'home' && !staff() && !S.asg && !S._lasg) loadMyAsg();
@@ -847,7 +869,7 @@ function changePass(forced) {
 
 /* ================================================================== HOME */
 function loadExercises() {
-  call('listExercises').then(function (d) { S.exercises = d; if (S.view === 'home' || S.view === 'part') render(); })
+  call('listExercises').then(function (d) { S.exercises = d; if (S.view === 'home' || S.view === 'part' || S.view === 'topics') render(); })
     .catch(function (e) { toast(e.message, 'err'); });
 }
 function viewHome() {
@@ -862,12 +884,12 @@ function viewHome() {
     '<div class="card stat"><b>' + (avg == null ? '—' : avg + '%') + '</b><span>điểm cao nhất TB</span></div>' +
     '<div class="card stat"><b>' + ex.reduce(function (a, e) { return a + e.attempts; }, 0) + '</b><span>lượt làm bài</span></div></div>';
   var card = function (p) {
-    var list = ex.filter(function (e) { return e.part === p; });
+    var list = ex.filter(function (e) { return e.part === p && !e.topicGroup; });
     var lv = ['B1', 'B2', 'C1'].map(function (l) { var n = list.filter(function (e) { return e.level === l; }).length; return n ? lvBadge(l).replace('</span>', ' · ' + n + '</span>') : ''; }).join('');
     return '<button class="card part pc-' + p + '" data-act="part" data-p="' + p + '"><div class="bar"></div><div class="ic">' + icon(PARTS[p].ic, 24) + '</div>' +
       '<h3>' + PARTS[p].name + '</h3><p>' + PARTS[p].vn + ' · ' + list.length + ' bài</p><div class="row">' + (lv || '<span class="badge">Chưa có bài</span>') + '</div></button>';
   };
-  h += '<div class="parts">' + CORE_PARTS.map(card).join('') + '</div>';
+  h += '<div class="parts">' + CORE_PARTS.map(card).join('') + '</div>' + homeTopics();
   var spN = ex.filter(function (e) { return e.part === 'IELTS_S'; }).length;
   h += '<div class="sech ieltshead"><h2>' + icon('globe', 20) + ' Luyện thi IELTS</h2></div><div class="parts ielts">' + IELTS_PARTS.map(card).join('') +
     '<button class="card part pc-IELTS_S" data-act="nav" data-v="speaking"><div class="bar"></div><div class="ic">' + icon('mic', 24) + '</div><h3>IELTS Speaking</h3><p>Thi thử 3 phần · thu âm · tự chấm band · ' + spN + ' bài</p><div class="row"><span class="badge">Mở phòng thi Speaking →</span></div></button></div>';
@@ -875,10 +897,10 @@ function viewHome() {
 }
 function viewPart() {
   if (!S.exercises) return '<div class="loading"><span class="spin"></span>Đang tải…</div>';
-  var p = S.part, list = S.exercises.filter(function (e) { return e.part === p && (S.level === 'ALL' || e.level === S.level); });
+  var p = S.part, list = S.exercises.filter(function (e) { return e.part === p && !e.topicGroup && (S.level === 'ALL' || e.level === S.level); });
   var h = '<div class="ph"><button class="back" data-act="nav" data-v="home" aria-label="Quay lại">' + icon('back') + '</button><div><h1>' + PARTS[p].name + '</h1><div class="muted small">' + PARTS[p].vn + '</div></div><div class="spacer"></div>' +
     '<div class="seg">' + ['ALL', 'B1', 'B2', 'C1'].map(function (l) { return '<button data-act="lv" data-l="' + l + '" class="' + (S.level === l ? 'on' : '') + '">' + (l === 'ALL' ? 'Tất cả' : l) + '</button>'; }).join('') + '</div></div>';
-  if (!list.length) return h + '<div class="card empty">Chưa có bài ở cấp độ này.</div>';
+  if (!list.length) return h + '<div class="card empty">Chưa có bài ở cấp độ này.</div>' + partTopics(p);
   if (p === 'IELTS_S') h += '<div class="notice info">' + icon('mic', 16) + ' Mỗi câu có nút <b>Thu âm</b>: bấm để bắt đầu nói, bấm <b>Dừng</b> khi nói xong, nghe lại và có thể thu âm lại trước khi nộp. Giáo viên sẽ nghe và chấm band.</div>';
   TYPE_ORDER.forEach(function (t) {
     var g = list.filter(function (e) { return e.type === t; });
@@ -887,13 +909,13 @@ function viewPart() {
   });
   var other = list.filter(function (e) { return !TYPES[e.type]; });
   if (other.length) h += '<div class="group"><h3>Bài khác</h3><div class="exlist">' + other.map(exCard).join('') + '</div></div>';
-  return h;
+  return h + partTopics(p);
 }
 function exCard(e) {
   var sp = e.best == null ? '<div class="score-pill">' + icon('play', 16) + '</div>' : e.part === 'IELTS_S' ? '<div class="score-pill ' + pctClass(e.best) + '" title="Band cao nhất">' + bandTxt(Math.round(e.best * 9 / 50) / 2) + '</div>' : '<div class="score-pill ' + pctClass(e.best) + '">' + Math.round(e.best) + '%</div>';
   return '<button class="card ex pe-' + e.part + '" data-act="open" data-id="' + esc(e.id) + '">' + sp + '<div class="main"><div class="t">' + esc(e.title) + '</div><div class="row">' + lvBadge(e.level) +
     '<span class="badge">' + e.itemCount + ' câu</span><span class="badge">' + icon('clock', 12) + ' ' + (e.timeLimit ? e.timeLimit + ' phút' : 'Không giới hạn') + '</span>' +
-    (e.attempts ? '<span class="badge">' + e.attempts + ' lượt</span>' : '') + '</div></div></button>';
+    (e.attempts ? '<span class="badge">' + e.attempts + ' lượt</span>' : '') + (e.hasTheory ? '<span class="badge b-th">' + icon('book', 12) + ' Lý thuyết + bài tập</span>' : '') + '</div></div></button>';
 }
 
 /* ================================================================== EXAM */
@@ -964,6 +986,13 @@ function viewExam() {
   if (isListen(ex)) mat += audioBox();
   if (ch.items.length && !ch.labelled) mat += '<div class="card chips">' + ch.items.map(function (c) { return '<span>' + esc(c.text) + '</span>'; }).join('') + '</div>';
   if (sp.mat) mat += '<div class="card passage">' + rich(sp.mat) + '</div>';
+  var th = String(ex.theory || '').trim();
+  if (th) {
+    var lp = S.cur.lp || (mat ? 'mat' : 'th');
+    if (mat) mat = '<div class="seg lptabs"><button data-act="lp" data-p="th" class="' + (lp === 'th' ? 'on' : '') + '">' + icon('book', 15) + ' Lý thuyết</button><button data-act="lp" data-p="mat" class="' + (lp === 'mat' ? 'on' : '') + '">' + (isListen(ex) ? 'Audio' : 'Ngữ liệu') + '</button></div>' +
+      (lp === 'th' ? theoryCard(th) + '<div style="display:none">' + mat + '</div>' : mat);
+    else mat = theoryCard(th);
+  }
   if (ch.items.length && ch.labelled) qs += '<div class="card choices">' + ch.items.map(function (c) { return '<div class="c"><b>' + esc(c.label) + '</b><span>' + esc(c.text) + '</span></div>'; }).join('') + '</div>';
   // khung tóm tắt / ghi chú đặt ngay trước câu đầu tiên của nó (theo thứ tự câu hỏi)
   var taskCard = sp.task ? '<div class="card passage">' + rich(sp.task) + '</div>' : '', taskDone = !taskCard;
@@ -975,7 +1004,7 @@ function viewExam() {
   });
   if (ex.type === 'R_ORDER') qs += '<div class="card preview" id="preview"></div>';
   if (!taskDone) qs += taskCard;
-  var two = !!(mat && qs) && !isListen(ex);
+  var two = !!(mat && qs) && (!isListen(ex) || !!th);
   var answered = countAnswered(), total = ex.items.length;
   return '<div class="ebar"><div class="wrap"><button class="back" data-act="leave" aria-label="Thoát">' + icon('back') + '</button>' +
     '<div class="tt"><b>' + esc(S.test ? S.test.title : ex.title) + '</b><span><span class="ty">' + (S.test ? 'Mini test · Phần ' + (S.test.idx + 1) + '/' + S.test.sections.length + ' · ' : '') + esc(TYPES[ex.type] || ex.type) + ' · </span>' + esc(ex.level) + ' · <span id="cnt">' + answered + '/' + total + '</span> câu</span></div>' +
@@ -983,8 +1012,8 @@ function viewExam() {
     '<button class="btn primary sm" data-act="submit">Nộp bài</button></div><div class="prog"><i id="pg" style="width:' + (total ? answered * 100 / total : 0) + '%"></i></div></div>' +
     '<main class="wrap">' + (staff() ? '<div class="notice info">Chế độ xem thử của giáo viên – kết quả không được lưu.</div>' : '') + (S.cur.assignment ? '<div class="notice info">' + icon('task', 16) + ' Bài được giao · hạn nộp <b>' + esc(S.cur.assignment.dueAt) + '</b>' + (S.cur.assignment.dueMs < Date.now() ? ' · <b>đã quá hạn – bài sẽ ghi “Nộp muộn”</b>' : '') + (S.cur.assignment.note ? '<div class="small" style="margin-top:4px">' + esc(S.cur.assignment.note) + '</div>' : '') + '</div>' : '') + secTabs() +
     (ex.instructions ? '<div class="card instr">' + fmtInline(ex.instructions) + '</div>' : '') +
-    (two ? '<div class="seg ptabs show" style="width:100%"><button style="flex:1" data-act="pane" data-p="mat" class="' + (S.cur.pane === 'mat' ? 'on' : '') + '">' + (isListen(ex) ? 'Audio' : 'Ngữ liệu') + '</button><button style="flex:1" data-act="pane" data-p="qs" class="' + (S.cur.pane === 'qs' ? 'on' : '') + '">Câu hỏi</button></div>' : '') +
-    '<div class="exam-body ' + (two ? 'two' : '') + '">' + (mat ? '<div class="pane ' + (two && S.cur.pane !== 'mat' ? 'off' : '') + '" id="pmat">' + mat + '</div>' : '') +
+    (two ? '<div class="seg ptabs show" style="width:100%"><button style="flex:1" data-act="pane" data-p="mat" class="' + (S.cur.pane === 'mat' ? 'on' : '') + '">' + (th ? (sp.mat || isListen(ex) ? 'Lý thuyết · Ngữ liệu' : 'Lý thuyết') : isListen(ex) ? 'Audio' : 'Ngữ liệu') + '</button><button style="flex:1" data-act="pane" data-p="qs" class="' + (S.cur.pane === 'qs' ? 'on' : '') + '">Câu hỏi</button></div>' : '') +
+    '<div class="exam-body ' + (two ? 'two' : '') + (th ? ' withth' : '') + '">' + (mat ? '<div class="pane ' + (two && S.cur.pane !== 'mat' ? 'off' : '') + '" id="pmat">' + mat + '</div>' : '') +
     (qs ? '<div class="pane' + (ex.type === 'U_GCLOZE' ? ' compact' : '') + ' ' + (two && S.cur.pane !== 'qs' ? 'off' : '') + '" id="pqs">' + qs + '</div>' : '') + '</div>' +
     '<div class="foot"><button class="btn" data-act="leave">Thoát</button>' + (S.test && S.test.idx < S.test.sections.length - 1 ? '<button class="btn" data-act="sec" data-i="' + (S.test.idx + 1) + '">Phần tiếp theo →</button>' : '') + '<button class="btn primary" data-act="submit">Nộp bài</button></div></main>';
 }
@@ -1234,7 +1263,7 @@ function openAttempt(id) {
 var A = S.admin;
 var ADMIN_NEED = { overview: ['ov', 'cls'], pending: ['users', 'cls'], students: ['users', 'cls'], results: ['results', 'users', 'exs', 'cls', 'asgs', 'tests'],
   exercises: ['exs'], assign: ['asgs', 'cls'], asgedit: ['cls', 'users', 'exs', 'tests'], asgd: [], tests: ['tests', 'exs'], testedit: ['exs'],
-  docs: ['docs', 'cls'], classes: ['cls', 'teachers'], teachers: ['teachers'], attempt: [], exedit: [], spedit: [], testimp: [] };
+  docs: ['docs', 'cls'], classes: ['cls', 'teachers'], teachers: ['teachers'], attempt: [], exedit: [], spedit: [], testimp: [], topics: ['exs'], topicimp: ['exs'] };
 var ADMIN_KEYS = ['ov', 'users', 'results', 'exs', 'cls', 'asgs', 'tests', 'docs', 'teachers'];
 function adminLoad() {
   (ADMIN_NEED[A.tab] || []).forEach(function (k) { if (!A[k]) fetchAdmin(k); });
@@ -1255,9 +1284,9 @@ function invalidate() { for (var i = 0; i < arguments.length; i++) { var k = arg
 function refreshAdmin() { invalidate.apply(null, ADMIN_KEYS); if (A.tab === 'asgd' && A.asgd) openAsgDetail(A.asgd.id); render(); }
 function viewAdmin() {
   var pend = A.users ? A.users.filter(function (u) { return u.status === 'CHO_DUYET'; }).length : (A.ov ? A.ov.pending : 0);
-  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập'], ['docs', 'Tài liệu']];
+  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['topics', 'Luyện theo đề'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập'], ['docs', 'Tài liệu']];
   if (isAdm()) tabs.push(['classes', 'Lớp học'], ['teachers', 'Giáo viên']);
-  var parent = { exedit: 'exercises', spedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', testimp: 'tests', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
+  var parent = { exedit: 'exercises', spedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', testimp: 'tests', topicimp: 'topics', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
   var h = '<div class="ph"><h1>' + (isAdm() ? 'Quản trị' : 'Giáo viên') + '</h1><div class="spacer"></div><button class="btn sm" data-act="arefresh">Làm mới</button></div><div class="tabs">' +
     tabs.map(function (t) { return '<button data-act="atabs" data-t="' + t[0] + '" class="' + (parent === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'pending' && pend ? '<span class="n">' + pend + '</span>' : '') + '</button>'; }).join('') + '</div>';
   var L = '<div class="loading"><span class="spin"></span>Đang tải…</div>';
@@ -1297,7 +1326,8 @@ function viewAdmin() {
   if (A.tab === 'asgd') return viewAsgDetail(h);
   if (A.tab === 'tests') return viewTests(h);
   if (A.tab === 'testedit') return viewTestEdit(h);
-  if (A.tab === 'testimp') return viewTestImport(h);
+  if (A.tab === 'testimp' || A.tab === 'topicimp') return viewTestImport(h);
+  if (A.tab === 'topics') return viewAdminTopics(h);
   if (A.tab === 'docs') return viewStaffDocs(h);
   if (A.tab === 'classes') return viewClasses(h);
   if (A.tab === 'teachers') return viewTeachers(h);
@@ -1490,7 +1520,7 @@ function itemsToText(items) {
 }
 function newDraft(part) {
   part = part || 'LANGUAGE';
-  return { id: '', part: part, type: PART_TYPES[part][0], level: 'B2', title: '', timeLimit: '10', maxPlays: '2', instructions: '', passage: '', choices: '', audioFileId: '', active: true, qtext: '' };
+  return { id: '', part: part, type: PART_TYPES[part][0], level: 'B2', title: '', timeLimit: '10', maxPlays: '2', instructions: '', passage: '', choices: '', audioFileId: '', active: true, qtext: '', topicGroup: '', theory: '' };
 }
 var KIND_VN = { mcq: 'Trắc nghiệm', tfng: 'T/F/NG', choice: 'Chọn từ danh sách', gap: 'Điền chỗ trống', text: 'Viết câu', error: 'Tìm & sửa lỗi' };
 function edCheck() {
@@ -1531,6 +1561,8 @@ function viewExEdit(h) {
       edField('Tiêu đề *', '<input class="input" data-ed="title" value="' + esc(d.title) + '" placeholder="VD: Guided cloze – The Myth of Multitasking">') +
       '<div class="grid2">' + edField('Thời gian (phút)', '<input class="input" type="number" min="0" max="180" data-ed="timeLimit" value="' + esc(d.timeLimit) + '">', '0 = không giới hạn') +
       (isListen(d) ? edField('Số lần nghe tối đa', '<input class="input" type="number" min="0" max="10" data-ed="maxPlays" value="' + esc(d.maxPlays) + '">', '0 = không giới hạn') : '<div></div>') + '</div>' +
+      edField('Nhóm luyện tập theo đề', '<input class="input" data-ed="topicGroup" list="edtg" value="' + esc(d.topicGroup || '') + '" placeholder="Để trống nếu là bài luyện thường · VD: Đề luyện 03"><datalist id="edtg">' + topicGroupsOf(A.exs || []).map(function (g) { return '<option value="' + esc(g.name) + '">'; }).join('') + '</datalist>', 'điền tên đề → bài hiện trong mục “Luyện tập nội dung theo đề”') +
+      edField('Lý thuyết (hiện bên trái khi học sinh làm bài)', '<textarea class="input mono" rows="' + (d.theory ? 8 : 3) + '" data-ed="theory" placeholder="# Cấu trúc cần nhớ\n- Not only + trợ động từ + S + V…\n- …\n\n# Bẫy thường gặp\n- …">' + esc(d.theory || '') + '</textarea>', '# tiêu đề · - gạch đầu dòng · **đậm** · bảng |…|') +
       edField('Hướng dẫn làm bài', '<textarea class="input" rows="2" data-ed="instructions" placeholder="VD: Read the text and decide which answer (A, B, C or D) best fits each gap.">' + esc(d.instructions) + '</textarea>', 'dòng bắt đầu bằng (GV: chỉ giáo viên thấy') +
     '</div>' +
     (isListen(d) ? '<div class="card pad" style="margin-top:12px"><h3 style="margin-bottom:10px">File nghe</h3>' +
@@ -1562,7 +1594,8 @@ function openEditor(id, copy) {
     var e = r.ex;
     if (e.type === 'IS_TEST') { A.ed = null; A.sp = spFromItems(e, r.items); A.sp.canEdit = e.canEdit !== false; if (copy) { A.sp.id = ''; A.sp.title += ' (bản sao)'; A.sp.active = false; A.sp.canEdit = true; } A.tab = 'spedit'; render(); window.scrollTo(0, 0); return; }
     A.ed = { id: copy ? '' : e.id, part: e.part, type: e.type, level: e.level, title: e.title + (copy ? ' (bản sao)' : ''), timeLimit: e.timeLimit, maxPlays: e.maxPlays || '2',
-      instructions: e.instructions, passage: e.passage, choices: e.choices, audioFileId: e.audioFileId, active: copy ? false : e.active, qtext: itemsToText(r.items) };
+      instructions: e.instructions, passage: e.passage, choices: e.choices, audioFileId: e.audioFileId, active: copy ? false : e.active, qtext: itemsToText(r.items),
+      topicGroup: e.topicGroup || '', theory: e.theory || '' };
     render(); window.scrollTo(0, 0);
   }).catch(function (er) { toast(er.message, 'err'); A.tab = 'exercises'; render(); });
 }
@@ -1572,7 +1605,7 @@ function saveEditor(btn) {
   if (hard.length) { toast('Còn ' + hard.length + ' lỗi – xem khung “Xem trước”.', 'err'); return; }
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
   call('adminSaveExercise', { ex: { id: d.id, part: d.part, type: d.type, level: d.level, title: d.title, timeLimit: d.timeLimit, maxPlays: d.maxPlays,
-      instructions: d.instructions, passage: d.passage, choices: d.choices, audioFileId: d.audioFileId, active: d.active }, items: c.items })
+      instructions: d.instructions, passage: d.passage, choices: d.choices, audioFileId: d.audioFileId, active: d.active, topicGroup: d.topicGroup || '', theory: d.theory || '' }, items: c.items })
     .then(function (r) { toast((r.created ? 'Đã thêm bài ' : 'Đã lưu bài ') + r.id + ' (' + r.items + ' câu).', 'ok'); A.ed = null; A.tab = 'exercises'; invalidate('exs', 'ov'); S.exercises = null; render(); window.scrollTo(0, 0); })
     .catch(function (er) { btn.disabled = false; btn.innerHTML = icon('check', 18) + 'Lưu bài tập'; toast(er.message, 'err'); });
 }
@@ -2216,7 +2249,7 @@ function readImportFile(file) {
 }
 
 /* ---------- định dạng file web app ---------- */
-var IMP_FIELDS = [['title', /^TIÊU ĐỀ|^TITLE/i], ['instructions', /^HƯỚNG DẪN|^INSTRUCTION/i], ['passage', /^NGỮ LIỆU|^BÀI ĐỌC|^PASSAGE/i], ['choices', /^DANH SÁCH|^CHOICES/i], ['qtext', /^CÂU HỎI|^QUESTIONS/i]];
+var IMP_FIELDS = [['title', /^TIÊU ĐỀ|^TITLE/i], ['theory', /^LÝ THUYẾT|^THEORY/i], ['instructions', /^HƯỚNG DẪN|^INSTRUCTION/i], ['passage', /^NGỮ LIỆU|^BÀI ĐỌC|^PASSAGE/i], ['choices', /^DANH SÁCH|^CHOICES/i], ['qtext', /^CÂU HỎI|^QUESTIONS/i]];
 function impHeader(h) {
   var g = function (re) { var m = h.match(re); return m ? m[1] : ''; };
   var type = g(/Dạng\s*:?\s*([A-Z]{1,2}_[A-Z0-9]+)/i).toUpperCase(), part = g(/Phần\s*:?\s*([A-Z_]{4,})/i).toUpperCase();
@@ -2226,10 +2259,10 @@ function impHeader(h) {
 function parseWebapp(text) {
   text = String(text || '').replace(/^﻿/, '').replace(/\r/g, '');
   var meta = {}, secs = [], cur = null, field = null, inMeta = false;
-  var newSec = function (h) { cur = Object.assign({ title: '', instructions: '', passage: '', choices: '', qtext: '', _b: {} }, impHeader(h || '')); secs.push(cur); field = null; };
+  var newSec = function (h) { cur = Object.assign({ title: '', theory: '', instructions: '', passage: '', choices: '', qtext: '', _b: {} }, impHeader(h || '')); secs.push(cur); field = null; };
   text.split('\n').forEach(function (line) {
     var hm = line.match(/^\s*#{5,}\s*(.*?)\s*#*\s*$/);
-    if (hm) { if (/^MINI\s*TEST/i.test(hm[1])) { inMeta = true; cur = null; field = null; } else { inMeta = false; newSec(hm[1]); } return; }
+    if (hm) { if (/^MINI\s*TEST/i.test(hm[1])) { inMeta = true; cur = null; field = null; } else if (/^LUYỆN\s+(TẬP\s+)?(NỘI DUNG\s+)?THEO\s+ĐỀ/i.test(hm[1])) { inMeta = true; meta.topic = true; cur = null; field = null; } else { inMeta = false; newSec(hm[1]); } return; }
     var sm = line.match(/^\s*={3,}\s*(.+?)\s*={3,}\s*$/);
     if (sm) {
       var key = null; IMP_FIELDS.forEach(function (f) { if (!key && f[1].test(sm[1])) key = f[0]; });
@@ -2240,8 +2273,8 @@ function parseWebapp(text) {
       }
     }
     if (inMeta) {
-      var mm = line.match(/^\s*(Tên|Tên đề|Tiêu đề|Cấp độ|Thời gian)\s*:\s*(.+)$/i);
-      if (mm) { var k = mm[1].toLowerCase(); if (/cấp/.test(k)) meta.level = mm[2].trim().toUpperCase(); else if (/thời/.test(k)) meta.timeLimit = parseInt(mm[2], 10) || ''; else meta.title = mm[2].trim(); }
+      var mm = line.match(/^\s*(Tên|Tên đề|Tiêu đề|Cấp độ|Thời gian|Nhóm)\s*:\s*(.+)$/i);
+      if (mm) { var k = mm[1].toLowerCase(); if (/nhóm/.test(k)) meta.group = mm[2].trim(); else if (/cấp/.test(k)) meta.level = mm[2].trim().toUpperCase(); else if (/thời/.test(k)) meta.timeLimit = parseInt(mm[2], 10) || ''; else meta.title = mm[2].trim(); }
       return;
     }
     if (cur && field) cur._b[field].push(line);
@@ -2277,7 +2310,9 @@ function impCheck(s) {
 function secToWeb(ex, items, n) {
   var hd = '########## BÀI ' + n + ' — Phần ' + ex.part + ' · Dạng ' + ex.type + ' · Cấp độ ' + ex.level + ' · ' + (+ex.timeLimit || 0) + ' phút' +
     (isListen(ex) ? ' · nghe tối đa ' + (ex.maxPlays === '' || ex.maxPlays == null ? 2 : ex.maxPlays) + ' lần' + (ex.audioFileId ? ' · file nghe ' + ex.audioFileId : '') : '') + ' ##########';
-  var L = [hd, '', '=== TIÊU ĐỀ ===', ex.title, '', '=== HƯỚNG DẪN LÀM BÀI ===', ex.instructions || ''];
+  var L = [hd, '', '=== TIÊU ĐỀ ===', ex.title, ''];
+  if (String(ex.theory || '').trim()) L.push('=== LÝ THUYẾT ===', ex.theory, '');
+  L.push('=== HƯỚNG DẪN LÀM BÀI ===', ex.instructions || '');
   if (String(ex.passage || '').trim()) L.push('', '=== NGỮ LIỆU ===', ex.passage);
   if (String(ex.choices || '').trim()) L.push('', '=== DANH SÁCH LỰA CHỌN ===', ex.choices);
   L.push('', '=== CÂU HỎI VÀ ĐÁP ÁN ===', itemsToText(items));
@@ -2518,6 +2553,7 @@ function impLoadText(text, fileName) {
   var mins = r.sections.reduce(function (n, s) { return n + (+s.timeLimit || 0); }, 0);
   I.timeLimit = r.meta.timeLimit || mins || 45;
   I.makeTest = r.sections.length <= 12 && !r.sections.some(function (s) { return /^IS_/.test(s.type); });
+  if (r.meta.topic || I.topic) { I.topic = true; I.makeTest = false; I.group = r.meta.group || I.group || ''; }
   r.sections.forEach(impCheck);
   render();
   if (!r.sections.length) toast('Không tìm thấy bài nào trong file. Xem file mẫu để biết cách ghi.', 'err');
@@ -2529,15 +2565,16 @@ function impPick(file) {
 }
 function viewTestImport(h) {
   var I = A.imp; if (!I) return h;
-  var head = '<div class="ph"><button class="back" data-act="atabs" data-t="tests">' + icon('back') + '</button><div><h2>Tải đề lên từ file</h2><div class="muted small">File Word (.docx) hoặc văn bản (.txt) theo định dạng web app – mỗi bài một khối, đánh số câu từ 1.</div></div></div>';
+  var bk = I.topic ? 'topics' : 'tests';
+  var head = '<div class="ph"><button class="back" data-act="atabs" data-t="' + bk + '">' + icon('back') + '</button><div><h2>' + (I.topic ? 'Tải dữ liệu luyện tập theo đề' : 'Tải đề lên từ file') + '</h2><div class="muted small">' + (I.topic ? 'File Word (.docx) hoặc .txt: mỗi chuyên đề một khối, có mục === LÝ THUYẾT === và bài tập, đánh số câu từ 1.' : 'File Word (.docx) hoặc văn bản (.txt) theo định dạng web app – mỗi bài một khối, đánh số câu từ 1.') + '</div></div></div>';
   var drop = '<label class="drop" id="impdrop"><input type="file" id="impfile" accept=".docx,.txt" hidden>' + icon('dl', 26) + '<b>' + (I.loading ? 'Đang đọc file…' : I.fileName ? esc(I.fileName) + ' – chọn file khác' : 'Chọn hoặc kéo thả file vào đây') + '</b><span class="muted small">.docx hoặc .txt · định dạng như file “Tải về → File định dạng web app”</span></label>' +
-    '<div class="row" style="margin:10px 0 4px"><span class="small muted">Chưa có file?</span><button class="btn sm" data-act="impsample" data-f="docx"><span class="ftag doc">WORD</span>File mẫu</button><button class="btn sm" data-act="impsample" data-f="txt"><span class="ftag txt">TXT</span>File mẫu</button></div>';
+    '<div class="row" style="margin:10px 0 4px"><span class="small muted">Chưa có file?</span><button class="btn sm" data-act="impsample" data-t="' + (I.topic ? 1 : '') + '" data-f="docx"><span class="ftag doc">WORD</span>File mẫu</button><button class="btn sm" data-act="impsample" data-t="' + (I.topic ? 1 : '') + '" data-f="txt"><span class="ftag txt">TXT</span>File mẫu</button></div>';
   if (!I.sections.length) return h + head + '<div class="card pad">' + drop + '</div>';
   var bad = I.sections.filter(function (s) { return s.errors.length; }).length, nq = I.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
   var list = I.sections.map(function (s, i) {
     var typeOpts = (PART_TYPES[s.part] || []).map(function (t) { return '<option value="' + t + '"' + (t === s.type ? ' selected' : '') + '>' + esc(t + ' – ' + (TYPES[t] || t)) + '</option>'; }).join('');
     return '<div class="impsec' + (s.errors.length ? ' err' : '') + '"><div class="hd"><span class="qn">' + (i + 1) + '</span><input class="input" style="flex:1;min-width:180px" data-imp="title" data-i="' + i + '" value="' + esc(s.title) + '" placeholder="Tiêu đề bài">' +
-      '<span class="badge">' + s.items.length + ' câu</span>' + (s.passage ? '<span class="badge">có ngữ liệu</span>' : '') + (s.choices ? '<span class="badge">có danh sách lựa chọn</span>' : '') +
+      '<span class="badge">' + s.items.length + ' câu</span>' + (s.theory ? '<span class="badge b-th">' + icon('book', 12) + ' có lý thuyết</span>' : '') + (s.passage ? '<span class="badge">có ngữ liệu</span>' : '') + (s.choices ? '<span class="badge">có danh sách lựa chọn</span>' : '') +
       (isListen(s) ? '<span class="badge b-warn">' + (s.audioFileId ? 'đã có ID file nghe' : 'cần gắn file nghe sau khi nhập') + '</span>' : '') +
       (s.errors.length ? '' : '<span class="badge b-ok">' + icon('check', 12) + ' hợp lệ</span>') + '</div>' +
       '<div class="grid4"><select class="input" data-imp="part" data-i="' + i + '"><option value="">— Phần —</option>' + PART_ORDER.map(function (p) { return '<option value="' + p + '"' + (p === s.part ? ' selected' : '') + '>' + PARTS[p].name + '</option>'; }).join('') + '</select>' +
@@ -2548,7 +2585,7 @@ function viewTestImport(h) {
       '<details><summary class="small muted" style="cursor:pointer">Xem nội dung đã đọc</summary><div class="small" style="margin-top:6px;white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--surface-2);padding:10px;border-radius:10px">' +
       esc((s.instructions ? 'HƯỚNG DẪN: ' + s.instructions + '\n\n' : '') + (s.passage ? 'NGỮ LIỆU: ' + s.passage.slice(0, 700) + (s.passage.length > 700 ? ' …' : '') + '\n\n' : '') + s.items.slice(0, 4).map(function (it) { return it.no + '. ' + it.prompt + (it.options.length ? ' [' + it.options.join(' | ') + ']' : '') + ' → ' + it.answer; }).join('\n') + (s.items.length > 4 ? '\n…' : '')) + '</div></details></div>';
   }).join('');
-  var meta = '<div class="card pad" style="margin-top:12px"><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="impmt"' + (I.makeTest ? ' checked' : '') + '><span><b>Ghép thành mini test</b> <span class="muted small">(bỏ chọn để chỉ đưa các bài vào Kho bài tập)</span></span></label>' +
+  var meta = I.topic ? '<div class="card pad" style="margin-top:12px">' + edField('Nhóm luyện tập theo đề *', '<input class="input" data-impm="group" list="tglist" value="' + esc(I.group || '') + '" placeholder="VD: Đề luyện 03"><datalist id="tglist">' + topicGroupsOf(A.exs || []).map(function (g) { return '<option value="' + esc(g.name) + '">'; }).join('') + '</datalist>', 'các chuyên đề sẽ hiện trong mục “Luyện tập nội dung theo đề” dưới tên nhóm này') + '</div>' : '<div class="card pad" style="margin-top:12px"><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="impmt"' + (I.makeTest ? ' checked' : '') + '><span><b>Ghép thành mini test</b> <span class="muted small">(bỏ chọn để chỉ đưa các bài vào Kho bài tập)</span></span></label>' +
     (I.makeTest ? edField('Tên mini test *', '<input class="input" data-impm="title" value="' + esc(I.title) + '">') + '<div class="grid2">' +
       edField('Cấp độ', '<select class="input" data-impm="level">' + ['B1', 'B2', 'C1', 'C2'].map(function (l) { return '<option' + (l === I.level ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>') +
       edField('Thời gian làm bài (phút) *', '<input class="input" type="number" min="1" max="240" data-impm="timeLimit" value="' + esc(I.timeLimit) + '">') + '</div>' : '') + '</div>';
@@ -2556,19 +2593,21 @@ function viewTestImport(h) {
     '<div class="row" style="justify-content:space-between;margin:16px 0 8px"><h3>Đã đọc ' + I.sections.length + ' bài · ' + nq + ' câu</h3>' + (bad ? '<span class="badge b-bad">' + bad + ' bài cần sửa</span>' : '<span class="badge b-ok">Sẵn sàng nhập</span>') + '</div>' +
     (bad ? '<div class="notice err">Sửa lỗi trong file rồi tải lên lại, hoặc chọn đúng Phần / Dạng bài ngay tại đây.</div>' : '') +
     '<div class="implist">' + list + '</div>' + meta +
-    '<div class="foot"><button class="btn" data-act="atabs" data-t="tests">Huỷ</button><button class="btn primary" data-act="impsave"' + (bad ? ' disabled' : '') + '>' + icon('check', 18) + (I.makeTest ? 'Nhập ' + I.sections.length + ' bài và tạo mini test' : 'Nhập ' + I.sections.length + ' bài vào kho') + '</button></div>';
+    '<div class="foot"><button class="btn" data-act="atabs" data-t="' + bk + '">Huỷ</button><button class="btn primary" data-act="impsave"' + (bad ? ' disabled' : '') + '>' + icon('check', 18) + (I.topic ? 'Nhập ' + I.sections.length + ' chuyên đề' : I.makeTest ? 'Nhập ' + I.sections.length + ' bài và tạo mini test' : 'Nhập ' + I.sections.length + ' bài vào kho') + '</button></div>';
 }
 function saveImport(btn) {
   var I = A.imp;
   var secs = I.sections.map(function (s) {
     return { ex: { part: s.part, type: s.type, level: s.level, title: s.title, timeLimit: +s.timeLimit || 0, instructions: s.instructions, passage: s.passage, choices: s.choices,
-      maxPlays: +s.maxPlays || 0, audioFileId: s.audioFileId || '', active: true },
+      maxPlays: +s.maxPlays || 0, audioFileId: s.audioFileId || '', active: true, theory: s.theory || '', topicGroup: I.topic ? String(I.group || '').trim() : '' },
       items: s.items.map(function (it) { return { no: it.no, kind: it.kind, prompt: it.prompt, options: it.options, keyword: it.keyword, prefix: it.prefix, suffix: it.suffix, answer: it.answer, explanation: it.explanation }; }) };
   });
+  if (I.topic && !String(I.group || '').trim()) { toast('Hãy nhập tên nhóm (VD: Đề luyện 03).', 'err'); return; }
   btnBusy(btn, true, 'Đang nhập…');
   call('staffImportTest', { sections: secs, makeTest: I.makeTest, title: I.title, level: I.level, timeLimit: +I.timeLimit }).then(function (r) {
-    toast(I.makeTest ? 'Đã tạo mini test và ' + r.exerciseIds.length + ' bài trong kho.' : 'Đã thêm ' + r.exerciseIds.length + ' bài vào kho.', 'ok');
-    A.imp = null; invalidate('tests', 'exs'); A.tab = I.makeTest ? 'tests' : 'exercises'; render(); window.scrollTo(0, 0);
+    if (!I.topic) toast(I.makeTest ? 'Đã tạo mini test và ' + r.exerciseIds.length + ' bài trong kho.' : 'Đã thêm ' + r.exerciseIds.length + ' bài vào kho.', 'ok');
+    if (I.topic) toast('Đã thêm ' + r.exerciseIds.length + ' chuyên đề vào nhóm “' + I.group + '”.', 'ok');
+    A.imp = null; invalidate('tests', 'exs'); S.exercises = null; A.tab = I.topic ? 'topics' : I.makeTest ? 'tests' : 'exercises'; render(); window.scrollTo(0, 0);
   }).catch(function (e) { btnBusy(btn, false); toast(e.message, 'err'); });
 }
 function downloadDoc(id, fmt, btn) {
@@ -2585,6 +2624,123 @@ function docDlButtons(d, staffMode) {
 document.addEventListener('dragover', function (e) { var z = e.target.closest && e.target.closest('#impdrop'); if (z) { e.preventDefault(); z.classList.add('over'); } });
 document.addEventListener('dragleave', function (e) { var z = e.target.closest && e.target.closest('#impdrop'); if (z) z.classList.remove('over'); });
 document.addEventListener('drop', function (e) { var z = e.target.closest && e.target.closest('#impdrop'); if (z) { e.preventDefault(); z.classList.remove('over'); if (e.dataTransfer.files[0]) impPick(e.dataTransfer.files[0]); } });
+
+/* ================================================= LUYỆN TẬP NỘI DUNG THEO ĐỀ (lý thuyết | bài tập) */
+var PART_SEQ = ['LISTENING', 'LANGUAGE', 'READING', 'WRITING', 'IELTS_R', 'IELTS_L', 'IELTS_S'];
+function topicSort(a, b) { return (PART_SEQ.indexOf(a.part) - PART_SEQ.indexOf(b.part)) || (a.order - b.order); }
+function topicGroupsOf(list) {
+  var g = {};
+  (list || []).forEach(function (e) { if (e.topicGroup) (g[e.topicGroup] = g[e.topicGroup] || []).push(e); });
+  return Object.keys(g).sort(function (a, b) { return a.localeCompare(b, 'vi', { numeric: true }); }).map(function (k) { return { name: k, list: g[k].sort(topicSort) }; });
+}
+function topicCard(g) {
+  var done = g.list.filter(function (e) { return e.attempts > 0; }).length, n = g.list.length;
+  var parts = PART_SEQ.filter(function (p) { return g.list.some(function (e) { return e.part === p; }); });
+  return '<button class="card tcard" data-act="tgroup" data-g="' + esc(g.name) + '"><div class="tic">' + icon('layers', 22) + '</div><div class="tmain"><b>' + esc(g.name) + '</b>' +
+    '<span class="small muted">' + n + ' chuyên đề · ' + g.list.reduce(function (a, e) { return a + e.itemCount; }, 0) + ' câu</span>' +
+    '<div class="row">' + parts.map(function (p) { return '<span class="badge pb-' + p + '">' + esc(PARTS[p].name) + '</span>'; }).join('') + '</div>' +
+    (staff() ? '' : '<div class="tprog"><i style="width:' + (n ? done * 100 / n : 0) + '%"></i></div><span class="small muted">Đã luyện ' + done + '/' + n + '</span>') + '</div></button>';
+}
+function homeTopics() {
+  var gs = topicGroupsOf(S.exercises);
+  if (!gs.length && !staff()) return '';
+  return '<div class="sech" style="margin-top:26px"><h2>' + icon('layers', 20) + ' Luyện tập nội dung theo đề</h2></div>' +
+    '<p class="muted small" style="margin:-6px 0 12px">Mỗi chuyên đề có lý thuyết bên cạnh để xem lại trong lúc làm bài.</p>' +
+    (gs.length ? '<div class="tgrid">' + gs.map(topicCard).join('') + '</div>' : '<div class="card empty small">Chưa có nội dung. Giáo viên vào Quản trị → Luyện theo đề → Tải dữ liệu lên.</div>');
+}
+function partTopics(p) {
+  var gs = topicGroupsOf(S.exercises.filter(function (e) { return e.part === p && (S.level === 'ALL' || e.level === S.level); }));
+  if (!gs.length) return '';
+  return '<div class="sech" style="margin-top:22px"><h2>' + icon('layers', 20) + ' Luyện tập nội dung theo đề</h2></div>' +
+    gs.map(function (g) { return '<div class="group"><h3>' + esc(g.name) + '</h3><div class="exlist">' + g.list.map(exCard).join('') + '</div></div>'; }).join('');
+}
+function viewTopics() {
+  if (!S.exercises) return '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var g = topicGroupsOf(S.exercises).filter(function (x) { return x.name === S.tg; })[0];
+  var h = '<div class="ph"><button class="back" data-act="nav" data-v="home" aria-label="Quay lại">' + icon('back') + '</button><div><h1>' + esc(S.tg || 'Luyện theo đề') + '</h1><div class="muted small">Luyện tập nội dung theo đề · lý thuyết bên trái, bài tập bên phải</div></div></div>';
+  if (!g) return h + '<div class="card empty">Nhóm này chưa có chuyên đề nào.</div>';
+  PART_SEQ.forEach(function (p) {
+    var l = g.list.filter(function (e) { return e.part === p; });
+    if (l.length) h += '<div class="group"><h3>' + esc(PARTS[p].name) + ' · ' + esc(PARTS[p].vn) + '</h3><div class="exlist">' + l.map(exCard).join('') + '</div></div>';
+  });
+  return h;
+}
+/* lý thuyết: # / ## tiêu đề, - gạch đầu dòng, bảng |…|, **đậm** */
+function richTheory(text) {
+  return String(text || '').replace(/\r/g, '').split(/\n\s*\n/).map(function (blk) {
+    var L = blk.split('\n').filter(function (l) { return l.trim(); }); if (!L.length) return '';
+    var out = '', buf = [];
+    var flush = function () { if (buf.length) { out += rich(buf.join('\n')); buf = []; } };
+    var ul = [];
+    var flushUl = function () { if (ul.length) { out += '<ul>' + ul.map(function (x) { return '<li>' + fmtInline(x) + '</li>'; }).join('') + '</ul>'; ul = []; } };
+    L.forEach(function (l) {
+      var t = l.trim();
+      if (/^#{1,3}\s+/.test(t)) { flush(); flushUl(); out += '<h4>' + fmtInline(t.replace(/^#{1,3}\s+/, '')) + '</h4>'; }
+      else if (/^[-•·*]\s+/.test(t)) { flush(); ul.push(t.replace(/^[-•·*]\s+/, '')); }
+      else { flushUl(); buf.push(l); }
+    });
+    flush(); flushUl();
+    return out;
+  }).join('');
+}
+function theoryCard(th) {
+  return '<div class="card theory"><div class="thh">' + icon('book', 18) + '<b>Lý thuyết</b><span class="small muted">xem lại trong lúc làm bài</span></div>' + richTheory(th) + '</div>';
+}
+
+/* ---------- quản trị: tab Luyện theo đề ---------- */
+var IMP_TOPIC_SAMPLE = ['########## LUYỆN THEO ĐỀ ##########', 'Nhóm: Đề luyện 03', '',
+  '########## BÀI 1 — Phần LANGUAGE · Dạng U_STRUCT · Cấp độ B2 · 8 phút ##########', '',
+  '=== TIÊU ĐỀ ===', 'Chuyên đề 1. Đảo ngữ với Not only, Not until, Hardly, No sooner', '',
+  '=== LÝ THUYẾT ===', '# Cấu trúc cần nhớ', '- Not only + trợ động từ + S + V, but (S) also …: **Not only does she sing**, but she also dances.',
+  '- Not until + mệnh đề / cụm thời gian + trợ động từ + S + V: Not until I got home **did I notice** it.',
+  '- Hardly + had + S + V3 + **when** + QKĐ · No sooner + had + S + V3 + **than** + QKĐ.', '', '# Bẫy thường gặp',
+  '- Hardly đi với when, No sooner đi với than.', '- Không đảo ngữ trong mệnh đề đi sau Not until.', '',
+  '| Cấu trúc | Ví dụ |', '|---|---|', '| Not only … but also | Not only did he win, but he also broke the record. |', '| No sooner … than | No sooner had I left than it rained. |', '',
+  '=== HƯỚNG DẪN LÀM BÀI ===', 'Choose the best answer (A, B, C or D).', '',
+  '=== CÂU HỎI VÀ ĐÁP ÁN ===',
+  '1. Not only ______ the exam, but she also got the highest mark in the class.', 'A. she passed', 'B. she did pass', 'C. did she pass', 'D. passed she', 'Đáp án: C', 'Giải thích: Not only + did + S + V nguyên mẫu.', '',
+  '2. Hardly had we sat down ______ the waiter brought the menu.', 'A. than', 'B. when', 'C. then', 'D. that', 'Đáp án: B', 'Giải thích: Hardly … when.', '', '',
+  '########## BÀI 2 — Phần WRITING · Dạng W_KWT · Cấp độ B2 · 8 phút ##########', '',
+  '=== TIÊU ĐỀ ===', 'Viết lại câu với từ khóa', '',
+  '=== LÝ THUYẾT ===', '- run out of = hết · spill the beans = để lộ bí mật', '- Dùng 3–8 từ, không đổi dạng từ khóa; dạng rút gọn (hadn\'t) tính 2 từ.', '',
+  '=== HƯỚNG DẪN LÀM BÀI ===', 'Complete the second sentence using the word given. Use between THREE and EIGHT words.', '',
+  '=== CÂU HỎI VÀ ĐÁP ÁN ===',
+  '1. There is no more sugar in the house.', 'Từ khoá: RUN', 'Mở đầu: We', 'Kết thúc: sugar.', 'Đáp án: have run out of|have run out of the', 'Giải thích: run out of sth = hết.', '',
+  '----------------------------------------------------------------',
+  'HƯỚNG DẪN: dòng đầu “LUYỆN THEO ĐỀ” và dòng “Nhóm:” cho biết các bài thuộc đề luyện nào.',
+  'Mỗi chuyên đề là một bài: có thêm mục === LÝ THUYẾT === (hiện bên trái khi học sinh làm bài). Lý thuyết dùng # tiêu đề, - gạch đầu dòng, bảng |…|, **đậm**.',
+  'Các mục còn lại giống file mini test. Dòng hướng dẫn dưới đường kẻ sẽ không được nhập.'].join('\n');
+function openTopicImport() {
+  openImport(); A.imp.topic = true; A.imp.makeTest = false; A.imp.group = ''; A.tab = 'topicimp'; render();
+}
+function viewAdminTopics(h) {
+  if (!A.exs) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
+  var gs = topicGroupsOf(A.exs);
+  var top = '<div class="bankhead"><div><h3>' + icon('layers', 20) + ' Luyện tập nội dung theo đề</h3><div class="small muted">Mỗi chuyên đề = lý thuyết + bài tập; học sinh thấy ở Trang chủ và cuối mỗi phần luyện tập.</div></div>' +
+    '<div class="row"><span class="ddwrap"><button class="btn" data-act="tsample">' + icon('dl', 16) + 'Tải file mẫu ▾</button></span><button class="btn primary" data-act="timp">' + icon('up', 16) + 'Tải dữ liệu lên</button></div></div>';
+  if (!gs.length) return h + top + '<div class="card empty">Chưa có nhóm nào. Tải file mẫu, điền nội dung rồi bấm “Tải dữ liệu lên”.</div>';
+  return h + top + '<div class="ulist">' + gs.map(function (g) {
+    var hidden = g.list.filter(function (e) { return !e.active; }).length, th = g.list.filter(function (e) { return e.hasTheory; }).length;
+    return '<div class="card u"><div class="av">' + icon('layers', 18) + '</div><div class="main"><b>' + esc(g.name) + '</b><div class="small muted">' + g.list.length + ' chuyên đề · ' +
+      g.list.reduce(function (a, e) { return a + e.itemCount; }, 0) + ' câu · ' + th + ' có lý thuyết' + (hidden ? ' · ' + hidden + ' đang ẩn' : '') + '</div>' +
+      '<div class="row" style="margin-top:6px">' + g.list.map(function (e) { return '<span class="badge"' + (e.active ? '' : ' style="opacity:.55"') + '>' + esc(e.title) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="acts"><button class="btn sm" data-act="tview" data-g="' + esc(g.name) + '">' + icon('play', 12) + 'Xem như học sinh</button>' +
+      '<span class="ddwrap"><button class="btn sm gold" data-act="tdl" data-g="' + esc(g.name) + '">' + icon('dl', 14) + 'Tải về ▾</button></span></div></div>';
+  }).join('') + '</div>';
+}
+function groupToWeb(g) {
+  return ['########## LUYỆN THEO ĐỀ ##########', 'Nhóm: ' + g.group, ''].join('\n') + '\n' +
+    g.sections.map(function (s, i) { return secToWeb(s.ex, s.items, i + 1); }).join('\n\n\n') + '\n';
+}
+function exportGroup(name, kind, btn) {
+  btnBusy(btn, true);
+  call('staffExportGroup', { group: name }).then(function (g) {
+    btnBusy(btn, false);
+    var fn = 'LuyenTheoDe_' + safeName(name);
+    if (kind === 'txt') downloadBlob(new Blob(['﻿' + groupToWeb(g)], { type: 'text/plain;charset=utf-8' }), fn + '_webapp.txt');
+    else downloadBlob(textToDocx(groupToWeb(g)), fn + '_webapp.docx');
+  }).catch(function (e) { btnBusy(btn, false); toast(e.message, 'err'); });
+}
 
 /* ======================================================== SỰ KIỆN BỔ SUNG */
 function findBy(list, id) { return (list || []).filter(function (x) { return x.id === id; })[0]; }
@@ -2639,7 +2795,14 @@ var EXTRA_ACTS = {
   teimp: function () { openImport(); },
   tedl: function (t, d) { openDd(t, testDlMenu(d.id)); },
   tedlx: function (t, d) { var b = $('.ddwrap [data-act="tedl"][data-id="' + d.id + '"]'); exportTest(d.id, d.k, b); },
-  impsample: function (t, d) { if (d.f === 'txt') downloadBlob(new Blob(['\ufeff' + IMP_SAMPLE], { type: 'text/plain;charset=utf-8' }), 'Mau_mini_test_webapp.txt'); else downloadBlob(textToDocx(IMP_SAMPLE), 'Mau_mini_test_webapp.docx'); },
+  impsample: function (t, d) { var smp = d.t ? IMP_TOPIC_SAMPLE : IMP_SAMPLE, fn = d.t ? 'Mau_luyen_theo_de_webapp' : 'Mau_mini_test_webapp'; if (d.f === 'txt') downloadBlob(new Blob(['\ufeff' + smp], { type: 'text/plain;charset=utf-8' }), fn + '.txt'); else downloadBlob(textToDocx(smp), fn + '.docx'); },
+  timp: function () { openTopicImport(); },
+  tsample: function (t) { openDd(t, ['docx', 'txt'].map(function (f) { return '<button data-act="impsample" data-t="1" data-f="' + f + '"><span class="ftag ' + (f === 'docx' ? 'doc' : 'txt') + '">' + (f === 'docx' ? 'WORD' : 'TXT') + '</span><span>File mẫu luyện theo đề (.' + f + ')<small>' + (f === 'docx' ? 'mở bằng Word, điền nội dung' : 'dán thẳng / sửa bằng Notepad') + '</small></span></button>'; }).join('')); },
+  tdl: function (t, d) { openDd(t, ['docx', 'txt'].map(function (f) { return '<button data-act="tdlx" data-g="' + esc(d.g) + '" data-k="' + f + '"><span class="ftag ' + (f === 'docx' ? 'doc' : 'txt') + '">' + (f === 'docx' ? 'WORD' : 'TXT') + '</span><span>File dữ liệu (.' + f + ')<small>sửa rồi tải lên lại được</small></span></button>'; }).join('')); },
+  tdlx: function (t, d) { var b = Array.prototype.filter.call(document.querySelectorAll('[data-act="tdl"]'), function (x) { return x.dataset.g === d.g; })[0]; exportGroup(d.g, d.k, b); },
+  tview: function (t, d) { S.tg = d.g; go('topics'); },
+  tgroup: function (t, d) { S.tg = d.g; go('topics'); },
+  lp: function (t, d) { if (S.cur) { S.cur.lp = d.p; render(); } },
   impsave: function (t) { saveImport(t); },
   docdl: function (t, d) { downloadDoc(d.id, d.f, t); }
 };
@@ -3141,10 +3304,10 @@ document.addEventListener('click', function (e) {
     case 'chpass': var m2 = $('.menu'); if (m2) m2.remove(); changePass(false); break;
     case 'theme': var r = document.documentElement, dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.setAttribute('data-theme', dark ? 'light' : 'dark'); store('hsg_theme', dark ? 'light' : 'dark'); break;
     case 'home': go(staff() ? 'admin' : 'home'); break;
-    case 'nav': go(d.v); break;
-    case 'part': S.level = 'ALL'; go('part', { part: d.p }); break;
+    case 'nav': S.topicBack = null; go(d.v); break;
+    case 'part': S.topicBack = null; S.level = 'ALL'; go('part', { part: d.p }); break;
     case 'lv': S.level = d.l; render(); break;
-    case 'open': openExercise(d.id); break;
+    case 'open': S.topicBack = S.view === 'topics' ? S.tg : null; openExercise(d.id); break;
     case 'leave': leaveExam(); break;
     case 'submit': submitAsk(); break;
     case 'pane': S.cur.pane = d.p; $$('.ptabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === d.p); }); var pm = $('#pmat'), pq = $('#pqs'); if (pm) pm.classList.toggle('off', d.p !== 'mat'); if (pq) pq.classList.toggle('off', d.p !== 'qs'); window.scrollTo(0, 0); break;
