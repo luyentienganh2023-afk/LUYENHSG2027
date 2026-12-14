@@ -1284,7 +1284,7 @@ function invalidate() { for (var i = 0; i < arguments.length; i++) { var k = arg
 function refreshAdmin() { invalidate.apply(null, ADMIN_KEYS); if (A.tab === 'asgd' && A.asgd) openAsgDetail(A.asgd.id); render(); }
 function viewAdmin() {
   var pend = A.users ? A.users.filter(function (u) { return u.status === 'CHO_DUYET'; }).length : (A.ov ? A.ov.pending : 0);
-  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['topics', 'Luyện theo đề'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập'], ['docs', 'Tài liệu']];
+  var tabs = [['overview', 'Tổng quan'], ['pending', 'Duyệt tài khoản'], ['students', 'Học sinh'], ['assign', 'Giao bài'], ['tests', 'Mini test'], ['topics', 'Luyện theo đề'], ['results', 'Kết quả'], ['exercises', 'Kho bài tập']];
   if (isAdm()) tabs.push(['classes', 'Lớp học'], ['teachers', 'Giáo viên']);
   var parent = { exedit: 'exercises', spedit: 'exercises', asgedit: 'assign', asgd: 'assign', testedit: 'tests', testimp: 'tests', topicimp: 'topics', attempt: A.backTab === 'asgd' ? 'assign' : 'results' }[A.tab] || A.tab;
   var h = '<div class="ph"><h1>' + (isAdm() ? 'Quản trị' : 'Giáo viên') + '</h1><div class="spacer"></div><button class="btn sm" data-act="arefresh">Làm mới</button></div><div class="tabs">' +
@@ -1811,10 +1811,22 @@ function viewAsgEdit(h) {
   var d = A.ae; if (!d) return h;
   if (!A.cls || !A.users || !A.exs || !A.tests) return h + '<div class="loading"><span class="spin"></span>Đang tải…</div>';
   var opt = function (v, l, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; };
-  var target = d.targetType === 'TEST'
+  if (!d.mode) { var te = A.exs.filter(function (e) { return e.id === d.targetId; })[0]; d.mode = d.targetType === 'TEST' ? 'TEST' : te && te.topicGroup ? 'TOPIC' : 'EX'; if (d.mode === 'TOPIC') { d.tg = te.topicGroup; d.picks = [te.id]; } }
+  var tgs = topicGroupsOf(A.exs);
+  var topicTarget = function () {
+    if (!tgs.length) return '<div class="notice info" style="margin:0">Chưa có nội dung luyện theo đề. Thêm ở tab “Luyện theo đề”.</div>';
+    var g = tgs.filter(function (x) { return x.name === d.tg; })[0];
+    var h2 = '<div class="row" style="gap:6px;margin-bottom:10px">' + tgs.map(function (x) { return '<button class="btn sm' + (x.name === d.tg ? ' primary' : '') + '" data-act="aetg" data-g="' + esc(x.name) + '">' + icon('layers', 14) + esc(x.name) + '</button>'; }).join('') + '</div>';
+    if (!g) return h2 + '<div class="small muted">Chọn một đề luyện.</div>';
+    if (d.id) return h2 + '<select class="input" data-ae="targetId">' + g.list.map(function (e) { return opt(e.id, e.title + ' (' + e.itemCount + ' câu)', d.targetId); }).join('') + '</select>';
+    var all = g.list.every(function (e) { return d.picks.indexOf(e.id) >= 0; });
+    return h2 + '<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Đã chọn ' + d.picks.length + '/' + g.list.length + ' chuyên đề · mỗi chuyên đề là một lần giao</span><button class="btn sm" data-act="aeall">' + (all ? 'Bỏ chọn tất cả' : 'Chọn tất cả') + '</button></div>' +
+      '<div class="chkgrid">' + g.list.map(function (e) { return '<label class="chk"><input type="checkbox" data-aepick="' + esc(e.id) + '"' + (d.picks.indexOf(e.id) >= 0 ? ' checked' : '') + '><span>' + esc(e.title) + ' <span class="muted small">(' + e.itemCount + ' câu' + (e.active ? '' : ' · đang ẩn') + ')</span></span></label>'; }).join('') + '</div>';
+  };
+  var target = d.mode === 'TOPIC' ? topicTarget() : d.targetType === 'TEST'
     ? '<select class="input" data-ae="targetId"><option value="">— Chọn mini test —</option>' + A.tests.map(function (t) { return opt(t.id, t.title + ' · ' + t.itemCount + ' câu · ' + t.timeLimit + ' phút', d.targetId); }).join('') + '</select>' + (A.tests.length ? '' : '<div class="small muted" style="margin-top:6px">Chưa có mini test – tạo ở tab “Mini test”.</div>')
     : '<select class="input" data-ae="targetId"><option value="">— Chọn bài trong kho —</option>' + PART_ORDER.map(function (p) {
-        var g = A.exs.filter(function (e) { return e.part === p; }); if (!g.length) return '';
+        var g = A.exs.filter(function (e) { return e.part === p && !e.topicGroup; }); if (!g.length) return '';
         return '<optgroup label="' + PARTS[p].name + '">' + g.map(function (e) { return opt(e.id, e.level + ' · ' + e.title + ' (' + e.itemCount + ' câu)' + (e.active ? '' : ' [đang ẩn]'), d.targetId); }).join('') + '</optgroup>';
       }).join('') + '</select>';
   var cls = A.cls.length ? '<div class="chkgrid">' + A.cls.map(function (c) { return '<label class="chk"><input type="checkbox" data-aecls="' + esc(c.id) + '"' + (d.classIds.indexOf(c.id) >= 0 ? ' checked' : '') + '><span>Lớp ' + esc(c.name) + ' <span class="muted small">(' + c.students + ' HS)</span></span></label>'; }).join('') + '</div>'
@@ -1825,8 +1837,8 @@ function viewAsgEdit(h) {
       return '<div class="chkh">Lớp ' + esc(c.name) + '</div>' + g.map(function (u) { return '<label class="chk"><input type="checkbox" data-aeusr="' + esc(u.id) + '"' + (d.userIds.indexOf(u.id) >= 0 ? ' checked' : '') + '><span>' + esc(u.fullName) + '</span></label>'; }).join('');
     }).join('') + '</div>' : '<button class="btn sm" data-act="aeusers">+ Chọn thêm học sinh cụ thể</button>';
   return h + '<div class="ph"><button class="back" data-act="atabs" data-t="assign">' + icon('back') + '</button><div><h2>' + (d.id ? 'Sửa lần giao bài' : 'Giao bài mới') + '</h2></div></div>' +
-    '<div class="card pad">' + edField('Giao', '<div class="seg"><button data-act="aetype" data-v="EX" class="' + (d.targetType === 'EX' ? 'on' : '') + '">Bài tập trong kho</button><button data-act="aetype" data-v="TEST" class="' + (d.targetType === 'TEST' ? 'on' : '') + '">Mini test</button></div>') +
-    edField(d.targetType === 'TEST' ? 'Mini test *' : 'Bài tập *', target) +
+    '<div class="card pad">' + edField('Giao', '<div class="seg"><button data-act="aetype" data-v="EX" class="' + (d.mode === 'EX' ? 'on' : '') + '">Bài tập trong kho</button><button data-act="aetype" data-v="TEST" class="' + (d.mode === 'TEST' ? 'on' : '') + '">Mini test</button><button data-act="aetype" data-v="TOPIC" class="' + (d.mode === 'TOPIC' ? 'on' : '') + '">Luyện theo đề</button></div>') +
+    edField(d.mode === 'TOPIC' ? 'Đề luyện và chuyên đề *' : d.mode === 'TEST' ? 'Mini test *' : 'Bài tập *', target) +
     edField('Giao cho lớp', cls) + edField('Học sinh cụ thể', ulist, 'giao riêng cho vài em, ngoài các lớp đã chọn') +
     '<div class="grid2">' + edField('Mở bài lúc', '<input class="input" type="datetime-local" data-ae="openAt" value="' + esc(d.openAt) + '">', 'để trống = mở ngay') + edField('Hạn nộp *', '<input class="input" type="datetime-local" data-ae="dueAt" value="' + esc(d.dueAt) + '">') + '</div>' +
     '<div class="grid2">' + edField('Số lượt làm tối đa', '<input class="input" type="number" min="0" max="20" data-ae="maxAttempts" value="' + esc(d.maxAttempts) + '">', '0 = không giới hạn') + '<div></div></div>' +
@@ -1836,6 +1848,21 @@ function viewAsgEdit(h) {
 }
 function saveAsg(btn) {
   var d = A.ae;
+  if (d.mode === 'TOPIC' && !d.id) {
+    if (!d.picks || !d.picks.length) return toast('Hãy chọn ít nhất một chuyên đề.', 'err');
+    if (!d.classIds.length && !d.userIds.length) return toast('Hãy chọn lớp hoặc học sinh.', 'err');
+    if (!d.dueAt) return toast('Hãy chọn hạn nộp.', 'err');
+    var order = topicGroupsOf(A.exs).filter(function (x) { return x.name === d.tg; })[0].list.map(function (e) { return e.id; }).filter(function (id) { return d.picks.indexOf(id) >= 0; });
+    btn.disabled = true; var done = 0;
+    var next = function () {
+      if (done >= order.length) { toast('Đã giao ' + done + ' chuyên đề của ' + d.tg + '.', 'ok'); A.ae = null; invalidate('asgs', 'ov', 'tests'); A.tab = 'assign'; render(); return; }
+      btn.innerHTML = '<span class="spin"></span> ' + (done + 1) + '/' + order.length;
+      call('staffSaveAssignment', { id: '', targetType: 'EX', targetId: order[done], classIds: d.classIds, userIds: d.userIds, openAt: d.openAt, dueAt: d.dueAt, maxAttempts: +d.maxAttempts || 0, note: d.note })
+        .then(function () { done++; next(); })
+        .catch(function (e) { btn.disabled = false; btn.innerHTML = icon('check', 18) + 'Giao bài'; toast((done ? 'Đã giao ' + done + ' chuyên đề, dừng ở chuyên đề tiếp theo: ' : '') + e.message, 'err'); if (done) { invalidate('asgs', 'ov'); } });
+    };
+    return next();
+  }
   if (!d.targetId) return toast('Hãy chọn bài cần giao.', 'err');
   if (!d.classIds.length && !d.userIds.length) return toast('Hãy chọn lớp hoặc học sinh.', 'err');
   if (!d.dueAt) return toast('Hãy chọn hạn nộp.', 'err');
@@ -2754,7 +2781,9 @@ var EXTRA_ACTS = {
     confirmBox('Xoá lần giao bài?', '<p>Lần giao <b>' + esc(a ? a.title : '') + '</b> sẽ bị xoá; học sinh không còn thấy bài này. Kết quả đã nộp vẫn được giữ trong mục Kết quả.</p>', 'Xoá', 'danger').then(function (ok) {
       if (ok) call('staffDeleteAssignment', { id: d.id }).then(function () { toast('Đã xoá.', 'ok'); invalidate('asgs', 'ov', 'tests'); render(); }).catch(function (e) { toast(e.message, 'err'); }); }); },
   asgd: function (t, d) { openAsgDetail(d.id); },
-  aetype: function (t, d) { A.ae.targetType = d.v; A.ae.targetId = ''; render(); },
+  aetype: function (t, d) { A.ae.mode = d.v; A.ae.targetType = d.v === 'TEST' ? 'TEST' : 'EX'; A.ae.targetId = ''; A.ae.tg = ''; A.ae.picks = []; render(); },
+  aetg: function (t, d) { A.ae.tg = d.g; A.ae.picks = []; var g = topicGroupsOf(A.exs).filter(function (x) { return x.name === d.g; })[0]; A.ae.targetId = A.ae.id && g ? g.list[0].id : ''; render(); },
+  aeall: function () { var g = topicGroupsOf(A.exs).filter(function (x) { return x.name === A.ae.tg; })[0]; if (!g) return; var all = g.list.every(function (e) { return A.ae.picks.indexOf(e.id) >= 0; }); A.ae.picks = all ? [] : g.list.map(function (e) { return e.id; }); render(); },
   aeusers: function () { A.ae.showUsers = true; render(); },
   aesave: function (t) { saveAsg(t); },
   retry: function (t, d) { t.disabled = true; call('staffGrantRetry', { id: A.asgd.id, userId: d.u }).then(function () { toast('Đã cho thêm 1 lượt.', 'ok'); invalidate('asgs'); openAsgDetail(A.asgd.id); }).catch(function (e) { t.disabled = false; toast(e.message, 'err'); }); },
@@ -2817,6 +2846,7 @@ function EXTRA_INPUT(t) {
   return false;
 }
 function EXTRA_CHANGE(t) {
+  if (t.dataset && t.dataset.aepick && A.ae) { var id = t.dataset.aepick, pk = A.ae.picks || (A.ae.picks = []); var k = pk.indexOf(id); if (t.checked && k < 0) pk.push(id); if (!t.checked && k >= 0) pk.splice(k, 1); render(); return true; }
   if (t.id === 'impfile') { impPick(t.files[0]); return true; }
   if (t.id === 'impmt' && A.imp) { A.imp.makeTest = t.checked; A.imp.sections.forEach(impCheck); render(); return true; }
   if (t.dataset && t.dataset.imp && A.imp) {
