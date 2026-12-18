@@ -598,28 +598,6 @@ img.logo{width:44px;height:44px;border:2px solid #fff;box-shadow:0 0 0 3px rgba(
 .lptabs{width:100%;margin-bottom:10px}.lptabs button{flex:1}
 @media(min-width:900px){.exam-body.two.withth #pmat{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;align-self:start}}
 
-/* nền đăng nhập: banner toàn màn hình */
-.auth.bgimg{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:100vh;min-height:100dvh;padding:24px 16px 22px;background:linear-gradient(180deg,#9fd3ff,#e6f4ff);overflow:hidden}
-.auth.bgimg .authbg{position:fixed;inset:0;background-size:cover;background-position:center top;background-repeat:no-repeat;z-index:0}
-.auth.bgimg::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,32,84,0) 45%,rgba(8,32,84,.45) 100%)}
-.auth.bgimg .authwrap{position:relative;z-index:1;width:100%;max-width:430px}
-.auth.bgimg .authcard{display:block;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(8,32,84,.35);border:1px solid rgba(255,255,255,.7)}
-.auth.bgimg .authside{display:flex;gap:12px;align-items:center;padding:14px 18px;background:linear-gradient(120deg,#0b2f74,#1554c0);color:#fff;border-bottom:3px solid var(--gold)}
-.auth.bgimg .authside img{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
-.auth.bgimg .authside h1{font-size:18px;margin:0;color:#fff;-webkit-text-fill-color:#fff;background:none}
-.auth.bgimg .authside p{margin:2px 0 0;font-size:12.5px;opacity:.9}
-.auth.bgimg .authform{padding:16px 18px 18px}
-.auth.bgimg .authfoot{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);margin-top:10px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .auth.bgimg .authcard{background:rgba(18,28,51,.92)}}
-:root[data-theme="dark"] .auth.bgimg .authcard{background:rgba(18,28,51,.92)}
-@media(min-width:1000px){.auth.bgimg{justify-content:flex-start;padding-left:4vw;padding-bottom:4vh}}
-@media(max-width:1100px) and (orientation:portrait){
-  .auth.bgimg{display:block;padding:0 0 22px;background:linear-gradient(180deg,#a6dcfd,#e6f4ff 60%)}
-  .auth.bgimg .authbg{position:relative;inset:auto;width:100%;aspect-ratio:1672/941;background-size:100% auto}
-  .auth.bgimg::after{display:none}
-  .auth.bgimg .authwrap{margin:-18px auto 0;padding:0 14px;max-width:470px}
-  .auth.bgimg .authfoot{color:#28487f;text-shadow:none}
-}
 </style>
 </head>
 <body>
@@ -837,8 +815,10 @@ function viewAuth() {
       '<div class="field"><label>Nhập lại mật khẩu *</label><input class="input" type="password" name="password2" minlength="6" required autocomplete="new-password"></div></div>' +
       '<button class="btn primary" style="width:100%" type="submit">Gửi đăng ký</button>' +
       '<p class="small muted" style="text-align:center;margin:12px 0 0">Sau khi đăng ký, giáo viên sẽ duyệt tài khoản trước khi em có thể đăng nhập.</p></form>';
-  return '<div class="auth bgimg"><div class="authbg" style="background-image:url(' + BANNER + ')" role="img" aria-label="' + SCHOOL + ' – English as a Second Language"></div><div class="authwrap">' +
-    '<div class="authcard"><div class="authside"><img src="' + LOGO + '" alt=""><div><h1>' + esc(S.appName) + '</h1><p>' + SCHOOL + ' · Sở GD&amp;ĐT An Giang</p></div></div>' +
+  return '<div class="auth"><div class="authbox"><div class="hero"><img src="' + BANNER + '" alt="' + SCHOOL + ' – Learn English, open the world"></div>' +
+    '<div class="authcard"><div class="authside"><img src="' + LOGO + '" alt=""><div><h1>' + esc(S.appName) + '</h1><p>' + SCHOOL + ' · Sở GD&amp;ĐT An Giang</p></div>' +
+    '<span class="motto">Dạy tốt – Học tốt – Vươn tới tương lai</span>' +
+    '<ul><li><i>L</i>Listening · Reading · Language in Use · Writing</li><li><i>IE</i>Luyện IELTS Reading, Listening, Speaking</li><li><i>✓</i>Bài được giao, mini test và tài liệu của lớp</li></ul></div>' +
     '<div class="authform"><div class="card">' +
     '<div class="seg"><button data-act="atab" data-t="login" class="' + (authTab === 'login' ? 'on' : '') + '">Đăng nhập</button><button data-act="atab" data-t="reg" class="' + (authTab === 'reg' ? 'on' : '') + '">Đăng ký</button></div>' +
     (authMsg ? '<div class="notice ' + authMsg.type + '">' + esc(authMsg.text) + '</div>' : '') + f + '</div></div></div>' +
